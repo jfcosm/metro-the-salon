@@ -24,7 +24,8 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://metrothesalon.net";
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://metrothesalon.net");
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

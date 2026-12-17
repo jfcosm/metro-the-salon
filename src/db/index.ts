@@ -378,10 +378,16 @@ export async function getDb(): Promise<AppDb> {
   if (globalForDb.__metroInitPromise) return globalForDb.__metroInitPromise;
 
   globalForDb.__metroInitPromise = (async () => {
-    const databaseUrl = process.env.DATABASE_URL?.trim();
+    const databaseUrl =
+      process.env.DATABASE_URL?.trim() || process.env.POSTGRES_URL?.trim();
 
     if (databaseUrl) {
-      const pool = new Pool({ connectionString: databaseUrl });
+      const isLocalPg =
+        databaseUrl.includes("localhost") || databaseUrl.includes("127.0.0.1");
+      const pool = new Pool({
+        connectionString: databaseUrl,
+        ssl: isLocalPg ? undefined : { rejectUnauthorized: false },
+      });
       globalForDb.__metroPool = pool;
       const db = drizzlePg(pool, { schema });
       await runDDL(async (sql) => {
@@ -393,14 +399,25 @@ export async function getDb(): Promise<AppDb> {
     }
 
     // Zero-config embedded PostgreSQL (PGlite WASM)
-    const isTest = process.env.VITEST === "true" || process.env.NODE_ENV === "test";
+    // On Vercel / serverless read-only filesystems or tests, run cleanly in-memory
+    const isServerless =
+      Boolean(process.env.VERCEL) ||
+      Boolean(process.env.AWS_LAMBDA_FUNCTION_NAME) ||
+      Boolean(process.env.NETLIFY);
+    const isTest =
+      process.env.VITEST === "true" || process.env.NODE_ENV === "test";
+
     let pglite: PGlite;
-    if (isTest) {
+    if (isTest || isServerless) {
       pglite = new PGlite();
     } else {
-      const dataDir = path.join(process.cwd(), "data", "pglite");
-      fs.mkdirSync(dataDir, { recursive: true });
-      pglite = new PGlite(dataDir);
+      try {
+        const dataDir = path.join(process.cwd(), "data", "pglite");
+        fs.mkdirSync(dataDir, { recursive: true });
+        pglite = new PGlite(dataDir);
+      } catch {
+        pglite = new PGlite();
+      }
     }
 
     await pglite.waitReady;

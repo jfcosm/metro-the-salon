@@ -90,7 +90,12 @@ export async function GET() {
         activeServicesCount: services.filter((s) => s.isActive).length,
       },
       integrations: {
-        databaseMode: process.env.DATABASE_URL ? "PostgreSQL (Remote)" : "PostgreSQL (PGlite Local)",
+        databaseMode:
+          process.env.DATABASE_URL || process.env.POSTGRES_URL
+            ? "PostgreSQL (Remote Persistent)"
+            : process.env.VERCEL
+            ? "PGlite In-Memory (Add DATABASE_URL for persistence)"
+            : "PostgreSQL (PGlite Local)",
         googleCalendar: isGoogleCalendarConfigured() ? "Connected" : "Sandbox Mode",
         whatsappCloud: isWhatsAppConfigured() ? "Connected" : "Deep-Link + Sandbox",
         geminiAi: isGeminiConfigured() ? "Connected (Gemini API)" : "Fallback Mode",
