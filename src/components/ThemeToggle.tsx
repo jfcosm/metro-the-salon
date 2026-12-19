@@ -1,7 +1,6 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { Moon, Sun } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 
 type ResolvedScheme = "light" | "dark";
@@ -10,7 +9,7 @@ const STORAGE_KEY = "color-scheme";
 const THEME_EVENT = "metro-theme-change";
 
 function getSystemScheme(): ResolvedScheme {
-  if (typeof window === "undefined") return "dark";
+  if (typeof window === "undefined") return "light";
   return window.matchMedia("(prefers-color-scheme: dark)").matches
     ? "dark"
     : "light";
@@ -63,10 +62,10 @@ function getSnapshot(): ResolvedScheme {
 }
 
 function getServerSnapshot(): ResolvedScheme {
-  return "dark";
+  return "light";
 }
 
-export function ThemeToggle({ compact = false }: { compact?: boolean }) {
+export function ThemeToggle() {
   const { t } = useI18n();
   const resolved = useSyncExternalStore(
     subscribeTheme,
@@ -103,20 +102,15 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
       onClick={handleToggle}
       aria-label={label}
       title={label}
-      className={`inline-flex items-center justify-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-primary)] transition hover:border-[var(--accent-copper)] ${
-        compact ? "h-9 w-9" : "h-9 px-3 text-xs font-medium"
-      }`}
+      className="swiss-mono inline-flex h-9 items-center gap-1.5 border border-[var(--rule)] bg-transparent px-2.5 text-[var(--text-primary)] transition hover:border-[var(--rule-strong)] hover:bg-[var(--bg-subtle)]"
     >
-      {resolved === "dark" ? (
-        <Sun className="h-4 w-4 text-[var(--accent-copper)]" aria-hidden="true" />
-      ) : (
-        <Moon className="h-4 w-4 text-[var(--accent-copper)]" aria-hidden="true" />
-      )}
-      {!compact && (
-        <span className="hidden xl:inline">
-          {resolved === "dark" ? "Light" : "Dark"}
-        </span>
-      )}
+      <span
+        aria-hidden="true"
+        className={`inline-block h-2 w-2 border border-current ${
+          resolved === "dark" ? "bg-current" : "bg-transparent"
+        }`}
+      />
+      <span>{resolved === "dark" ? "LIGHT" : "DARK"}</span>
     </button>
   );
 }

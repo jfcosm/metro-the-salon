@@ -10,32 +10,30 @@
     color-scheme: light;
   }
 
-  /* Heritage Luxury Editorial Tokens — Adaptive Light & Dark */
-  --bg-page: light-dark(#f7f3ec, #091814);
-  --bg-elevated: light-dark(#ffffff, #10241e);
-  --bg-subtle: light-dark(#efe8dc, #142d26);
-  --bg-hero: #0a1f19;
-  --bg-obsidian: #111514;
+  /* Metro Studio — Swiss Craft Adaptive Tokens */
+  --bg-page: light-dark(#faf9f6, #090a09);
+  --bg-elevated: light-dark(#ffffff, #111312);
+  --bg-subtle: light-dark(#f1efea, #161917);
 
-  --text-primary: light-dark(#131b18, #f5f0e6);
-  --text-secondary: light-dark(#4c5954, #b7c4be);
-  --text-muted: light-dark(#6c7873, #879890);
+  --text-primary: light-dark(#0c0c0c, #f5f4f0);
+  --text-secondary: light-dark(#42423e, #b2b7b2);
+  --text-muted: light-dark(#5c5c56, #8f958f);
 
-  --border-subtle: light-dark(rgba(19, 27, 24, 0.11), rgba(245, 240, 230, 0.12));
-  --border-strong: light-dark(rgba(19, 27, 24, 0.22), rgba(210, 167, 116, 0.35));
+  --rule: light-dark(rgba(12, 12, 12, 0.14), rgba(245, 244, 240, 0.15));
+  --rule-strong: light-dark(#0c0c0c, #f5f4f0);
 
-  --accent-copper: light-dark(#b07d48, #d4a672);
-  --accent-copper-hover: light-dark(#976736, #e2b886);
-  --accent-copper-soft: light-dark(rgba(176, 125, 72, 0.12), rgba(212, 166, 114, 0.15));
+  /* Surgical Signature Botanical Accent */
+  --accent-botanical: light-dark(#16382e, #1e4d3f);
+  --accent-botanical-hover: light-dark(#0f2821, #276351);
+  --accent-botanical-ink: #faf9f6;
 
-  --accent-emerald: light-dark(#0e3329, #1d5746);
-  --accent-velvet: #7a1f2b;
-  --whatsapp-green: #25d366;
+  /* Secondary architectural metallic accent (used sparingly) */
+  --accent-copper: light-dark(#8f5f36, #c99a6b);
 }
 
 @theme inline {
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-space), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
@@ -52,11 +50,69 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-h1,
-h2,
-h3,
-.font-editorial {
-  font-family: var(--font-serif);
+/* Swiss Display & Hairline Helpers */
+.swiss-display {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+.swiss-heading {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+}
+
+.swiss-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Architectural Sharp Surfaces (0px radius strictly enforced) */
+.swiss-panel {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--rule);
+}
+
+.swiss-panel-strong {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--rule-strong);
+}
+
+.btn-botanical {
+  background-color: var(--accent-botanical);
+  color: var(--accent-botanical-ink);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background-color 160ms ease, opacity 160ms ease;
+}
+
+.btn-botanical:hover {
+  background-color: var(--accent-botanical-hover);
+}
+
+.btn-swiss-outline {
+  border: 1px solid var(--rule-strong);
+  color: var(--text-primary);
+  background-color: transparent;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.btn-swiss-outline:hover {
+  background-color: var(--text-primary);
+  color: var(--bg-page);
 }
 
 /* Native Modal Dialog best practices (Modern Web Guidance) */
@@ -64,29 +120,27 @@ dialog:modal {
   overscroll-behavior: contain;
   background-color: var(--bg-elevated);
   color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--rule-strong);
   max-width: min(94vw, 680px);
   max-height: 90dvh;
   margin: auto;
-  border-radius: 1.25rem;
+  border-radius: 0;
   padding: 0;
 }
 
 dialog::backdrop {
-  background: rgba(5, 14, 11, 0.72);
-  backdrop-filter: blur(6px);
+  background: rgba(9, 10, 9, 0.72);
+  backdrop-filter: blur(4px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
 
-/* Brand-consistent form accents */
 input[type="checkbox"],
 input[type="radio"],
 input[type="range"] {
-  accent-color: var(--accent-copper);
+  accent-color: var(--accent-botanical);
 }
 
-/* Print Rate Card styling */
 @media print {
   header,
   footer,
@@ -97,37 +151,4 @@ input[type="range"] {
     background: #ffffff !important;
     color: #000000 !important;
   }
-}
-
-/* Editorial hairlines and surfaces */
-.surface-card {
-  background-color: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-}
-
-.surface-subtle {
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border-subtle);
-}
-
-.btn-copper {
-  background-color: var(--accent-copper);
-  color: #0c1613;
-  font-weight: 600;
-  transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
-}
-
-.btn-copper:hover {
-  background-color: var(--accent-copper-hover);
-}
-
-.btn-outline-luxury {
-  border: 1px solid var(--border-strong);
-  color: var(--text-primary);
-  transition: border-color 180ms ease, background-color 180ms ease;
-}
-
-.btn-outline-luxury:hover {
-  border-color: var(--accent-copper);
-  background-color: var(--accent-copper-soft);
 }

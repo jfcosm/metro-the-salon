@@ -1,6 +1,5 @@
 "use client";
 
-import { Globe } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 import { Locale, SUPPORTED_LOCALES } from "@/lib/i18n/dictionaries";
 
@@ -8,14 +7,18 @@ export function LanguageSwitcher() {
   const { locale, setLocale, t } = useI18n();
 
   return (
-    <label className="relative inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--accent-copper)]">
-      <Globe className="h-3.5 w-3.5 text-[var(--accent-copper)] shrink-0" aria-hidden="true" />
+    <label
+      htmlFor="site-language-select"
+      className="inline-flex h-9 shrink-0 items-center border border-[var(--rule)] bg-transparent px-2 transition hover:border-[var(--rule-strong)] hover:bg-[var(--bg-subtle)] sm:px-2.5"
+    >
       <span className="sr-only">{t.nav.language}</span>
       <select
+        id="site-language-select"
+        name="locale"
         aria-label={t.nav.language}
         value={locale}
         onChange={(e) => setLocale(e.target.value as Locale)}
-        className="cursor-pointer bg-transparent pr-1 text-xs font-medium text-[var(--text-primary)] outline-none"
+        className="swiss-mono cursor-pointer bg-transparent text-[var(--text-primary)] outline-none"
       >
         {SUPPORTED_LOCALES.map((loc) => (
           <option

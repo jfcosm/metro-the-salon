@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { MoveHorizontal } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 
 export function BeforeAfterSlider({
@@ -19,12 +18,11 @@ export function BeforeAfterSlider({
   caption: string;
 }) {
   const { t } = useI18n();
-  const [position, setPosition] = useState(52);
+  const [position, setPosition] = useState(50);
 
   return (
-    <div className="surface-card overflow-hidden rounded-3xl">
-      <div className="relative aspect-[4/5] w-full select-none overflow-hidden bg-[#0a1f19] sm:aspect-[4/3]">
-        {/* After Image (Full Base) */}
+    <div className="border border-[var(--rule)] bg-[var(--bg-elevated)]">
+      <div className="relative aspect-[4/5] w-full select-none overflow-hidden bg-[#111312] sm:aspect-[4/3]">
         <Image
           src={afterImage}
           alt={`${title} — ${t.sections.afterLabel}`}
@@ -34,7 +32,6 @@ export function BeforeAfterSlider({
           loading="lazy"
         />
 
-        {/* Before Image (Clipped Overlay) */}
         <div
           className="absolute inset-0 overflow-hidden"
           style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
@@ -49,25 +46,24 @@ export function BeforeAfterSlider({
           />
         </div>
 
-        {/* Labels */}
-        <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-black/65 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+        {/* Crisp Rectangular Mono Stamps */}
+        <span className="swiss-mono pointer-events-none absolute left-3 top-3 border border-white/25 bg-[#090a09]/85 px-2.5 py-1 text-[#f5f4f0]">
           {t.sections.beforeLabel}
         </span>
-        <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-[#d4a672] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0a1612]">
+        <span className="swiss-mono pointer-events-none absolute right-3 top-3 bg-[#16382e] px-2.5 py-1 text-[#faf9f6]">
           {t.sections.afterLabel}
         </span>
 
-        {/* Divider Line & Handle */}
+        {/* Hairline Vertical Rule & Sharp Drag Tab */}
         <div
-          className="pointer-events-none absolute inset-y-0 w-0.5 bg-[#d4a672] shadow-[0_0_12px_rgba(0,0,0,0.6)]"
+          className="pointer-events-none absolute inset-y-0 w-px bg-[#faf9f6]"
           style={{ left: `${position}%` }}
         >
-          <div className="absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#d4a672] bg-[#0a1f19] text-[#d4a672] shadow-lg">
-            <MoveHorizontal className="h-4 w-4" />
+          <div className="swiss-mono absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center border border-[#faf9f6] bg-[#090a09] text-[#faf9f6]">
+            ↔
           </div>
         </div>
 
-        {/* Accessible Range Overlay */}
         <input
           type="range"
           min={5}
@@ -79,11 +75,16 @@ export function BeforeAfterSlider({
         />
       </div>
 
-      <div className="p-5">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent-copper)]">
-          {serviceTag}
-        </span>
-        <h3 className="mt-1 font-serif text-2xl font-semibold text-[var(--text-primary)]">
+      <div className="border-t border-[var(--rule)] p-5">
+        <div className="flex items-center justify-between gap-2">
+          <span className="swiss-mono text-[var(--text-muted)]">
+            {serviceTag}
+          </span>
+          <span className="swiss-mono text-[var(--text-muted)]">
+            {t.sections.dragToCompare}
+          </span>
+        </div>
+        <h3 className="swiss-heading mt-2 text-2xl text-[var(--text-primary)]">
           {title}
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">

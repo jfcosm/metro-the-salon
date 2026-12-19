@@ -229,9 +229,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     },
     sections: {
       curatedServicesEyebrow: "Signature Craft",
-      curatedServicesTitle: "Services Crafted Around You",
+      curatedServicesTitle: "Treatment Index",
       curatedServicesSubtitle:
-        "Transparent pricing in ₹, unhurried consultations, and authentic international formulations across hair, skin, nails, and bridal artistry.",
+        "Transparent starting rates in ₹, consultation-first timing, and sealed international formulations across hair, skin, nails, and bridal.",
       viewFullMenu: "View Complete Menu & Prices",
       bridalEyebrow: "Private Crimson Suite · Ahmedabad",
       bridalTitle: "Bridal, Groom & Festive Couture",
@@ -251,13 +251,13 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       sanctuarySubtitle:
         "Emerald-green fluted walls, brushed copper mirrors, private bridal and wax suites, and an acoustic hair spa lounge in Pushpkunj, Maninagar.",
       artistsEyebrow: "Meet Our Artists",
-      artistsTitle: "Masters Who Listen First",
+      artistsTitle: "The Studio Artists",
       artistsSubtitle:
         "Choose your preferred senior stylist, colourist, bridal artist, or nail specialist directly when reserving your session.",
       bookWithArtist: "Book with",
       yearsExp: "yrs exp",
       brandsEyebrow: "Editorial Partners",
-      brandsTitle: "16 Global Luxury Brands We Trust",
+      brandsTitle: "16 Formulations & Partner Houses",
       brandsSubtitle:
         "Every ritual at Metro uses authentic, sealed salon-grade formulations — never diluted, never compromised.",
       reviewsEyebrow: "Trusted Since 1960",
@@ -840,9 +840,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
     },
     sections: {
       curatedServicesEyebrow: "Oficio de Autor",
-      curatedServicesTitle: "Servicios Diseñados Para Ti",
+      curatedServicesTitle: "Índice de Tratamientos",
       curatedServicesSubtitle:
-        "Tarifas transparentes en ₹, diagnóstico sin prisas y formulaciones internacionales originales para cabello, piel, uñas y novias.",
+        "Tarifas iniciales transparentes en ₹, diagnóstico previo y formulaciones profesionales selladas en cabello, piel, uñas y novias.",
       viewFullMenu: "Ver Menú Completo y Tarifas",
       bridalEyebrow: "Suite Nupcial Privada · Ahmedabad",
       bridalTitle: "Alta Costura Nupcial, Novios y Festividades",
@@ -862,13 +862,13 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       sanctuarySubtitle:
         "Muros verde esmeralda, espejos de cobre cepillado, suites privadas nupciales y de depilación, y sala acústica de hair spa en Pushpkunj, Maninagar.",
       artistsEyebrow: "Nuestros Artistas",
-      artistsTitle: "Especialistas Que Escuchan Primero",
+      artistsTitle: "Artistas del Estudio",
       artistsSubtitle:
         "Elige directamente a tu estilista senior, colorista, artista bridal o especialista en uñas al agendar tu sesión.",
       bookWithArtist: "Agendar con",
       yearsExp: "años exp.",
       brandsEyebrow: "Firmas Editoriales",
-      brandsTitle: "16 Marcas Globales de Lujo en las que Confiamos",
+      brandsTitle: "16 Firmas y Formulaciones Oficiales",
       brandsSubtitle:
         "Cada ritual en Metro emplea fórmulas profesionales originales y selladas, sin compromisos.",
       reviewsEyebrow: "Confianza Desde 1960",

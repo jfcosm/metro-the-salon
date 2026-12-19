@@ -15,3 +15,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Visual Design Constitution (Mandatory — Anti-AI-Slop)
+
+Before creating or editing ANY UI component, page, or stylesheet in this repository, you MUST read and strictly enforce `DESIGN.md` (Metro Studio / Swiss Craft).
+- Never introduce rounded pill eyebrow chips, `rounded-2xl`/`rounded-3xl` SaaS card grids, decorative Lucide icons (`Sparkles`, `Crown`, `Award`) on titles, or cliché AI copy.
+- Enforce sharp `0px` architectural corners, `1px` hairline structural grids, `Space Grotesk` + `IBM Plex Mono` typography, generous negative space, and surgical Deep Botanical Green (`#16382E`) primary CTAs across both Light and Dark modes.

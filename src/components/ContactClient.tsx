@@ -1,16 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import {
-  MapPin,
-  Phone,
-  Mail,
-  Clock,
-  MessageCircle,
-  Camera,
-  CheckCircle2,
-  Loader2,
-} from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 import { buildWhatsAppDeepLink } from "@/lib/integrations/whatsapp";
 import type { SiteSettings, ServiceCategory } from "@/db/schema";
@@ -37,7 +27,7 @@ export function ContactClient({
 
   const photoWhatsAppUrl = buildWhatsAppDeepLink(
     settings.whatsappNumber,
-    "Hi Metro The Salon! I'd like to share a reference photo / current hair photo for a stylist recommendation and ₹ estimate."
+    "Hi Metro Studio! I'd like to share a reference photo / current hair photo for a stylist recommendation and ₹ estimate."
   );
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -76,123 +66,115 @@ export function ContactClient({
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
-      <div className="max-w-2xl">
-        <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent-copper)]">
+    <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-8 lg:px-12 lg:py-16">
+      <div className="border-b border-[var(--rule-strong)] pb-8">
+        <span className="swiss-mono text-[var(--text-muted)]">
           {t.contactPage.eyebrow}
         </span>
-        <h1 className="mt-2 font-serif text-4xl font-semibold text-[var(--text-primary)] sm:text-5xl">
+        <h1 className="swiss-display mt-3 text-4xl uppercase text-[var(--text-primary)] sm:text-6xl">
           {t.contactPage.title}
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+        <p className="mt-3 max-w-2xl text-sm text-[var(--text-secondary)]">
           {t.contactPage.subtitle}
         </p>
       </div>
 
-      {/* WhatsApp Photo Pre-Diagnosis Banner */}
-      <div className="mt-8 flex flex-col justify-between gap-4 rounded-3xl border border-emerald-500/35 bg-emerald-950/20 p-6 sm:flex-row sm:items-center">
-        <div className="flex items-start gap-3.5">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#25D366]/20 text-[#25D366]">
-            <Camera className="h-5 w-5" />
+      {/* WhatsApp Photo Pre-Consultation Strip */}
+      <div className="mt-8 flex flex-col justify-between gap-4 border border-[var(--rule-strong)] bg-[var(--bg-subtle)] p-6 sm:flex-row sm:items-center">
+        <div>
+          <span className="swiss-mono text-[var(--text-muted)]">
+            DIRECT WHATSAPP DIAGNOSTIC
           </span>
-          <div>
-            <h2 className="font-serif text-2xl font-semibold text-[var(--text-primary)]">
-              {t.contactPage.photoConsultTitle}
-            </h2>
-            <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
-              {t.contactPage.photoConsultDesc}
-            </p>
-          </div>
+          <h2 className="mt-1 text-xl font-semibold uppercase tracking-tight">
+            {t.contactPage.photoConsultTitle}
+          </h2>
+          <p className="mt-1 max-w-2xl text-xs text-[var(--text-secondary)] sm:text-sm">
+            {t.contactPage.photoConsultDesc}
+          </p>
         </div>
         <a
           href={photoWhatsAppUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-xs font-semibold text-[#062111]"
+          className="btn-botanical swiss-mono shrink-0 px-6 py-3.5 text-center"
         >
-          <MessageCircle className="h-4 w-4" />
-          {t.contactPage.photoConsultCta}
+          {t.contactPage.photoConsultCta} ↗
         </a>
       </div>
 
-      {/* Two-Column Split */}
-      <div className="mt-10 grid gap-8 lg:grid-cols-12">
-        {/* Salon Contact Info */}
-        <div className="rounded-3xl bg-[#0a1f19] p-8 text-[#f5f0e6] lg:col-span-5">
-          <h2 className="font-serif text-3xl font-semibold text-[#d4a672]">
+      {/* 12-Col Swiss Split */}
+      <div className="mt-10 grid gap-10 lg:grid-cols-12">
+        <div className="bg-[#0c0d0c] p-8 text-[#f5f4f0] lg:col-span-5">
+          <span className="swiss-mono text-[#a6aba6]">STUDIO ADDRESS</span>
+          <h2 className="swiss-heading mt-2 text-3xl uppercase">
             Metro House, Maninagar
           </h2>
-          <ul className="mt-6 space-y-4 text-sm text-[#d3ddd8]">
-            <li className="flex items-start gap-3">
-              <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#d4a672]" />
-              <span>{settings.address}</span>
-            </li>
-            <li className="flex items-center gap-3">
-              <Phone className="h-4 w-4 shrink-0 text-[#d4a672]" />
-              <a
-                href={`tel:${settings.receptionPhone.replace(/\s+/g, "")}`}
-                className="hover:text-[#d4a672]"
-              >
-                Reception: {settings.receptionPhone}
-              </a>
-            </li>
-            <li className="flex items-center gap-3">
-              <Phone className="h-4 w-4 shrink-0 text-[#d4a672]" />
-              <a
-                href={`tel:${settings.mobilePhone.replace(/\s+/g, "")}`}
-                className="hover:text-[#d4a672]"
-              >
-                Mobile / WhatsApp: {settings.mobilePhone}
-              </a>
-            </li>
-            <li className="flex items-center gap-3">
-              <Mail className="h-4 w-4 shrink-0 text-[#d4a672]" />
-              <a href={`mailto:${settings.email}`} className="hover:text-[#d4a672]">
-                {settings.email}
-              </a>
-            </li>
-            <li className="flex items-center gap-3">
-              <Clock className="h-4 w-4 shrink-0 text-[#d4a672]" />
-              <span>{settings.hoursLabel}</span>
-            </li>
-          </ul>
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <dl className="mt-8 divide-y divide-white/15 border-y border-white/15 text-sm">
+            <div className="py-3.5">
+              <dt className="swiss-mono text-[#a6aba6]">LOCATION</dt>
+              <dd className="mt-1 text-[#d9ddd8]">{settings.address}</dd>
+            </div>
+            <div className="flex justify-between py-3.5">
+              <dt className="swiss-mono text-[#a6aba6]">RECEPTION</dt>
+              <dd className="font-mono">
+                <a href={`tel:${settings.receptionPhone.replace(/\s+/g, "")}`}>
+                  {settings.receptionPhone}
+                </a>
+              </dd>
+            </div>
+            <div className="flex justify-between py-3.5">
+              <dt className="swiss-mono text-[#a6aba6]">MOBILE / WA</dt>
+              <dd className="font-mono">
+                <a href={`tel:${settings.mobilePhone.replace(/\s+/g, "")}`}>
+                  {settings.mobilePhone}
+                </a>
+              </dd>
+            </div>
+            <div className="flex justify-between py-3.5">
+              <dt className="swiss-mono text-[#a6aba6]">EMAIL</dt>
+              <dd className="font-mono">
+                <a href={`mailto:${settings.email}`}>{settings.email}</a>
+              </dd>
+            </div>
+            <div className="py-3.5">
+              <dt className="swiss-mono text-[#a6aba6]">HOURS</dt>
+              <dd className="mt-1 font-mono text-xs">{settings.hoursLabel}</dd>
+            </div>
+          </dl>
+
+          <div className="mt-8 grid grid-cols-2 gap-3">
             <a
               href={settings.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-copper inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold"
+              className="btn-botanical swiss-mono flex items-center justify-center py-3.5"
             >
-              <MapPin className="h-4 w-4" />
-              {t.sections.getDirections}
+              {t.sections.getDirections} ↗
             </a>
             <a
               href={`tel:${settings.mobilePhone.replace(/\s+/g, "")}`}
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-xs font-medium text-white hover:border-[#d4a672]"
+              className="swiss-mono flex items-center justify-center border border-white/30 py-3.5 text-[#f5f4f0] hover:bg-[#f5f4f0] hover:text-[#0c0d0c]"
             >
-              <Phone className="h-4 w-4" />
               {t.sections.callReception}
             </a>
           </div>
         </div>
 
-        {/* Contact Form */}
-        <div className="surface-card rounded-3xl p-6 sm:p-8 lg:col-span-7">
-          <h2 className="font-serif text-3xl font-semibold text-[var(--text-primary)]">
+        <div className="swiss-panel-strong p-6 sm:p-8 lg:col-span-7">
+          <h2 className="swiss-heading text-2xl uppercase">
             {t.contactPage.sendMessage}
           </h2>
 
           {sent ? (
-            <div className="mt-6 flex items-center gap-3 rounded-2xl bg-emerald-500/15 p-5 text-sm text-emerald-600 dark:text-emerald-400">
-              <CheckCircle2 className="h-5 w-5 shrink-0" />
-              <p>{t.contactPage.sentSuccess}</p>
+            <div className="mt-6 border border-[var(--rule-strong)] bg-[var(--bg-subtle)] p-5 text-sm">
+              {t.contactPage.sentSuccess}
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-medium text-[var(--text-secondary)]">
+                  <label className="swiss-mono block text-[var(--text-muted)]">
                     {t.booking.fullName} *
                   </label>
                   <input
@@ -200,11 +182,11 @@ export function ContactClient({
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent-copper)]"
+                    className="mt-1.5 w-full border border-[var(--rule)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm outline-none focus:border-[var(--rule-strong)]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[var(--text-secondary)]">
+                  <label className="swiss-mono block text-[var(--text-muted)]">
                     {t.booking.phoneLabel} *
                   </label>
                   <input
@@ -213,31 +195,31 @@ export function ContactClient({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91"
-                    className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent-copper)]"
+                    className="mt-1.5 w-full border border-[var(--rule)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm outline-none focus:border-[var(--rule-strong)]"
                   />
                 </div>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-medium text-[var(--text-secondary)]">
+                  <label className="swiss-mono block text-[var(--text-muted)]">
                     {t.booking.emailOptional}
                   </label>
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent-copper)]"
+                    className="mt-1.5 w-full border border-[var(--rule)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm outline-none focus:border-[var(--rule-strong)]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[var(--text-secondary)]">
+                  <label className="swiss-mono block text-[var(--text-muted)]">
                     {t.contactPage.serviceInterest}
                   </label>
                   <select
                     value={serviceInterest}
                     onChange={(e) => setServiceInterest(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent-copper)]"
+                    className="mt-1.5 w-full border border-[var(--rule)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm outline-none focus:border-[var(--rule-strong)]"
                   >
                     {categories.map((cat) => (
                       <option key={cat.id} value={cat.name}>
@@ -250,20 +232,20 @@ export function ContactClient({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[var(--text-secondary)]">
+                <label className="swiss-mono block text-[var(--text-muted)]">
                   {t.contactPage.preferredTime}
                 </label>
                 <input
                   type="text"
                   value={preferredTime}
                   onChange={(e) => setPreferredTime(e.target.value)}
-                  placeholder="e.g., Saturday afternoon around 4 PM"
-                  className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent-copper)]"
+                  placeholder="Saturday afternoon around 4 PM IST"
+                  className="mt-1.5 w-full border border-[var(--rule)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm outline-none focus:border-[var(--rule-strong)]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[var(--text-secondary)]">
+                <label className="swiss-mono block text-[var(--text-muted)]">
                   {t.contactPage.messageLabel} *
                 </label>
                 <textarea
@@ -271,33 +253,32 @@ export function ContactClient({
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent-copper)]"
+                  className="mt-1.5 w-full border border-[var(--rule)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm outline-none focus:border-[var(--rule-strong)]"
                 />
               </div>
 
-              {error && <p className="text-xs text-red-500">{error}</p>}
+              {error && <p className="font-mono text-xs text-red-600">{error}</p>}
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="btn-copper inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold disabled:opacity-60"
+                className="btn-botanical swiss-mono px-8 py-3.5 disabled:opacity-60"
               >
-                {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-                {t.contactPage.submit}
+                {submitting ? "SENDING..." : `${t.contactPage.submit} →`}
               </button>
             </form>
           )}
         </div>
       </div>
 
-      {/* Full Width Map */}
-      <div className="mt-12 overflow-hidden rounded-3xl border border-[var(--border-subtle)]">
+      {/* Sharp Map */}
+      <div className="mt-12 border border-[var(--rule-strong)]">
         <iframe
-          title="Metro The Salon Location Map"
+          title="Metro Studio Location Map"
           src="https://www.google.com/maps?q=Metro+The+Salon,+Maninagar,+Ahmedabad&output=embed"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          className="h-[360px] w-full border-0"
+          className="h-[360px] w-full border-0 grayscale-[30%]"
         />
       </div>
     </div>

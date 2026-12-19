@@ -12,8 +12,6 @@ import {
   Image as ImageIcon,
   Star,
   Mail,
-  LogOut,
-  ExternalLink,
   Plus,
   Trash2,
   CheckCircle2,
@@ -367,18 +365,15 @@ export function AdminDashboardClient() {
   return (
     <div className="min-h-dvh bg-[var(--bg-page)] text-[var(--text-primary)]">
       {/* Admin Topbar */}
-      <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[#0a1f19] text-[#f5f0e6]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <header className="sticky top-0 z-30 border-b border-[var(--rule-strong)] bg-[var(--bg-page)] text-[var(--text-primary)]">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-8">
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#d4a672] bg-[#14362c] font-serif text-lg font-semibold text-[#d4a672]">
-              M
-            </span>
             <div>
-              <h1 className="font-serif text-xl font-semibold leading-none">
-                Metro Studio CMS &amp; Agenda
+              <h1 className="font-sans text-lg font-bold uppercase tracking-tight leading-none">
+                METRO STUDIO — CMS &amp; AGENDA
               </h1>
-              <p className="mt-0.5 text-[11px] text-[#b7c4be]">
-                Signed in as {data.user.name} ({data.user.email})
+              <p className="swiss-mono mt-1 text-[10px] text-[var(--text-muted)]">
+                {data.user.name} ({data.user.email})
               </p>
             </div>
           </div>
@@ -388,25 +383,23 @@ export function AdminDashboardClient() {
               type="button"
               onClick={loadOverview}
               title="Refresh data"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white hover:border-[#d4a672]"
+              className="swiss-mono inline-flex h-9 items-center border border-[var(--rule)] px-3 hover:border-[var(--rule-strong)]"
             >
-              <RefreshCw className="h-4 w-4" />
+              <RefreshCw className="h-3.5 w-3.5" />
             </button>
-            <ThemeToggle compact />
+            <ThemeToggle />
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#d4a672]/50 px-3.5 py-1.5 text-xs font-medium text-[#d4a672] hover:bg-[#d4a672] hover:text-[#0a1612]"
+              className="btn-swiss-outline swiss-mono inline-flex h-9 items-center gap-1.5 px-3.5"
             >
-              Live Website
-              <ExternalLink className="h-3.5 w-3.5" />
+              LIVE SITE ↗
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 text-xs text-[#c8d3ce] hover:border-red-400 hover:text-red-300"
+              className="swiss-mono inline-flex h-9 items-center gap-1.5 border border-[var(--rule)] px-3.5 text-[var(--text-secondary)] hover:border-red-600 hover:text-red-600"
             >
-              <LogOut className="h-3.5 w-3.5" />
-              Sign Out
+              SIGN OUT
             </button>
           </div>
         </div>
@@ -414,7 +407,7 @@ export function AdminDashboardClient() {
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         {toast && (
-          <div className="mb-6 flex items-center gap-2 rounded-2xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-3 text-sm font-medium text-emerald-600 dark:text-emerald-400">
+          <div className="mb-6 flex items-center gap-2 rounded-none border border-emerald-500/40 bg-emerald-500/15 px-4 py-3 text-sm font-medium text-emerald-600 dark:text-emerald-400">
             <CheckCircle2 className="h-4 w-4" />
             {toast}
           </div>
@@ -422,7 +415,7 @@ export function AdminDashboardClient() {
 
         {/* KPI Cards + Integration Health */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="surface-card rounded-2xl p-5">
+          <div className="swiss-panel rounded-none p-5">
             <p className="text-xs uppercase tracking-wider text-[var(--text-muted)]">
               Today&apos;s Bookings (IST)
             </p>
@@ -434,7 +427,7 @@ export function AdminDashboardClient() {
             </p>
           </div>
 
-          <div className="surface-card rounded-2xl p-5">
+          <div className="swiss-panel rounded-none p-5">
             <p className="text-xs uppercase tracking-wider text-[var(--text-muted)]">
               Confirmed / Completed Value
             </p>
@@ -446,7 +439,7 @@ export function AdminDashboardClient() {
             </p>
           </div>
 
-          <div className="surface-card rounded-2xl p-5">
+          <div className="swiss-panel rounded-none p-5">
             <p className="text-xs uppercase tracking-wider text-[var(--text-muted)]">
               Calendar &amp; WhatsApp
             </p>
@@ -458,7 +451,7 @@ export function AdminDashboardClient() {
             </p>
           </div>
 
-          <div className="surface-card rounded-2xl p-5">
+          <div className="swiss-panel rounded-none p-5">
             <p className="text-xs uppercase tracking-wider text-[var(--text-muted)]">
               Database &amp; Gemini AI
             </p>
@@ -472,7 +465,7 @@ export function AdminDashboardClient() {
         </div>
 
         {/* Navigation Tabs */}
-        <div className="mt-8 flex flex-wrap gap-2 border-b border-[var(--border-subtle)] pb-4">
+        <div className="mt-8 flex flex-wrap gap-2 border-b border-[var(--rule)] pb-4">
           {tabs.map((item) => {
             const Icon = item.icon;
             const active = tab === item.key;
@@ -481,17 +474,17 @@ export function AdminDashboardClient() {
                 key={item.key}
                 type="button"
                 onClick={() => setTab(item.key)}
-                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition ${
+                className={`inline-flex items-center gap-2 rounded-none px-4 py-2 text-xs font-semibold transition ${
                   active
                     ? "bg-[var(--accent-copper)] text-[#0a1612]"
-                    : "border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--accent-copper)]"
+                    : "border border-[var(--rule)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--accent-copper)]"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
                 {item.label}
                 {typeof item.badge === "number" && (
                   <span
-                    className={`rounded-full px-1.5 py-0.5 text-[10px] ${
+                    className={`rounded-none px-1.5 py-0.5 text-[10px] ${
                       active ? "bg-black/20 text-[#0a1612]" : "bg-[var(--bg-subtle)]"
                     }`}
                   >
@@ -510,7 +503,7 @@ export function AdminDashboardClient() {
               Live Studio Appointments
             </h2>
             {data.appointments.length === 0 ? (
-              <div className="surface-card rounded-2xl p-8 text-center text-sm text-[var(--text-secondary)]">
+              <div className="swiss-panel rounded-none p-8 text-center text-sm text-[var(--text-secondary)]">
                 No appointments booked yet. Bookings from <code>/book</code> will appear here immediately.
               </div>
             ) : (
@@ -518,14 +511,14 @@ export function AdminDashboardClient() {
                 {data.appointments.map((appt) => (
                   <div
                     key={appt.id}
-                    className="surface-card flex flex-col justify-between gap-4 rounded-2xl p-5 lg:flex-row lg:items-center"
+                    className="swiss-panel flex flex-col justify-between gap-4 rounded-none p-5 lg:flex-row lg:items-center"
                   >
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-mono text-xs font-bold text-[var(--accent-copper)]">
                           {appt.bookingCode}
                         </span>
-                        <span className="rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[11px] font-semibold uppercase">
+                        <span className="rounded-none bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[11px] font-semibold uppercase">
                           {appt.status}
                         </span>
                         <span className="text-xs text-[var(--text-muted)]">
@@ -556,7 +549,7 @@ export function AdminDashboardClient() {
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-full bg-[#25D366] px-3 py-1.5 text-xs font-semibold text-[#062111]"
+                        className="inline-flex items-center gap-1 rounded-none bg-[#25D366] px-3 py-1.5 text-xs font-semibold text-[#062111]"
                       >
                         <MessageCircle className="h-3.5 w-3.5" />
                         WhatsApp
@@ -564,7 +557,7 @@ export function AdminDashboardClient() {
                       <select
                         value={appt.status}
                         onChange={(e) => updateApptStatus(appt.id, e.target.value)}
-                        className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1.5 text-xs font-medium"
+                        className="rounded-none border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-1.5 text-xs font-medium"
                       >
                         <option value="pending">Pending</option>
                         <option value="confirmed">Confirmed</option>
@@ -590,14 +583,14 @@ export function AdminDashboardClient() {
               {data.bridalEnquiries.map((lead) => (
                 <div
                   key={lead.id}
-                  className="surface-card flex flex-col justify-between gap-4 rounded-2xl p-5 lg:flex-row lg:items-center"
+                  className="swiss-panel flex flex-col justify-between gap-4 rounded-none p-5 lg:flex-row lg:items-center"
                 >
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-mono text-xs font-bold text-[var(--accent-copper)]">
                         {lead.enquiryCode}
                       </span>
-                      <span className="rounded-full bg-[#7a1f2b]/20 px-2.5 py-0.5 text-[11px] font-semibold uppercase text-[var(--accent-copper)]">
+                      <span className="rounded-none bg-[#7a1f2b]/20 px-2.5 py-0.5 text-[11px] font-semibold uppercase text-[var(--accent-copper)]">
                         {lead.packageType} · {lead.makeupTier}
                       </span>
                       <span className="text-xs font-semibold">
@@ -626,7 +619,7 @@ export function AdminDashboardClient() {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-full bg-[#25D366] px-3 py-1.5 text-xs font-semibold text-[#062111]"
+                      className="inline-flex items-center gap-1 rounded-none bg-[#25D366] px-3 py-1.5 text-xs font-semibold text-[#062111]"
                     >
                       <MessageCircle className="h-3.5 w-3.5" />
                       Follow Up
@@ -634,7 +627,7 @@ export function AdminDashboardClient() {
                     <select
                       value={lead.status}
                       onChange={(e) => updateBridalStatus(lead.id, e.target.value)}
-                      className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1.5 text-xs font-medium"
+                      className="rounded-none border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-1.5 text-xs font-medium"
                     >
                       <option value="new">New</option>
                       <option value="contacted">Contacted</option>
@@ -654,13 +647,13 @@ export function AdminDashboardClient() {
           <div className="mt-6 grid gap-8 lg:grid-cols-12">
             <form
               onSubmit={createService}
-              className="surface-card space-y-3 rounded-2xl p-5 lg:col-span-4 h-fit"
+              className="swiss-panel space-y-3 rounded-none p-5 lg:col-span-4 h-fit"
             >
               <h2 className="font-serif text-2xl font-semibold">Add New Service</h2>
               <select
                 value={newSvc.categoryId}
                 onChange={(e) => setNewSvc({ ...newSvc, categoryId: Number(e.target.value) })}
-                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-sm"
               >
                 {data.categories.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -674,7 +667,7 @@ export function AdminDashboardClient() {
                 placeholder="Service Name"
                 value={newSvc.name}
                 onChange={(e) => setNewSvc({ ...newSvc, name: e.target.value })}
-                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-sm"
               />
               <textarea
                 rows={2}
@@ -682,7 +675,7 @@ export function AdminDashboardClient() {
                 placeholder="Editorial Description"
                 value={newSvc.description}
                 onChange={(e) => setNewSvc({ ...newSvc, description: e.target.value })}
-                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-sm"
               />
               <div className="grid grid-cols-2 gap-2">
                 <input
@@ -692,7 +685,7 @@ export function AdminDashboardClient() {
                   placeholder="Price ₹"
                   value={newSvc.priceInr}
                   onChange={(e) => setNewSvc({ ...newSvc, priceInr: Number(e.target.value) })}
-                  className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-sm"
                 />
                 <input
                   type="number"
@@ -701,7 +694,7 @@ export function AdminDashboardClient() {
                   placeholder="Duration (min)"
                   value={newSvc.durationMin}
                   onChange={(e) => setNewSvc({ ...newSvc, durationMin: Number(e.target.value) })}
-                  className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-sm"
+                  className="w-full rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-sm"
                 />
               </div>
               <select
@@ -712,7 +705,7 @@ export function AdminDashboardClient() {
                     audience: e.target.value as "women" | "men" | "unisex" | "bridal",
                   })
                 }
-                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-sm"
               >
                 <option value="unisex">Unisex</option>
                 <option value="women">Women</option>
@@ -724,11 +717,11 @@ export function AdminDashboardClient() {
                 placeholder="Brands Used"
                 value={newSvc.brandsUsed}
                 onChange={(e) => setNewSvc({ ...newSvc, brandsUsed: e.target.value })}
-                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-sm"
               />
               <button
                 type="submit"
-                className="btn-copper flex w-full items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-semibold"
+                className="btn-botanical flex w-full items-center justify-center gap-1.5 rounded-none py-2.5 text-xs font-semibold"
               >
                 <Plus className="h-4 w-4" />
                 Add Service
@@ -742,7 +735,7 @@ export function AdminDashboardClient() {
               {data.services.map((svc) => (
                 <div
                   key={svc.id}
-                  className="surface-card flex flex-col justify-between gap-3 rounded-2xl p-4 sm:flex-row sm:items-center"
+                  className="swiss-panel flex flex-col justify-between gap-3 rounded-none p-4 sm:flex-row sm:items-center"
                 >
                   <div>
                     <p className="font-semibold text-sm">{svc.name}</p>
@@ -761,14 +754,14 @@ export function AdminDashboardClient() {
                         }
                       }}
                       aria-label={`Price for ${svc.name}`}
-                      className="w-24 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-2.5 py-1 text-xs font-semibold"
+                      className="w-24 rounded-lg border border-[var(--rule)] bg-[var(--bg-page)] px-2.5 py-1 text-xs font-semibold"
                     />
                     <button
                       type="button"
                       onClick={() =>
                         toggleServiceField(svc.id, { isFeatured: !svc.isFeatured })
                       }
-                      className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${
+                      className={`rounded-none px-2.5 py-1 text-[11px] font-medium ${
                         svc.isFeatured
                           ? "bg-[var(--accent-copper)] text-[#0a1612]"
                           : "bg-[var(--bg-subtle)] text-[var(--text-muted)]"
@@ -781,7 +774,7 @@ export function AdminDashboardClient() {
                       onClick={() =>
                         toggleServiceField(svc.id, { isActive: !svc.isActive })
                       }
-                      className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${
+                      className={`rounded-none px-2.5 py-1 text-[11px] font-medium ${
                         svc.isActive
                           ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
                           : "bg-red-500/15 text-red-500"
@@ -793,7 +786,7 @@ export function AdminDashboardClient() {
                       type="button"
                       onClick={() => deleteService(svc.id)}
                       aria-label={`Delete ${svc.name}`}
-                      className="rounded-full p-1.5 text-red-500 hover:bg-red-500/10"
+                      className="rounded-none p-1.5 text-red-500 hover:bg-red-500/10"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -809,7 +802,7 @@ export function AdminDashboardClient() {
           <div className="mt-6 grid gap-8 lg:grid-cols-12">
             <form
               onSubmit={createStylist}
-              className="surface-card space-y-3 rounded-2xl p-5 lg:col-span-4 h-fit"
+              className="swiss-panel space-y-3 rounded-none p-5 lg:col-span-4 h-fit"
             >
               <h2 className="font-serif text-2xl font-semibold">Add Specialist</h2>
               <input
@@ -818,7 +811,7 @@ export function AdminDashboardClient() {
                 placeholder="Full Name"
                 value={newStylist.name}
                 onChange={(e) => setNewStylist({ ...newStylist, name: e.target.value })}
-                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-sm"
               />
               <input
                 type="text"
@@ -826,7 +819,7 @@ export function AdminDashboardClient() {
                 placeholder="Role (e.g., Senior Colourist)"
                 value={newStylist.role}
                 onChange={(e) => setNewStylist({ ...newStylist, role: e.target.value })}
-                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-sm"
               />
               <textarea
                 rows={2}
@@ -834,7 +827,7 @@ export function AdminDashboardClient() {
                 placeholder="Short Bio"
                 value={newStylist.bio}
                 onChange={(e) => setNewStylist({ ...newStylist, bio: e.target.value })}
-                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-sm"
               />
               <input
                 type="text"
@@ -843,7 +836,7 @@ export function AdminDashboardClient() {
                 onChange={(e) =>
                   setNewStylist({ ...newStylist, specialtiesText: e.target.value })
                 }
-                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-sm"
               />
               <input
                 type="text"
@@ -852,11 +845,11 @@ export function AdminDashboardClient() {
                 onChange={(e) =>
                   setNewStylist({ ...newStylist, googleCalendarId: e.target.value })
                 }
-                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-sm"
+                className="w-full rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-sm"
               />
               <button
                 type="submit"
-                className="btn-copper flex w-full items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-semibold"
+                className="btn-botanical flex w-full items-center justify-center gap-1.5 rounded-none py-2.5 text-xs font-semibold"
               >
                 <Plus className="h-4 w-4" />
                 Add Artist
@@ -868,7 +861,7 @@ export function AdminDashboardClient() {
               {data.stylists.map((st) => (
                 <div
                   key={st.id}
-                  className="surface-card flex items-center justify-between gap-4 rounded-2xl p-4"
+                  className="swiss-panel flex items-center justify-between gap-4 rounded-none p-4"
                 >
                   <div>
                     <p className="font-semibold text-sm">
@@ -883,7 +876,7 @@ export function AdminDashboardClient() {
                     type="button"
                     onClick={() => deleteStylist(st.id)}
                     aria-label={`Remove ${st.name}`}
-                    className="rounded-full p-2 text-red-500 hover:bg-red-500/10"
+                    className="rounded-none p-2 text-red-500 hover:bg-red-500/10"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -897,7 +890,7 @@ export function AdminDashboardClient() {
         {tab === "settings" && (
           <form
             onSubmit={saveSettings}
-            className="surface-card mt-6 space-y-5 rounded-3xl p-6 sm:p-8"
+            className="swiss-panel mt-6 space-y-5 rounded-none p-6 sm:p-8"
           >
             <h2 className="font-serif text-3xl font-semibold">
               Global Site Content, Hero &amp; Contact Settings
@@ -935,7 +928,7 @@ export function AdminDashboardClient() {
                     onChange={(e) =>
                       setSettingsDraft((prev) => ({ ...prev, [field]: e.target.value }))
                     }
-                    className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-2 text-sm"
+                    className="mt-1 w-full rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3.5 py-2 text-sm"
                   />
                 </div>
               ))}
@@ -956,7 +949,7 @@ export function AdminDashboardClient() {
                       googleRating: Number(e.target.value),
                     }))
                   }
-                  className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-2 text-sm"
+                  className="mt-1 w-full rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3.5 py-2 text-sm"
                 />
               </div>
               <div>
@@ -972,7 +965,7 @@ export function AdminDashboardClient() {
                       googleReviewCount: Number(e.target.value),
                     }))
                   }
-                  className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-2 text-sm"
+                  className="mt-1 w-full rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3.5 py-2 text-sm"
                 />
               </div>
               <div>
@@ -988,7 +981,7 @@ export function AdminDashboardClient() {
                       yearsLegacy: Number(e.target.value),
                     }))
                   }
-                  className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-2 text-sm"
+                  className="mt-1 w-full rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3.5 py-2 text-sm"
                 />
               </div>
             </div>
@@ -1003,7 +996,7 @@ export function AdminDashboardClient() {
                 onChange={(e) =>
                   setSettingsDraft((p) => ({ ...p, heroSubtitle: e.target.value }))
                 }
-                className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-2 text-sm"
+                className="mt-1 w-full rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3.5 py-2 text-sm"
               />
             </div>
 
@@ -1017,7 +1010,7 @@ export function AdminDashboardClient() {
                 onChange={(e) =>
                   setSettingsDraft((p) => ({ ...p, founderBio: e.target.value }))
                 }
-                className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-2 text-sm"
+                className="mt-1 w-full rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3.5 py-2 text-sm"
               />
             </div>
 
@@ -1031,14 +1024,14 @@ export function AdminDashboardClient() {
                 onChange={(e) =>
                   setSettingsDraft((p) => ({ ...p, address: e.target.value }))
                 }
-                className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-2 text-sm"
+                className="mt-1 w-full rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3.5 py-2 text-sm"
               />
             </div>
 
             <button
               type="submit"
               disabled={savingSettings}
-              className="btn-copper inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-semibold"
+              className="btn-botanical inline-flex items-center gap-2 rounded-none px-7 py-3 text-sm font-semibold"
             >
               {savingSettings && <Loader2 className="h-4 w-4 animate-spin" />}
               Save All Website Settings
@@ -1050,7 +1043,7 @@ export function AdminDashboardClient() {
         {tab === "content" && (
           <div className="mt-6 space-y-10">
             {/* Curated Reviews */}
-            <section className="surface-card rounded-3xl p-6">
+            <section className="swiss-panel rounded-none p-6">
               <div className="flex items-center gap-2">
                 <Star className="h-5 w-5 text-[var(--accent-copper)]" />
                 <h2 className="font-serif text-2xl font-semibold">
@@ -1092,7 +1085,7 @@ export function AdminDashboardClient() {
                   onChange={(e) =>
                     setNewReview({ ...newReview, authorName: e.target.value })
                   }
-                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-xs"
+                  className="rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-xs"
                 />
                 <input
                   type="text"
@@ -1101,7 +1094,7 @@ export function AdminDashboardClient() {
                   onChange={(e) =>
                     setNewReview({ ...newReview, serviceMentioned: e.target.value })
                   }
-                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-xs"
+                  className="rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-xs"
                 />
                 <input
                   type="text"
@@ -1111,11 +1104,11 @@ export function AdminDashboardClient() {
                   onChange={(e) =>
                     setNewReview({ ...newReview, comment: e.target.value })
                   }
-                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-xs"
+                  className="rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-xs"
                 />
                 <button
                   type="submit"
-                  className="btn-copper rounded-full px-4 py-2 text-xs font-semibold"
+                  className="btn-botanical rounded-none px-4 py-2 text-xs font-semibold"
                 >
                   + Add Review
                 </button>
@@ -1125,7 +1118,7 @@ export function AdminDashboardClient() {
                 {data.reviews.map((rev) => (
                   <div
                     key={rev.id}
-                    className="flex items-start justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] p-3.5 text-xs"
+                    className="flex items-start justify-between gap-3 rounded-none border border-[var(--rule)] p-3.5 text-xs"
                   >
                     <div>
                       <p className="font-semibold">
@@ -1152,7 +1145,7 @@ export function AdminDashboardClient() {
             </section>
 
             {/* Partner Brands */}
-            <section className="surface-card rounded-3xl p-6">
+            <section className="swiss-panel rounded-none p-6">
               <div className="flex items-center gap-2">
                 <Award className="h-5 w-5 text-[var(--accent-copper)]" />
                 <h2 className="font-serif text-2xl font-semibold">
@@ -1181,7 +1174,7 @@ export function AdminDashboardClient() {
                   placeholder="Brand Name"
                   value={newBrand.name}
                   onChange={(e) => setNewBrand({ ...newBrand, name: e.target.value })}
-                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-xs"
+                  className="rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-xs"
                 />
                 <input
                   type="text"
@@ -1190,7 +1183,7 @@ export function AdminDashboardClient() {
                   onChange={(e) =>
                     setNewBrand({ ...newBrand, category: e.target.value })
                   }
-                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-xs"
+                  className="rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-xs"
                 />
                 <input
                   type="text"
@@ -1199,11 +1192,11 @@ export function AdminDashboardClient() {
                   onChange={(e) =>
                     setNewBrand({ ...newBrand, editorialNote: e.target.value })
                   }
-                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-xs"
+                  className="rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-xs"
                 />
                 <button
                   type="submit"
-                  className="btn-copper rounded-full px-4 py-2 text-xs font-semibold"
+                  className="btn-botanical rounded-none px-4 py-2 text-xs font-semibold"
                 >
                   + Add Brand
                 </button>
@@ -1212,7 +1205,7 @@ export function AdminDashboardClient() {
                 {data.brands.map((b) => (
                   <span
                     key={b.id}
-                    className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1.5 text-xs"
+                    className="inline-flex items-center gap-2 rounded-none border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-1.5 text-xs"
                   >
                     <strong>{b.name}</strong> ({b.origin})
                     <button
@@ -1233,7 +1226,7 @@ export function AdminDashboardClient() {
             </section>
 
             {/* Gallery */}
-            <section className="surface-card rounded-3xl p-6">
+            <section className="swiss-panel rounded-none p-6">
               <div className="flex items-center gap-2">
                 <ImageIcon className="h-5 w-5 text-[var(--accent-copper)]" />
                 <h2 className="font-serif text-2xl font-semibold">
@@ -1265,7 +1258,7 @@ export function AdminDashboardClient() {
                   onChange={(e) =>
                     setNewGallery({ ...newGallery, title: e.target.value })
                   }
-                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-xs"
+                  className="rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-xs"
                 />
                 <input
                   type="text"
@@ -1275,7 +1268,7 @@ export function AdminDashboardClient() {
                   onChange={(e) =>
                     setNewGallery({ ...newGallery, imageUrl: e.target.value })
                   }
-                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-xs"
+                  className="rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-xs"
                 />
                 <input
                   type="text"
@@ -1284,11 +1277,11 @@ export function AdminDashboardClient() {
                   onChange={(e) =>
                     setNewGallery({ ...newGallery, caption: e.target.value })
                   }
-                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-2 text-xs"
+                  className="rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-xs"
                 />
                 <button
                   type="submit"
-                  className="btn-copper rounded-full px-4 py-2 text-xs font-semibold"
+                  className="btn-botanical rounded-none px-4 py-2 text-xs font-semibold"
                 >
                   + Add Photo
                 </button>
@@ -1297,7 +1290,7 @@ export function AdminDashboardClient() {
                 {data.gallery.map((g) => (
                   <div
                     key={g.id}
-                    className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] p-3 text-xs"
+                    className="flex items-center justify-between gap-2 rounded-xl border border-[var(--rule)] p-3 text-xs"
                   >
                     <div className="min-w-0">
                       <p className="truncate font-semibold">{g.title}</p>
@@ -1332,14 +1325,14 @@ export function AdminDashboardClient() {
               Contact Form Messages ({data.messages.length})
             </h2>
             {data.messages.length === 0 ? (
-              <div className="surface-card rounded-2xl p-8 text-center text-sm text-[var(--text-secondary)]">
+              <div className="swiss-panel rounded-none p-8 text-center text-sm text-[var(--text-secondary)]">
                 No contact messages yet.
               </div>
             ) : (
               data.messages.map((m) => (
                 <div
                   key={m.id}
-                  className="surface-card flex flex-col justify-between gap-3 rounded-2xl p-5 sm:flex-row sm:items-center"
+                  className="swiss-panel flex flex-col justify-between gap-3 rounded-none p-5 sm:flex-row sm:items-center"
                 >
                   <div>
                     <p className="font-semibold text-sm">
@@ -1360,7 +1353,7 @@ export function AdminDashboardClient() {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-full bg-[#25D366] px-3 py-1.5 text-xs font-semibold text-[#062111]"
+                      className="rounded-none bg-[#25D366] px-3 py-1.5 text-xs font-semibold text-[#062111]"
                     >
                       Reply WhatsApp
                     </a>
@@ -1377,7 +1370,7 @@ export function AdminDashboardClient() {
                           "Message status updated"
                         )
                       }
-                      className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1.5 text-xs"
+                      className="rounded-none border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-1.5 text-xs"
                     >
                       <option value="unread">Unread</option>
                       <option value="replied">Replied</option>

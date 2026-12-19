@@ -2,7 +2,6 @@
 
 import { useEffect, useState, use } from "react";
 import Link from "next/link";
-import { Calendar, CheckCircle2, XCircle, Loader2 } from "lucide-react";
 import { formatInr, getTodayIstDateString } from "@/lib/booking/engine";
 
 interface ManagePayload {
@@ -69,7 +68,7 @@ export default function ManageBookingPage({
       setStatusMessage(
         action === "cancel"
           ? "Appointment cancelled and removed from Metro's calendar."
-          : "Appointment rescheduled successfully!"
+          : "Appointment rescheduled successfully."
       );
     } finally {
       setBusy(false);
@@ -79,7 +78,7 @@ export default function ManageBookingPage({
   if (loading) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center">
-        <Loader2 className="h-6 w-6 animate-spin text-[var(--accent-copper)]" />
+        <p className="swiss-mono text-[var(--text-muted)]">LOADING BOOKING...</p>
       </div>
     );
   }
@@ -87,15 +86,12 @@ export default function ManageBookingPage({
   if (!data) {
     return (
       <div className="mx-auto max-w-lg px-4 py-20 text-center">
-        <XCircle className="mx-auto h-10 w-10 text-red-500" />
-        <h1 className="mt-4 font-serif text-3xl font-semibold">
-          Booking Not Found
-        </h1>
+        <h1 className="swiss-heading text-3xl uppercase">Booking Not Found</h1>
         <Link
           href="/book"
-          className="btn-copper mt-6 inline-block rounded-full px-6 py-3 text-sm"
+          className="btn-botanical swiss-mono mt-6 inline-block px-6 py-3.5"
         >
-          Book a New Session
+          BOOK NEW SESSION →
         </Link>
       </div>
     );
@@ -104,65 +100,68 @@ export default function ManageBookingPage({
   const { appointment, services } = data;
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-14 sm:px-6">
-      <div className="surface-card rounded-3xl p-8">
-        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-copper)]">
-          Manage Appointment · {appointment.bookingCode}
+    <div className="mx-auto max-w-2xl px-4 py-14 sm:px-8">
+      <div className="swiss-panel-strong p-8">
+        <span className="swiss-mono text-[var(--text-muted)]">
+          MANAGE RESERVATION · {appointment.bookingCode}
         </span>
-        <h1 className="mt-2 font-serif text-3xl font-semibold text-[var(--text-primary)]">
-          Hello, {appointment.customerName}
+        <h1 className="swiss-heading mt-2 text-3xl uppercase">
+          {appointment.customerName}
         </h1>
 
-        <div className="mt-5 space-y-2 rounded-2xl bg-[var(--bg-subtle)] p-4 text-sm">
-          <p>
-            <strong>Status:</strong>{" "}
-            <span className="uppercase text-[var(--accent-copper)]">
-              {appointment.status}
-            </span>
-          </p>
-          <p>
-            <strong>Scheduled:</strong> {appointment.appointmentDate} ·{" "}
-            {appointment.startTime} – {appointment.endTime} IST
-          </p>
-          <p>
-            <strong>Artist:</strong> {appointment.stylistNameSnapshot}
-          </p>
-          <p>
-            <strong>Services:</strong>{" "}
-            {services.map((s) => s.serviceNameSnapshot).join(", ")}
-          </p>
-          <p>
-            <strong>Estimated Total:</strong> {formatInr(appointment.totalPriceInr)}
-          </p>
-        </div>
+        <dl className="mt-6 divide-y divide-[var(--rule)] border-y border-[var(--rule)] text-sm">
+          <div className="flex justify-between py-3">
+            <dt className="swiss-mono text-[var(--text-muted)]">STATUS</dt>
+            <dd className="swiss-mono font-semibold">{appointment.status}</dd>
+          </div>
+          <div className="flex justify-between py-3">
+            <dt className="swiss-mono text-[var(--text-muted)]">SCHEDULED</dt>
+            <dd className="font-mono">
+              {appointment.appointmentDate} · {appointment.startTime}–
+              {appointment.endTime} IST
+            </dd>
+          </div>
+          <div className="flex justify-between py-3">
+            <dt className="swiss-mono text-[var(--text-muted)]">ARTIST</dt>
+            <dd>{appointment.stylistNameSnapshot}</dd>
+          </div>
+          <div className="flex justify-between py-3">
+            <dt className="swiss-mono text-[var(--text-muted)]">SERVICES</dt>
+            <dd className="text-right">
+              {services.map((s) => s.serviceNameSnapshot).join(", ")}
+            </dd>
+          </div>
+          <div className="flex justify-between py-3">
+            <dt className="swiss-mono text-[var(--text-muted)]">ESTIMATE</dt>
+            <dd className="font-mono font-semibold tabular-nums">
+              {formatInr(appointment.totalPriceInr)}
+            </dd>
+          </div>
+        </dl>
 
         {statusMessage && (
-          <div className="mt-4 flex items-center gap-2 rounded-xl bg-emerald-500/15 p-3 text-xs font-medium text-emerald-600 dark:text-emerald-400">
-            <CheckCircle2 className="h-4 w-4" />
+          <div className="mt-5 border border-[var(--rule-strong)] bg-[var(--bg-subtle)] p-3.5 text-xs font-medium">
             {statusMessage}
           </div>
         )}
 
         {appointment.status !== "cancelled" && (
-          <div className="mt-6 space-y-4 border-t border-[var(--border-subtle)] pt-6">
-            <h2 className="font-serif text-xl font-semibold">
-              Need to Reschedule?
+          <div className="mt-8 space-y-4">
+            <h2 className="swiss-mono text-[var(--text-muted)]">
+              RESCHEDULE OR CANCEL
             </h2>
             <div className="grid gap-3 sm:grid-cols-2">
-              <div className="relative">
-                <Calendar className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--accent-copper)]" />
-                <input
-                  type="date"
-                  min={getTodayIstDateString()}
-                  value={newDate}
-                  onChange={(e) => setNewDate(e.target.value)}
-                  className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] py-2.5 pl-10 pr-3 text-sm"
-                />
-              </div>
+              <input
+                type="date"
+                min={getTodayIstDateString()}
+                value={newDate}
+                onChange={(e) => setNewDate(e.target.value)}
+                className="w-full border border-[var(--rule-strong)] bg-[var(--bg-page)] px-3.5 py-2.5 font-mono text-sm"
+              />
               <select
                 value={newTime}
                 onChange={(e) => setNewTime(e.target.value)}
-                className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm"
+                className="w-full border border-[var(--rule-strong)] bg-[var(--bg-page)] px-3.5 py-2.5 font-mono text-sm"
               >
                 {[
                   "09:00",
@@ -186,17 +185,17 @@ export default function ManageBookingPage({
                 type="button"
                 disabled={busy}
                 onClick={() => handleAction("reschedule")}
-                className="btn-copper rounded-full px-5 py-2.5 text-xs font-semibold"
+                className="btn-botanical swiss-mono px-5 py-3"
               >
-                Update Time
+                UPDATE TIME →
               </button>
               <button
                 type="button"
                 disabled={busy}
                 onClick={() => handleAction("cancel")}
-                className="rounded-full border border-red-500/40 px-5 py-2.5 text-xs font-semibold text-red-500 hover:bg-red-500/10"
+                className="swiss-mono border border-red-600/60 px-5 py-3 text-red-600 hover:bg-red-600 hover:text-white"
               >
-                Cancel Appointment
+                CANCEL APPOINTMENT
               </button>
             </div>
           </div>

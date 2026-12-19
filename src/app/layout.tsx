@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import { cookies } from "next/headers";
 import "./globals.css";
 import { getPublicSalonData } from "@/lib/salon-data";
@@ -9,55 +9,64 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ChatConcierge } from "@/components/ChatConcierge";
 
-const cormorant = Cormorant_Garamond({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-cormorant",
+  variable: "--font-space",
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
   display: "swap",
 });
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://metrothesalon.net");
+  (process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "https://metrothesalon.net");
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Metro The Salon | Luxury Hair, Skin, Nails & Bridal — Maninagar, Ahmedabad (Since 1960)",
-    template: "%s | Metro The Salon — Ahmedabad",
+    default: "METRO STUDIO — Hair Atelier & Bridal Lab · Maninagar, Ahmedabad (Est. 1960)",
+    template: "%s — METRO STUDIO Ahmedabad",
   },
   description:
-    "Established in 1960 in Maninagar, Ahmedabad. Book precision haircuts, Wella & Schwarzkopf colour, GK Keratin, O3+ facials, Bluesky nails, and private-suite Gujarati bridal couture online.",
+    "Hair Atelier & Bridal Studio in Maninagar, Ahmedabad since 1960. Transparent ₹ menu, live IST appointment booking, Wella/Schwarzkopf colour, GK Keratin, O3+ clinical facials, and private-suite Gujarati bridal couture.",
   keywords: [
     "Metro The Salon",
+    "Metro Studio Ahmedabad",
     "best salon in Maninagar Ahmedabad",
     "luxury unisex salon Ahmedabad",
     "Gujarati bridal makeup Ahmedabad",
     "hair spa Kankaria Maninagar",
     "GK Keratin Ahmedabad",
-    "nail salon Maninagar",
   ],
   openGraph: {
     type: "website",
     locale: "en_IN",
-    siteName: "Metro The Salon",
-    title: "Metro The Salon | Heritage Luxury Hair, Skin, Nails & Bridal — Ahmedabad",
+    siteName: "METRO STUDIO · Metro The Salon",
+    title: "METRO STUDIO — Hair Atelier & Bridal Lab · Ahmedabad (Est. 1960)",
     description:
-      "Six decades of bespoke hair, skin, nails, and Gujarati bridal couture in Maninagar, Ahmedabad. 1,023+ verified Google reviews.",
-    images: [{ url: "/images/hero-salon.jpg", width: 1200, height: 675, alt: "Metro The Salon Maninagar Ahmedabad Interior" }],
+      "Sixty-six years of precision hairdressing, colour science, and Gujarati bridal couture in Maninagar, Ahmedabad.",
+    images: [
+      {
+        url: "/images/hero-salon.jpg",
+        width: 1200,
+        height: 675,
+        alt: "Metro Studio — Maninagar, Ahmedabad",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Metro The Salon | Luxury Salon in Maninagar, Ahmedabad Since 1960",
+    title: "METRO STUDIO — Ahmedabad · Est. 1960",
     description:
-      "Book appointments online with live availability, bridal package estimator, and multilingual AI Beauty Concierge.",
+      "Reserve live IST sessions online, estimate bridal packages in ₹, or consult our multilingual AI Concierge.",
     images: ["/images/hero-salon.jpg"],
   },
   alternates: {
@@ -90,7 +99,8 @@ export default async function RootLayout({
     foundingDate: "1960",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Metro House, 32, Pushpkunj Rd, opposite Idgah Masjid, Prankunj Society, Kankaria, Maninagar",
+      streetAddress:
+        "Metro House, 32, Pushpkunj Rd, opposite Idgah Masjid, Prankunj Society, Kankaria, Maninagar",
       addressLocality: "Ahmedabad",
       addressRegion: "GJ",
       postalCode: "380028",
@@ -122,7 +132,7 @@ export default async function RootLayout({
   return (
     <html
       lang={initialLocale}
-      className={`${cormorant.variable} ${jakarta.variable}`}
+      className={`${spaceGrotesk.variable} ${plexMono.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -140,7 +150,7 @@ export default async function RootLayout({
       <body className="min-h-dvh flex flex-col antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#d4a672] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0a1612]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[var(--accent-botanical)] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:uppercase focus:text-[var(--accent-botanical-ink)]"
         >
           Skip to main content
         </a>

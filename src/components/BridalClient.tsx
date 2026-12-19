@@ -2,14 +2,6 @@
 
 import { useState, useMemo } from "react";
 import Image from "next/image";
-import {
-  Crown,
-  CheckCircle2,
-  MessageCircle,
-  Sparkles,
-  Loader2,
-  Calendar,
-} from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 import {
   BridalEstimateInput,
@@ -64,7 +56,9 @@ export function BridalClient({ settings }: { settings: SiteSettings }) {
     () =>
       calculateBridalEstimate({
         packageType,
-        eventsSelected: eventsSelected.length ? eventsSelected : ["Wedding Day (Pheras)"],
+        eventsSelected: eventsSelected.length
+          ? eventsSelected
+          : ["Wedding Day (Pheras)"],
         makeupTier,
         venueType,
         familyMembersCount,
@@ -133,36 +127,35 @@ export function BridalClient({ settings }: { settings: SiteSettings }) {
 
   return (
     <div>
-      {/* Hero Banner */}
-      <section className="relative overflow-hidden bg-[#0a1f19] py-16 text-[#f5f0e6] lg:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
+      {/* Dark Architectural Bridal Header */}
+      <section className="border-b border-[var(--rule)] bg-[#0c0d0c] py-14 text-[#f5f4f0] lg:py-20">
+        <div className="mx-auto grid max-w-[1440px] items-end gap-10 px-4 sm:px-8 lg:grid-cols-12 lg:px-12">
           <div className="lg:col-span-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#d4a672]/40 bg-[#7a1f2b]/50 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#f5d8b2]">
-              <Crown className="h-3.5 w-3.5" />
-              {t.bridalPage.eyebrow}
+            <span className="swiss-mono text-[#a6aba6]">
+              PRIVATE BRIDAL ATELIER · MANINAGAR, AHMEDABAD
             </span>
-            <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight sm:text-6xl">
+            <h1 className="swiss-display mt-3 text-4xl uppercase text-[#f5f4f0] sm:text-6xl">
               {t.bridalPage.title}
             </h1>
-            <p className="mt-4 text-sm leading-relaxed text-[#c8d3ce] sm:text-base">
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#b8bdb7]">
               {t.bridalPage.subtitle}
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-4 lg:col-span-6">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-3xl border border-white/10">
+          <div className="grid grid-cols-2 gap-3 lg:col-span-6">
+            <div className="relative aspect-[3/4] overflow-hidden bg-[#171918]">
               <Image
                 src="/images/bridal-look.jpg"
-                alt="Gujarati Bride Couture Look"
+                alt="Gujarati bridal couture at Metro Studio"
                 fill
                 priority
                 sizes="(max-width: 1024px) 50vw, 25vw"
                 className="object-cover"
               />
             </div>
-            <div className="relative mt-6 aspect-[3/4] overflow-hidden rounded-3xl border border-white/10">
+            <div className="relative aspect-[3/4] overflow-hidden bg-[#171918]">
               <Image
                 src="/images/bridal-suite.jpg"
-                alt="Metro House Private Bridal Suite"
+                alt="Private Crimson Bridal Suite inside Metro House"
                 fill
                 sizes="(max-width: 1024px) 50vw, 25vw"
                 className="object-cover"
@@ -172,38 +165,35 @@ export function BridalClient({ settings }: { settings: SiteSettings }) {
         </div>
       </section>
 
-      {/* Interactive Bridal Estimator */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
-        <div className="max-w-2xl">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent-copper)]">
-            <Sparkles className="h-3.5 w-3.5" />
-            Live Package Configurator
+      {/* Swiss 12-Col Bridal Estimator */}
+      <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-8 lg:px-12 lg:py-20">
+        <div className="border-b border-[var(--rule-strong)] pb-6">
+          <span className="swiss-mono text-[var(--text-muted)]">
+            INTERACTIVE PACKAGE CONFIGURATOR · INR (₹)
           </span>
-          <h2 className="mt-2 font-serif text-3xl font-semibold text-[var(--text-primary)] sm:text-5xl">
+          <h2 className="swiss-heading mt-2 text-3xl uppercase text-[var(--text-primary)] sm:text-5xl">
             {t.bridalPage.estimatorTitle}
           </h2>
-          <p className="mt-3 text-sm text-[var(--text-secondary)]">
+          <p className="mt-2 max-w-2xl text-sm text-[var(--text-secondary)]">
             {t.bridalPage.estimatorSubtitle}
           </p>
         </div>
 
         {result ? (
-          <div className="surface-card mt-10 max-w-2xl rounded-3xl p-8">
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-500">
-              <CheckCircle2 className="h-6 w-6" />
-            </div>
-            <h3 className="mt-4 font-serif text-3xl font-semibold text-[var(--text-primary)]">
+          <div className="swiss-panel-strong mt-10 max-w-2xl p-8">
+            <span className="swiss-mono text-[var(--text-muted)]">
+              CONFIRMED · REF {result.enquiryCode}
+            </span>
+            <h3 className="swiss-heading mt-2 text-3xl uppercase text-[var(--text-primary)]">
               {t.bridalPage.successTitle}
             </h3>
             <p className="mt-2 text-sm text-[var(--text-secondary)]">
               {t.bridalPage.successBody}
             </p>
-            <div className="mt-5 rounded-2xl bg-[var(--bg-subtle)] p-4 text-sm">
-              <p>
-                <strong>Reference:</strong> {result.enquiryCode}
-              </p>
+            <div className="mt-6 border-y border-[var(--rule)] py-4 font-mono text-sm">
+              <p>REFERENCE: {result.enquiryCode}</p>
               <p className="mt-1">
-                <strong>Estimated Range:</strong> {formatInr(estimate.minInr)} –{" "}
+                ESTIMATED RANGE: {formatInr(estimate.minInr)} –{" "}
                 {formatInr(estimate.maxInr)}
               </p>
             </div>
@@ -212,33 +202,31 @@ export function BridalClient({ settings }: { settings: SiteSettings }) {
                 href={result.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-[#062111]"
+                className="btn-botanical swiss-mono px-6 py-3.5"
               >
-                <MessageCircle className="h-4 w-4" />
-                {t.bridalPage.sendViaWhatsapp}
+                {t.bridalPage.sendViaWhatsapp} ↗
               </a>
               <button
                 type="button"
                 onClick={() => setResult(null)}
-                className="btn-outline-luxury rounded-full px-5 py-3 text-sm font-medium"
+                className="btn-swiss-outline swiss-mono px-5 py-3.5"
               >
-                Build Another Estimate
+                NEW ESTIMATE
               </button>
             </div>
           </div>
         ) : (
           <form
             onSubmit={handleSubmit}
-            className="mt-10 grid gap-8 lg:grid-cols-12"
+            className="mt-10 grid gap-10 lg:grid-cols-12"
           >
-            {/* Left Configurator Controls */}
-            <div className="surface-card space-y-6 rounded-3xl p-6 sm:p-8 lg:col-span-7">
-              {/* Package Type */}
+            {/* Left 7 Cols: Configuration Controls */}
+            <div className="space-y-8 lg:col-span-7">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                  {t.bridalPage.packageType}
-                </label>
-                <div className="mt-3 grid grid-cols-2 gap-2.5">
+                <p className="swiss-mono text-[var(--text-muted)]">
+                  01 / {t.bridalPage.packageType}
+                </p>
+                <div className="mt-3 grid grid-cols-2 border border-[var(--rule)]">
                   {(
                     [
                       ["bridal", t.bridalPage.bride],
@@ -251,10 +239,10 @@ export function BridalClient({ settings }: { settings: SiteSettings }) {
                       key={val}
                       type="button"
                       onClick={() => setPackageType(val)}
-                      className={`rounded-2xl border px-4 py-3 text-left text-sm font-medium transition ${
+                      className={`border-b border-r border-[var(--rule)] px-4 py-4 text-left text-sm font-medium transition ${
                         packageType === val
-                          ? "border-[var(--accent-copper)] bg-[var(--accent-copper-soft)] text-[var(--text-primary)]"
-                          : "border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-secondary)]"
+                          ? "bg-[var(--accent-botanical)] text-[var(--accent-botanical-ink)]"
+                          : "bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
                       }`}
                     >
                       {label}
@@ -263,12 +251,11 @@ export function BridalClient({ settings }: { settings: SiteSettings }) {
                 </div>
               </div>
 
-              {/* Events */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                  {t.bridalPage.eventsLabel}
-                </label>
-                <div className="mt-3 flex flex-wrap gap-2">
+                <p className="swiss-mono text-[var(--text-muted)]">
+                  02 / {t.bridalPage.eventsLabel}
+                </p>
+                <div className="mt-3 grid gap-2 sm:grid-cols-2">
                   {EVENT_OPTIONS.map((ev) => {
                     const selected = eventsSelected.includes(ev);
                     return (
@@ -276,34 +263,34 @@ export function BridalClient({ settings }: { settings: SiteSettings }) {
                         key={ev}
                         type="button"
                         onClick={() => toggleEvent(ev)}
-                        className={`rounded-full px-3.5 py-2 text-xs font-medium transition ${
+                        className={`flex items-center justify-between border px-4 py-3 text-left text-xs font-medium uppercase tracking-wider transition ${
                           selected
-                            ? "bg-[var(--accent-copper)] text-[#0a1612]"
-                            : "border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-secondary)]"
+                            ? "border-[var(--rule-strong)] bg-[var(--text-primary)] text-[var(--bg-page)]"
+                            : "border-[var(--rule)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:border-[var(--rule-strong)]"
                         }`}
                       >
-                        {ev}
+                        <span>{ev}</span>
+                        <span className="font-mono">{selected ? "■" : "+"}</span>
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              {/* Makeup Tier */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                  {t.bridalPage.makeupTierLabel}
-                </label>
-                <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
+                <p className="swiss-mono text-[var(--text-muted)]">
+                  03 / {t.bridalPage.makeupTierLabel}
+                </p>
+                <div className="mt-3 grid gap-2 sm:grid-cols-3">
                   {TIER_OPTIONS.map((tier) => (
                     <button
                       key={tier}
                       type="button"
                       onClick={() => setMakeupTier(tier)}
-                      className={`rounded-2xl border px-3.5 py-3 text-center text-xs font-semibold transition ${
+                      className={`border px-4 py-3.5 text-center font-mono text-xs uppercase transition ${
                         makeupTier === tier
-                          ? "border-[var(--accent-copper)] bg-[var(--accent-copper-soft)] text-[var(--text-primary)]"
-                          : "border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-secondary)]"
+                          ? "border-[var(--rule-strong)] bg-[var(--accent-botanical)] text-[var(--accent-botanical-ink)]"
+                          : "border-[var(--rule)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]"
                       }`}
                     >
                       {tier}
@@ -312,29 +299,44 @@ export function BridalClient({ settings }: { settings: SiteSettings }) {
                 </div>
               </div>
 
-              {/* Venue & Family Count */}
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-6 border-t border-[var(--rule)] pt-6 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                    {t.bridalPage.venueLabel}
+                  <label
+                    htmlFor="bridal-venue"
+                    className="swiss-mono block text-[var(--text-muted)]"
+                  >
+                    04 / {t.bridalPage.venueLabel}
                   </label>
                   <select
+                    id="bridal-venue"
+                    name="venueType"
                     value={venueType}
                     onChange={(e) =>
-                      setVenueType(e.target.value as BridalEstimateInput["venueType"])
+                      setVenueType(
+                        e.target.value as BridalEstimateInput["venueType"]
+                      )
                     }
-                    className="mt-2 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent-copper)]"
+                    className="mt-2 w-full border border-[var(--rule-strong)] bg-[var(--bg-elevated)] px-3.5 py-3 text-sm text-[var(--text-primary)] outline-none"
                   >
-                    <option value="In-Salon Bridal Suite">{t.bridalPage.inSalon}</option>
-                    <option value="On-Location (Ahmedabad)">{t.bridalPage.onLocation}</option>
+                    <option value="In-Salon Bridal Suite">
+                      {t.bridalPage.inSalon}
+                    </option>
+                    <option value="On-Location (Ahmedabad)">
+                      {t.bridalPage.onLocation}
+                    </option>
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                    {t.bridalPage.familyCount}: {familyMembersCount}
+                  <label
+                    htmlFor="bridal-family-count"
+                    className="swiss-mono block text-[var(--text-muted)]"
+                  >
+                    05 / {t.bridalPage.familyCount}: {familyMembersCount}
                   </label>
                   <input
+                    id="bridal-family-count"
+                    name="familyMembersCount"
                     type="range"
                     min={0}
                     max={12}
@@ -345,118 +347,138 @@ export function BridalClient({ settings }: { settings: SiteSettings }) {
                 </div>
               </div>
 
-              <label className="flex cursor-pointer items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3.5 text-sm">
+              <label className="flex cursor-pointer items-center justify-between border border-[var(--rule)] bg-[var(--bg-elevated)] p-4 text-sm">
+                <span>{t.bridalPage.requestTrial}</span>
                 <input
                   type="checkbox"
                   checked={trialRequested}
                   onChange={(e) => setTrialRequested(e.target.checked)}
                   className="h-4 w-4"
                 />
-                <span>{t.bridalPage.requestTrial}</span>
               </label>
             </div>
 
-            {/* Right Sticky Estimate + Guest Form */}
+            {/* Right 5 Cols: Live Estimate Block + Guest Form */}
             <div className="space-y-6 lg:col-span-5">
-              <div className="rounded-3xl border border-[#d4a672]/40 bg-[#0a1f19] p-6 text-[#f5f0e6]">
-                <span className="text-xs uppercase tracking-[0.2em] text-[#d4a672]">
+              <div className="bg-[#16382e] p-6 text-[#faf9f6]">
+                <span className="swiss-mono text-[#c5d6d0]">
                   {t.bridalPage.estimatedInvestment}
                 </span>
-                <p className="mt-2 font-serif text-4xl font-semibold text-[#f8f4ec]">
+                <p className="mt-2 font-mono text-3xl font-medium tabular-nums sm:text-4xl">
                   {formatInr(estimate.minInr)} – {formatInr(estimate.maxInr)}
                 </p>
-                <p className="mt-2 text-xs text-[#b7c4be]">
-                  {eventsSelected.length} event(s) · {makeupTier} · {venueType}
-                  {familyMembersCount > 0 ? ` · +${familyMembersCount} family` : ""}
+                <p className="swiss-mono mt-3 text-[10px] text-[#c5d6d0]">
+                  {eventsSelected.length} EVENT(S) · {makeupTier} · {venueType}
+                  {familyMembersCount > 0 ? ` · +${familyMembersCount} FAMILY` : ""}
                 </p>
               </div>
 
-              <div className="surface-card space-y-4 rounded-3xl p-6">
+              <div className="swiss-panel-strong space-y-4 p-6">
                 <div>
-                  <label className="block text-xs font-medium text-[var(--text-secondary)]">
+                  <label
+                    htmlFor="bridal-event-date"
+                    className="swiss-mono block text-[var(--text-muted)]"
+                  >
                     {t.bridalPage.eventDate} *
                   </label>
-                  <div className="relative mt-1">
-                    <Calendar className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--accent-copper)]" />
-                    <input
-                      type="date"
-                      required
-                      value={eventDate}
-                      onChange={(e) => setEventDate(e.target.value)}
-                      className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] py-2.5 pl-10 pr-3 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent-copper)]"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-medium text-[var(--text-secondary)]">
-                    {t.booking.fullName} *
-                  </label>
                   <input
-                    type="text"
+                    id="bridal-event-date"
+                    name="eventDate"
+                    type="date"
                     required
-                    value={customerName}
-                    onChange={(e) => setCustomerName(e.target.value)}
-                    placeholder="e.g., Krupa Patel"
-                    className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent-copper)]"
+                    value={eventDate}
+                    onChange={(e) => setEventDate(e.target.value)}
+                    className="mt-1.5 w-full border border-[var(--rule)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm outline-none focus:border-[var(--rule-strong)]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[var(--text-secondary)]">
+                  <label
+                    htmlFor="bridal-name"
+                    className="swiss-mono block text-[var(--text-muted)]"
+                  >
+                    {t.booking.fullName} *
+                  </label>
+                  <input
+                    id="bridal-name"
+                    name="customerName"
+                    type="text"
+                    autoComplete="name"
+                    required
+                    value={customerName}
+                    onChange={(e) => setCustomerName(e.target.value)}
+                    placeholder="Krupa Patel"
+                    className="mt-1.5 w-full border border-[var(--rule)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm outline-none focus:border-[var(--rule-strong)]"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="bridal-phone"
+                    className="swiss-mono block text-[var(--text-muted)]"
+                  >
                     {t.booking.phoneLabel} *
                   </label>
                   <input
+                    id="bridal-phone"
+                    name="customerPhone"
                     type="tel"
+                    autoComplete="tel"
                     required
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
                     placeholder="+91 98250 XXXXX"
-                    className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent-copper)]"
+                    className="mt-1.5 w-full border border-[var(--rule)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm outline-none focus:border-[var(--rule-strong)]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[var(--text-secondary)]">
+                  <label
+                    htmlFor="bridal-email"
+                    className="swiss-mono block text-[var(--text-muted)]"
+                  >
                     {t.booking.emailOptional}
                   </label>
                   <input
+                    id="bridal-email"
+                    name="customerEmail"
                     type="email"
+                    autoComplete="email"
                     value={customerEmail}
                     onChange={(e) => setCustomerEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent-copper)]"
+                    className="mt-1.5 w-full border border-[var(--rule)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm outline-none focus:border-[var(--rule-strong)]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[var(--text-secondary)]">
+                  <label
+                    htmlFor="bridal-notes"
+                    className="swiss-mono block text-[var(--text-muted)]"
+                  >
                     {t.booking.notesOptional}
                   </label>
                   <textarea
+                    id="bridal-notes"
+                    name="notes"
                     rows={2}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Outfit colour, ceremony timing, inspiration..."
-                    className="mt-1 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent-copper)]"
+                    placeholder="Outfit colour, phera timing, inspiration..."
+                    className="mt-1.5 w-full border border-[var(--rule)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm outline-none focus:border-[var(--rule-strong)]"
                   />
                 </div>
 
-                {error && <p className="text-xs font-medium text-red-500">{error}</p>}
+                {error && <p className="font-mono text-xs text-red-600">{error}</p>}
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="btn-copper flex w-full items-center justify-center gap-2 rounded-full py-3.5 text-sm font-semibold disabled:opacity-60"
+                  className="btn-botanical swiss-mono w-full py-4 disabled:opacity-50"
                 >
-                  {submitting ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      {t.bridalPage.submitting}
-                    </>
-                  ) : (
-                    t.bridalPage.submitEnquiry
-                  )}
+                  {submitting
+                    ? t.bridalPage.submitting
+                    : `${t.bridalPage.submitEnquiry} →`}
                 </button>
               </div>
             </div>
