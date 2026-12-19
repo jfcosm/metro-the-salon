@@ -210,37 +210,58 @@ export function calculateBridalEstimate(input: BridalEstimateInput): {
   minInr: number;
   maxInr: number;
 } {
-  const baseByType: Record<BridalEstimateInput["packageType"], number> = {
-    bridal: 18500,
-    groom: 6500,
-    family: 24000,
-    festive_navratri: 5500,
-  };
+  // Grounded directly on Metro The Salon Official 2027-28 Edition Brochures:
+  // Wedding/Reception: HD ₹15,500 | Airbrush ₹20,500
+  // Occasion (Engagement/Mehendi/Haldi/Cocktail): HD ₹10,500 | Airbrush ₹12,500
+  // Side Bride/Guest: HD ₹5,000 | Airbrush ₹7,000
+  // Groom: Makeup ₹2,800 · Signature ₹3,800 · Elite ₹5,800 · Royal ₹7,300
+  const isAirbrush = input.makeupTier !== "HD Luxury";
+  const isEditorial = input.makeupTier === "Signature Editorial";
 
-  const tierMultiplier: Record<BridalEstimateInput["makeupTier"], number> = {
-    "HD Luxury": 1.0,
-    "Airbrush Couture": 1.35,
-    "Signature Editorial": 1.55,
-  };
+  const hasWeddingOrReception = input.eventsSelected.some((e) =>
+    /wedding|reception/i.test(e)
+  );
+  const occasionEventsCount = input.eventsSelected.filter(
+    (e) => !/wedding|reception/i.test(e)
+  ).length;
+  const weddingEventsCount = input.eventsSelected.filter((e) =>
+    /wedding|reception/i.test(e)
+  ).length;
 
-  const eventCount = Math.max(1, input.eventsSelected.length);
-  const extraEventsCost =
-    eventCount > 1
-      ? (eventCount - 1) * (input.packageType === "groom" ? 3200 : 7500)
-      : 0;
+  let baseTotal = 0;
+
+  if (input.packageType === "groom") {
+    baseTotal = isEditorial ? 7300 : isAirbrush ? 5800 : 3800;
+    if (input.eventsSelected.length > 1) {
+      baseTotal += (input.eventsSelected.length - 1) * 2800;
+    }
+  } else if (input.packageType === "festive_navratri") {
+    const perEvent = isAirbrush ? 7000 : 5000;
+    baseTotal = Math.max(1, input.eventsSelected.length) * perEvent;
+  } else {
+    const weddingRate = isAirbrush ? 20500 : 15500;
+    const occasionRate = isAirbrush ? 12500 : 10500;
+    if (hasWeddingOrReception) {
+      baseTotal += weddingEventsCount * weddingRate;
+      baseTotal += occasionEventsCount * occasionRate;
+    } else {
+      baseTotal += Math.max(1, input.eventsSelected.length) * occasionRate;
+    }
+    if (isEditorial) {
+      baseTotal += 4500; // Pre-bridal skin / editorial add-on buffer
+    }
+  }
 
   const venuePremium =
     input.venueType === "On-Location (Ahmedabad)" ? 5000 : 0;
 
-  const familyCost = Math.max(0, input.familyMembersCount) * 4500;
+  const perGuestRate = isAirbrush ? 7000 : 5000;
+  const familyCost = Math.max(0, input.familyMembersCount) * perGuestRate;
   const trialCost = input.trialRequested ? 3500 : 0;
 
-  const base = Math.round(
-    baseByType[input.packageType] * tierMultiplier[input.makeupTier]
-  );
-
-  const minInr = Math.round((base + extraEventsCost + venuePremium + familyCost + trialCost) / 500) * 500;
-  const maxInr = Math.round((minInr * 1.22) / 500) * 500;
+  const minInr =
+    Math.round((baseTotal + venuePremium + familyCost + trialCost) / 500) * 500;
+  const maxInr = Math.round((minInr * 1.15) / 500) * 500;
 
   return { minInr, maxInr };
 }

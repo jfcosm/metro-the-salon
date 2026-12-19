@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n/context";
@@ -38,18 +38,70 @@ export function HomeClient({
 }: HomeClientProps) {
   const { locale, t } = useI18n();
 
-  const heroServices = services.filter((s) => s.isFeatured).slice(0, 4);
-  const [activeServiceId, setActiveServiceId] = useState<number>(
-    heroServices[0]?.id ?? services[0]?.id ?? 0
-  );
+  // Official 2027-28 Dual Experience Mode: Women Atelier (#16382E) vs Men's Grooming (#781224)
+  const [heroEdition, setHeroEdition] = useState<"women" | "men">("women");
+  const [brandCategory, setBrandCategory] = useState<string>("all");
+
+  const heroServices = useMemo(() => {
+    const preferredSlugs =
+      heroEdition === "women"
+        ? [
+            "restyle-transformation-cut-women",
+            "global-hair-color-zero-ammonia-women",
+            "partial-highlights-women",
+            "cysteine-keratin-botox-women",
+          ]
+        : [
+            "classic-precision-haircut-men",
+            "luxury-clean-shave-men",
+            "zero-ammonia-hair-color-men",
+            "elite-groom-package",
+          ];
+
+    const matched = preferredSlugs
+      .map((slug) => services.find((s) => s.slug === slug))
+      .filter((s): s is Service => Boolean(s));
+
+    if (matched.length >= 4) return matched;
+    return services
+      .filter((s) => s.audience === heroEdition || s.audience === "unisex")
+      .slice(0, 4);
+  }, [heroEdition, services]);
+
+  const [selectedByEdition, setSelectedByEdition] = useState<{
+    women: number | null;
+    men: number | null;
+  }>({ women: null, men: null });
 
   const activeService =
-    heroServices.find((s) => s.id === activeServiceId) ||
+    heroServices.find((s) => s.id === selectedByEdition[heroEdition]) ||
     heroServices[0] ||
     services[0];
 
-  const featuredIndex = services.filter((s) => s.isFeatured).slice(0, 8);
+  const featuredIndex = useMemo(
+    () => services.filter((s) => s.isFeatured).slice(0, 8),
+    [services]
+  );
+
   const categoryMap = new Map(categories.map((c) => [c.id, c.name]));
+
+  const brandCategories = useMemo(
+    () => Array.from(new Set(brands.map((b) => b.category))),
+    [brands]
+  );
+
+  const visibleBrands = useMemo(
+    () =>
+      brandCategory === "all"
+        ? brands
+        : brands.filter((b) => b.category === brandCategory),
+    [brands, brandCategory]
+  );
+
+  const luxuryMakeupBrands = useMemo(
+    () => brands.filter((b) => b.category === "Luxury Makeup Portfolio"),
+    [brands]
+  );
 
   const beforeAfterItem =
     gallery.find((g) => g.itemType === "before_after" && g.beforeImageUrl) || {
@@ -64,21 +116,24 @@ export function HomeClient({
   const whatsappUrl = buildWhatsAppDeepLink(
     settings.whatsappNumber,
     activeService
-      ? `Namaste Metro Studio! I'd like to enquire about ${activeService.name} (${formatInr(activeService.priceInr)}) at Metro House, Maninagar.`
-      : "Namaste Metro Studio! I'd like to book a session at Metro House, Maninagar."
+      ? `Namaste Metro The Salon! I'd like to enquire about ${activeService.name} (${formatInr(activeService.priceInr)}) at Metro House, Kankaria–Maninagar.`
+      : "Namaste Metro The Salon! I'd like to book a session at Metro House, Kankaria–Maninagar."
   );
 
   const sublineByLocale: Record<string, string> = {
-    en: "HAIR ATELIER & BRIDAL LAB / MANINAGAR, AHMEDABAD · EST. 1960",
-    gu: "હેર એટેલિયર અને બ્રાઇડલ લેબ / મણિનગર, અમદાવાદ · 1960 થી",
-    hi: "हेयर एटेलियर व ब्राइडल लैब / मणिनगर, अहमदाबाद · 1960 से",
-    es: "ATELIER CAPILAR Y ESTUDIO NUPCIAL / MANINAGAR, AHMEDABAD · EST. 1960",
+    en: "EXCELLENCE SINCE 1960 · KANKARIA, MANINAGAR, AHMEDABAD · 2027–28 EDITION",
+    gu: "1960 થી શ્રેષ્ઠતા · કાંકરિયા, મણિનગર, અમદાવાદ · 2027–28 એડિશન",
+    hi: "1960 से उत्कृष्टता · कांकरिया, मणिनगर, अहमदाबाद · 2027–28 एडिशन",
+    es: "EXCELENCIA DESDE 1960 · KANKARIA, MANINAGAR, AHMEDABAD · EDICIÓN 2027–28",
   };
+
+  const isMen = heroEdition === "men";
+  const ctaClass = isMen ? "btn-oxblood" : "btn-botanical";
 
   return (
     <div className="overflow-x-clip">
       {/* =====================================================================
-          00 / MONUMENTAL SWISS HERO — INTERACTIVE SESSION BUILDER
+          00 / MONUMENTAL SWISS HERO — DUAL WOMEN (#16382E) / MEN (#781224)
       ====================================================================== */}
       <section className="border-b border-[var(--rule)]">
         <div className="mx-auto max-w-[1440px] px-4 pb-16 pt-5 sm:px-8 sm:pt-7 lg:px-12 lg:pb-20">
@@ -94,20 +149,28 @@ export function HomeClient({
               <p className="swiss-mono tabular-nums text-[var(--text-muted)]">
                 {settings.googleRating.toFixed(1)}★ ·{" "}
                 {settings.googleReviewCount.toLocaleString("en-IN")}+{" "}
-                {t.hero.verifiedGoogle} · {settings.yearsLegacy} YRS
+                {t.hero.verifiedGoogle} · {brands.length} PARTNER HOUSES
               </p>
             </div>
           </div>
 
           {/* 12-Column Swiss Asymmetric Split */}
           <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:gap-12">
-            {/* LEFT 6 COLS: Sharp Uncropped Editorial Photography Duo */}
+            {/* LEFT 6 COLS: Editorial Photo + Authentic 2027-28 Brochure Art Plate */}
             <div className="lg:col-span-6">
               <div className="grid grid-cols-2 gap-3 sm:gap-4">
-                <div className="relative aspect-[3/4] overflow-hidden bg-[var(--bg-subtle)]">
+                <div className="relative aspect-[3/4] overflow-hidden border border-[var(--rule)] bg-[var(--bg-subtle)]">
                   <Image
-                    src="/images/hair-after.jpg"
-                    alt="Glossy dimensional hair transformation at Metro Studio Ahmedabad"
+                    src={
+                      isMen
+                        ? "/images/styling-copper.jpg"
+                        : "/images/hair-after.jpg"
+                    }
+                    alt={
+                      isMen
+                        ? "Metro Men's Grooming floor — brushed copper and forest emerald interior"
+                        : "Glossy dimensional hair transformation at Metro Studio Ahmedabad"
+                    }
                     fill
                     priority
                     fetchPriority="high"
@@ -115,10 +178,18 @@ export function HomeClient({
                     className="object-cover"
                   />
                 </div>
-                <div className="relative aspect-[3/4] overflow-hidden bg-[var(--bg-subtle)]">
+                <div className="relative aspect-[3/4] overflow-hidden border border-[var(--rule)] bg-[var(--bg-subtle)]">
                   <Image
-                    src="/images/styling-copper.jpg"
-                    alt="Custom brushed copper and forest emerald styling station at Metro House"
+                    src={
+                      isMen
+                        ? "/brand/men-cover-art.jpg"
+                        : "/brand/women-cover-art.jpg"
+                    }
+                    alt={
+                      isMen
+                        ? "Metro The Men's Grooming Experience 2027-28 official cover artwork"
+                        : "Metro Exclusively for Women 2027-28 official botanical cover artwork"
+                    }
                     fill
                     sizes="(max-width: 1024px) 50vw, 25vw"
                     className="object-cover"
@@ -127,20 +198,48 @@ export function HomeClient({
               </div>
               <div className="mt-3 flex flex-col justify-between gap-1 text-[var(--text-muted)] sm:flex-row">
                 <p className="swiss-mono">
-                  01 / EDITORIAL TRANSFORMATION — KERATIN GLOSS
+                  {isMen
+                    ? "01 / THE MEN'S GROOMING EXPERIENCE"
+                    : "01 / HAIR · SKIN · MAKEUP · NAIL"}
                 </p>
                 <p className="swiss-mono">
-                  02 / ATELIER FURNISHING — COPPER &amp; EMERALD
+                  02 / OFFICIAL 2027–28 EDITION PLATE
                 </p>
               </div>
             </div>
 
-            {/* RIGHT 6 COLS: Interactive Ruled Service Selector + Instant Booking Dock */}
+            {/* RIGHT 6 COLS: Dual Women/Men Switcher + Interactive Official Rate Selector */}
             <div className="flex flex-col justify-between lg:col-span-6 lg:border-l lg:border-[var(--rule)] lg:pl-10">
               <div>
-                <div className="flex items-center justify-between border-b border-[var(--rule-strong)] pb-2.5">
+                {/* Official Dual Edition Switcher */}
+                <div className="mb-4 grid grid-cols-2 border border-[var(--rule-strong)]">
+                  <button
+                    type="button"
+                    onClick={() => setHeroEdition("women")}
+                    className={`swiss-mono py-2.5 text-center transition ${
+                      !isMen
+                        ? "bg-[var(--accent-botanical)] text-[var(--accent-botanical-ink)]"
+                        : "bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    WOMEN ATELIER
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setHeroEdition("men")}
+                    className={`swiss-mono border-l border-[var(--rule-strong)] py-2.5 text-center transition ${
+                      isMen
+                        ? "bg-[var(--accent-oxblood)] text-[var(--accent-oxblood-ink)]"
+                        : "bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    MEN&apos;S GROOMING
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-between border-b border-[var(--rule-strong)] pb-2">
                   <span className="swiss-mono text-[var(--text-muted)]">
-                    SELECT SESSION TO RESERVE
+                    SELECT SESSION · OFFICIAL 2027–28 RATES
                   </span>
                   <span className="swiss-mono text-[var(--text-muted)]">
                     INR (₹) / IST
@@ -155,8 +254,13 @@ export function HomeClient({
                       <button
                         key={svc.id}
                         type="button"
-                        onClick={() => setActiveServiceId(svc.id)}
-                        className={`group flex w-full items-start justify-between gap-4 px-3 py-3.5 text-left transition ${
+                        onClick={() =>
+                          setSelectedByEdition((prev) => ({
+                            ...prev,
+                            [heroEdition]: svc.id,
+                          }))
+                        }
+                        className={`group flex w-full items-start justify-between gap-4 px-3 py-3 text-left transition ${
                           selected
                             ? "bg-[var(--bg-subtle)]"
                             : "hover:bg-[var(--bg-subtle)]/50"
@@ -167,7 +271,7 @@ export function HomeClient({
                             <span className="swiss-mono text-[var(--text-muted)]">
                               0{idx + 1}
                             </span>
-                            <span className="text-base font-semibold uppercase tracking-[-0.02em] text-[var(--text-primary)] sm:text-xl">
+                            <span className="text-sm font-semibold uppercase tracking-[-0.02em] text-[var(--text-primary)] sm:text-lg">
                               {svc.name}
                             </span>
                           </div>
@@ -179,7 +283,7 @@ export function HomeClient({
                           <span className="font-mono text-sm font-medium tabular-nums text-[var(--text-primary)] sm:text-base">
                             {formatInr(svc.priceInr)}
                           </span>
-                          <span className="swiss-mono mt-1 block text-[10px] text-[var(--text-muted)]">
+                          <span className="swiss-mono mt-0.5 block text-[10px] text-[var(--text-muted)]">
                             {selected ? "SELECTED ■" : "SELECT"}
                           </span>
                         </div>
@@ -189,21 +293,21 @@ export function HomeClient({
                 </div>
               </div>
 
-              {/* Two-Box Swiss Booking Dock (Mirrors Approved Mockup!) */}
-              <div className="mt-6 grid gap-3 sm:grid-cols-12">
+              {/* Two-Box Swiss Booking Dock */}
+              <div className="mt-5 grid gap-3 sm:grid-cols-12">
                 <div className="flex flex-col justify-between border border-[var(--rule-strong)] bg-[var(--bg-elevated)] p-4 sm:col-span-7">
-                  <div className="border-b border-[var(--rule)] pb-3">
+                  <div className="border-b border-[var(--rule)] pb-2.5">
                     <span className="swiss-mono block text-[var(--text-muted)]">
-                      SELECTED:
+                      SELECTED ({isMen ? "MEN'S GROOMING" : "WOMEN ATELIER"}):
                     </span>
                     <p className="mt-1 text-sm font-semibold uppercase tracking-tight text-[var(--text-primary)]">
                       {activeService?.name || "Signature Session"}
                     </p>
                   </div>
-                  <div className="mt-3 grid grid-cols-2 gap-2">
+                  <div className="mt-2.5 grid grid-cols-2 gap-2">
                     <div>
                       <span className="swiss-mono block text-[10px] text-[var(--text-muted)]">
-                        INVESTMENT
+                        RATE ({activeService?.priceNote || "INR"})
                       </span>
                       <span className="font-mono text-sm font-medium tabular-nums text-[var(--text-primary)]">
                         {activeService ? formatInr(activeService.priceInr) : "—"}
@@ -226,9 +330,9 @@ export function HomeClient({
                       ? `/book?service=${activeService.slug}`
                       : "/book"
                   }
-                  className="btn-botanical flex min-h-[124px] flex-col justify-between p-5 sm:col-span-5"
+                  className={`${ctaClass} flex min-h-[118px] flex-col justify-between p-5 sm:col-span-5`}
                 >
-                  <span className="swiss-mono text-[10px] opacity-80">
+                  <span className="swiss-mono text-[10px] opacity-85">
                     LIVE IST SLOTS
                   </span>
                   <span className="flex items-end justify-between font-sans text-base font-semibold uppercase leading-tight tracking-tight">
@@ -240,8 +344,8 @@ export function HomeClient({
                 </Link>
               </div>
 
-              {/* Clean Secondary Utility Links */}
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 pt-2">
+              {/* Secondary Utility Row */}
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 pt-1">
                 <Link
                   href="/services"
                   className="swiss-mono text-[var(--text-primary)] underline underline-offset-4 hover:opacity-70"
@@ -263,14 +367,14 @@ export function HomeClient({
       </section>
 
       {/* =====================================================================
-          01 / EDITORIAL SERVICE INDEX (NO SYMMETRIC 3x3 CARDS)
+          01 / EDITORIAL TREATMENT INDEX (OFFICIAL 2027-28 RATES)
       ====================================================================== */}
       <section className="border-b border-[var(--rule)] py-16 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <span className="swiss-mono text-[var(--text-muted)]">
-                01 / MENU INDEX
+                01 / OFFICIAL 2027–28 MENU INDEX
               </span>
               <h2 className="swiss-heading mt-3 text-3xl uppercase text-[var(--text-primary)] sm:text-5xl">
                 {t.sections.curatedServicesTitle}
@@ -278,12 +382,32 @@ export function HomeClient({
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-[var(--text-secondary)]">
                 {t.sections.curatedServicesSubtitle}
               </p>
-              <Link
-                href="/services"
-                className="btn-swiss-outline swiss-mono mt-6 inline-flex items-center gap-2 px-5 py-3"
-              >
-                {t.sections.viewFullMenu} →
-              </Link>
+              <div className="mt-6 flex flex-col items-start gap-2.5">
+                <Link
+                  href="/services"
+                  className="btn-swiss-outline swiss-mono inline-flex items-center gap-2 px-5 py-3"
+                >
+                  {t.sections.viewFullMenu} ({services.length}) →
+                </Link>
+                <div className="flex flex-wrap gap-4 pt-1">
+                  <a
+                    href="/brochures/metro-women-2027-28.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="swiss-mono text-[var(--text-muted)] underline underline-offset-4 hover:text-[var(--text-primary)]"
+                  >
+                    WOMEN PDF ↗
+                  </a>
+                  <a
+                    href="/brochures/metro-men-2027-28.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="swiss-mono text-[var(--text-muted)] underline underline-offset-4 hover:text-[var(--text-primary)]"
+                  >
+                    MEN PDF ↗
+                  </a>
+                </div>
+              </div>
             </div>
 
             <div className="divide-y divide-[var(--rule)] border-t border-[var(--rule-strong)] lg:col-span-8">
@@ -308,7 +432,8 @@ export function HomeClient({
                       {categoryMap.get(service.categoryId) || "Atelier"}
                     </span>
                     <span className="font-mono text-xs text-[var(--text-secondary)]">
-                      {service.durationMin} {t.servicesPage.mins}
+                      {service.durationMin} {t.servicesPage.mins} ·{" "}
+                      {service.audience.toUpperCase()}
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-3 sm:col-span-2 sm:flex-col sm:items-end">
@@ -407,14 +532,14 @@ export function HomeClient({
       </section>
 
       {/* =====================================================================
-          03 / PRIVATE BRIDAL ATELIER — INVERTED OBSIDIAN BAND
+          03 / PRIVATE BRIDAL & GROOM ATELIER — OFFICIAL 2027-28 RATES + 16 MAKEUP HOUSES
       ====================================================================== */}
       <section className="border-b border-[var(--rule)] bg-[#0c0d0c] py-16 text-[#f5f4f0] lg:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5">
               <span className="swiss-mono text-[#a6aba6]">
-                03 / PRIVATE BRIDAL SUITE · AHMEDABAD
+                03 / PRIVATE BRIDAL &amp; GROOM ATELIER · 2027–28
               </span>
               <h2 className="swiss-heading mt-3 text-4xl uppercase text-[#f5f4f0] sm:text-5xl">
                 {t.sections.bridalTitle}
@@ -423,20 +548,31 @@ export function HomeClient({
                 {t.sections.bridalSubtitle}
               </p>
 
-              <dl className="mt-8 divide-y divide-white/15 border-y border-white/15 text-sm">
-                <div className="flex justify-between py-3">
-                  <dt className="swiss-mono text-[#a6aba6]">SUITE</dt>
-                  <dd>Private Crimson Velvet Room · Metro House</dd>
+              <dl className="mt-7 divide-y divide-white/15 border-y border-white/15 text-sm">
+                <div className="flex justify-between gap-2 py-3">
+                  <dt className="swiss-mono text-[#a6aba6]">★ WEDDING / RECEPTION</dt>
+                  <dd className="font-mono">HD ₹15,500 · AIRBRUSH ₹20,500</dd>
                 </div>
-                <div className="flex justify-between py-3">
-                  <dt className="swiss-mono text-[#a6aba6]">ARTISTRY</dt>
-                  <dd>HD Luxury · Airbrush Couture · Draping</dd>
+                <div className="flex justify-between gap-2 py-3">
+                  <dt className="swiss-mono text-[#a6aba6]">OCCASION MAKEUP</dt>
+                  <dd className="font-mono">HD ₹10,500 · AIRBRUSH ₹12,500</dd>
                 </div>
-                <div className="flex justify-between py-3">
-                  <dt className="swiss-mono text-[#a6aba6]">OCCASIONS</dt>
-                  <dd>Pheras · Sangeet · Reception · Navratri</dd>
+                <div className="flex justify-between gap-2 py-3">
+                  <dt className="swiss-mono text-[#a6aba6]">SIDE BRIDE / GUEST</dt>
+                  <dd className="font-mono">HD ₹5,000 · AIRBRUSH ₹7,000</dd>
+                </div>
+                <div className="flex justify-between gap-2 py-3">
+                  <dt className="swiss-mono text-[#a6aba6]">GROOM PACKAGES</dt>
+                  <dd className="font-mono">₹2,800 – ₹7,300 (★ ELITE ₹5,800)</dd>
                 </div>
               </dl>
+
+              {luxuryMakeupBrands.length > 0 && (
+                <p className="swiss-mono mt-4 text-[10px] leading-relaxed text-[#a6aba6]">
+                  LUXURY KIT ({luxuryMakeupBrands.length}):{" "}
+                  {luxuryMakeupBrands.map((b) => b.name).join(" · ")}
+                </p>
+              )}
 
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
@@ -446,7 +582,7 @@ export function HomeClient({
                   {t.sections.bridalCta} →
                 </Link>
                 <Link
-                  href="/book?service=signature-gujarati-bridal-hd"
+                  href="/book?service=wedding-reception-bridal-hd"
                   className="swiss-mono inline-flex items-center border border-white/30 px-6 py-3.5 text-[#f5f4f0] transition hover:bg-[#f5f4f0] hover:text-[#0c0d0c]"
                 >
                   {t.sections.bridalTrialCta}
@@ -550,35 +686,79 @@ export function HomeClient({
       </section>
 
       {/* =====================================================================
-          05 / INDEX OF 16 FORMULATIONS (SWISS CATALOG TABLE — ZERO BOX CLUTTER)
+          05 / INDEX OF ALL 36 OFFICIAL PARTNER HOUSES + BOTANICAL SKETCH
       ====================================================================== */}
       <section className="border-b border-[var(--rule)] py-16 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
           <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <span className="swiss-mono text-[var(--text-muted)]">
-                05 / FORMULATIONS &amp; PARTNERS
-              </span>
-              <h2 className="swiss-heading mt-3 text-3xl uppercase text-[var(--text-primary)] sm:text-5xl">
-                {t.sections.brandsTitle}
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
-                {t.sections.brandsSubtitle}
-              </p>
+            <div className="space-y-6 lg:col-span-4">
+              <div>
+                <span className="swiss-mono text-[var(--text-muted)]">
+                  05 / TRUSTED INTERNATIONAL PARTNERS ({brands.length})
+                </span>
+                <h2 className="swiss-heading mt-3 text-3xl uppercase text-[var(--text-primary)] sm:text-5xl">
+                  {brands.length} FORMULATIONS &amp; PARTNER HOUSES
+                </h2>
+                <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  We use only internationally trusted professional products across
+                  hair, skin, nails, men&apos;s grooming, and our 16-house luxury
+                  bridal makeup portfolio.
+                </p>
+              </div>
+
+              <div className="relative aspect-[16/9] overflow-hidden border border-[var(--rule)] bg-[#f4f2ee]">
+                <Image
+                  src="/brand/apothecary-sketch.jpg"
+                  alt="Metro The Salon botanical apothecary formulation illustration"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  className="object-contain p-3"
+                  loading="lazy"
+                />
+              </div>
+
+              {/* Pillar Filter Buttons */}
+              <div className="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setBrandCategory("all")}
+                  className={`swiss-mono border px-3 py-1.5 transition ${
+                    brandCategory === "all"
+                      ? "border-[var(--rule-strong)] bg-[var(--text-primary)] text-[var(--bg-page)]"
+                      : "border-[var(--rule)] text-[var(--text-secondary)] hover:border-[var(--rule-strong)]"
+                  }`}
+                >
+                  ALL ({brands.length})
+                </button>
+                {brandCategories.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setBrandCategory(cat)}
+                    className={`swiss-mono border px-3 py-1.5 transition ${
+                      brandCategory === cat
+                        ? "border-[var(--rule-strong)] bg-[var(--text-primary)] text-[var(--bg-page)]"
+                        : "border-[var(--rule)] text-[var(--text-secondary)] hover:border-[var(--rule-strong)]"
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div className="grid gap-x-10 border-t border-[var(--rule-strong)] sm:grid-cols-2 lg:col-span-8">
-              {brands.map((brand, idx) => (
+              {visibleBrands.map((brand, idx) => (
                 <div
                   key={brand.id}
-                  className="flex items-start justify-between gap-4 border-b border-[var(--rule)] py-4"
+                  className="flex items-start justify-between gap-4 border-b border-[var(--rule)] py-3.5"
                 >
                   <div className="min-w-0">
                     <div className="flex items-baseline gap-2.5">
                       <span className="swiss-mono text-[var(--text-muted)]">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
-                      <h3 className="text-base font-semibold tracking-tight text-[var(--text-primary)]">
+                      <h3 className="text-sm font-semibold tracking-tight text-[var(--text-primary)] sm:text-base">
                         {brand.name}
                       </h3>
                     </div>
@@ -675,7 +855,7 @@ export function HomeClient({
                 <div className="mt-4 space-y-1 font-mono text-xs text-[var(--text-secondary)]">
                   <p>RECEPTION: {settings.receptionPhone}</p>
                   <p>MOBILE / WHATSAPP: {settings.mobilePhone}</p>
-                  <p>EMAIL: {settings.email}</p>
+                  <p>EMAIL: {settings.email} · metrothesalon.pg@gmail.com</p>
                 </div>
               </div>
 

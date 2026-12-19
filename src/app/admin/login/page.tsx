@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState("admin@metrothesalon.net");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -71,6 +71,7 @@ export default function AdminLoginPage() {
               type="email"
               autoComplete="username"
               required
+              placeholder="staff@metrothesalon.net"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="mt-1.5 w-full border border-[var(--rule)] bg-[var(--bg-page)] px-3.5 py-2.5 text-sm outline-none focus:border-[var(--rule-strong)]"
@@ -107,13 +108,6 @@ export default function AdminLoginPage() {
             {loading ? "SIGNING IN..." : "SIGN IN TO STUDIO PORTAL →"}
           </button>
         </form>
-
-        <div className="mt-6 border border-[var(--rule)] bg-[var(--bg-subtle)] p-3.5 font-mono text-[11px] text-[var(--text-secondary)]">
-          <p className="font-semibold text-[var(--text-primary)]">
-            DEV CREDENTIALS:
-          </p>
-          <p className="mt-1">admin@metrothesalon.net / Metro@1960!</p>
-        </div>
       </div>
     </div>
   );

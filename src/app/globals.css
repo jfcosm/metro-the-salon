@@ -22,10 +22,16 @@
   --rule: light-dark(rgba(12, 12, 12, 0.14), rgba(245, 244, 240, 0.15));
   --rule-strong: light-dark(#0c0c0c, #f5f4f0);
 
-  /* Surgical Signature Botanical Accent */
+  /* Surgical Signature Accents — Official 2027-28 Dual System */
+  /* Women Atelier: Deep Botanical Green */
   --accent-botanical: light-dark(#16382e, #1e4d3f);
   --accent-botanical-hover: light-dark(#0f2821, #276351);
   --accent-botanical-ink: #faf9f6;
+
+  /* Men's Grooming Experience: Deep Oxblood Crimson */
+  --accent-oxblood: light-dark(#781224, #961b31);
+  --accent-oxblood-hover: light-dark(#5b0d1b, #b0243d);
+  --accent-oxblood-ink: #faf9f6;
 
   /* Secondary architectural metallic accent (used sparingly) */
   --accent-copper: light-dark(#8f5f36, #c99a6b);
@@ -98,6 +104,19 @@ body {
 
 .btn-botanical:hover {
   background-color: var(--accent-botanical-hover);
+}
+
+.btn-oxblood {
+  background-color: var(--accent-oxblood);
+  color: var(--accent-oxblood-ink);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background-color 160ms ease, opacity 160ms ease;
+}
+
+.btn-oxblood:hover {
+  background-color: var(--accent-oxblood-hover);
 }
 
 .btn-swiss-outline {

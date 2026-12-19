@@ -7,6 +7,7 @@ import { useI18n } from "@/lib/i18n/context";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { getSalonLiveStatus } from "@/lib/booking/engine";
+import { MetroMark } from "./MetroMark";
 import type { SiteSettings } from "@/db/schema";
 
 export function SiteHeader({ settings }: { settings: SiteSettings }) {
@@ -47,9 +48,10 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
         <div className="flex min-w-0 items-center gap-3 sm:gap-4">
           <Link
             href="/"
-            className="truncate font-sans text-xs font-bold uppercase tracking-[-0.02em] text-[var(--text-primary)] transition hover:opacity-70 sm:text-base"
+            className="inline-flex items-center gap-2.5 truncate font-sans text-xs font-bold uppercase tracking-[-0.02em] text-[var(--text-primary)] transition hover:opacity-70 sm:text-base"
           >
-            {settings.salonName}
+            <MetroMark className="h-5 w-5 shrink-0 sm:h-6 sm:w-6" />
+            <span className="truncate">{settings.salonName}</span>
           </Link>
           <span
             aria-hidden="true"
@@ -142,20 +144,13 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
               </Link>
             ))}
           </nav>
-          <div className="mt-4 grid grid-cols-2 gap-2">
+          <div className="mt-4">
             <Link
               href="/book"
               onClick={() => setMenuOpen(false)}
-              className="btn-botanical flex items-center justify-center py-3 font-mono text-xs"
+              className="btn-botanical flex w-full items-center justify-center py-3 font-mono text-xs"
             >
               {t.nav.bookNow} →
-            </Link>
-            <Link
-              href="/admin"
-              onClick={() => setMenuOpen(false)}
-              className="btn-swiss-outline flex items-center justify-center py-3 font-mono text-xs"
-            >
-              {t.nav.admin} ↗
             </Link>
           </div>
         </div>

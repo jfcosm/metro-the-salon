@@ -140,6 +140,27 @@ export function BridalClient({ settings }: { settings: SiteSettings }) {
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#b8bdb7]">
               {t.bridalPage.subtitle}
             </p>
+            <dl className="mt-6 divide-y divide-white/15 border-y border-white/15 text-xs">
+              <div className="flex justify-between py-2.5">
+                <dt className="swiss-mono text-[#a6aba6]">★ WEDDING / RECEPTION (3.5 HRS)</dt>
+                <dd className="font-mono">HD ₹15,500 · AIRBRUSH ₹20,500</dd>
+              </div>
+              <div className="flex justify-between py-2.5">
+                <dt className="swiss-mono text-[#a6aba6]">OCCASION · ENGAGEMENT / MEHENDI / HALDI</dt>
+                <dd className="font-mono">HD ₹10,500 · AIRBRUSH ₹12,500</dd>
+              </div>
+              <div className="flex justify-between py-2.5">
+                <dt className="swiss-mono text-[#a6aba6]">SIDE BRIDE / GUEST · KIDS (&lt;12)</dt>
+                <dd className="font-mono">₹5,000 / ₹7,000 · KIDS ₹3,500</dd>
+              </div>
+              <div className="flex justify-between py-2.5">
+                <dt className="swiss-mono text-[#a6aba6]">GROOM PACKAGES (MEN&apos;S EDITION)</dt>
+                <dd className="font-mono">₹2,800 · ₹3,800 · ★ ₹5,800 · ₹7,300</dd>
+              </div>
+            </dl>
+            <p className="swiss-mono mt-4 text-[10px] leading-relaxed text-[#a6aba6]">
+              LUXURY MAKEUP PORTFOLIO: M·A·C · FENTY BEAUTY · NARS · ANASTASIA BEVERLY HILLS · BOBBI BROWN · HUDA BEAUTY · URBAN DECAY · BENEFIT · SMASHBOX · INGLOT · ESTÉE LAUDER · KRYOLAN · PAC · FOREVER52 · E.L.F. · CLINIQUE
+            </p>
           </div>
           <div className="grid grid-cols-2 gap-3 lg:col-span-6">
             <div className="relative aspect-[3/4] overflow-hidden bg-[#171918]">

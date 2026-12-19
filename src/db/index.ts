@@ -213,18 +213,18 @@ async function seedIfEmpty(db: AppDb) {
     salonName: "Metro The Salon",
     tagline: "Hair · Skin · Makeup · Since 1960",
     announcementText:
-      "Bridal & Festive 2026 Bookings Now Open — Complimentary Hair & Skin Consultation",
-    heroEyebrow: "Heritage Craft · Maninagar, Ahmedabad · Since 1960",
-    heroTitle: "Where Classic Artistry Meets Modern Luxury",
+      "Official 2027–28 Edition Menu · Women Atelier & The Men's Grooming Experience",
+    heroEyebrow: "Excellence Since 1960 · Kankaria, Maninagar, Ahmedabad",
+    heroTitle: "Timeless care, unmatched results. Crafted for you.",
     heroSubtitle:
-      "Six decades of bespoke hair, skin, nails, and Gujarati bridal couture in the heart of Maninagar. Precision craft, global luxury formulations, and serene private suites.",
+      "We use only internationally trusted professional products, backed by a proud legacy of 65+ years in hair, skin, and beauty expertise. Blending heritage with modern techniques, we deliver personalized services with exceptional care, precision, and premium results.",
     founderName: "Pranav Gondaliya",
     founderRole: "Proprietor & Creative Director",
     founderBio:
-      "Carrying forward a family legacy established in 1960, Pranav Gondaliya transformed Metro into Maninagar's flagship luxury unisex sanctuary — pairing timeless hospitality with contemporary international hair, skin, and bridal artistry.",
+      "Carrying forward a family legacy established in 1960, Pranav Gondaliya transformed Metro House into Ahmedabad's benchmark for luxury unisex hair, skin, nails, and bridal couture — renowned for understanding luxury and effortless sophistication.",
     address:
-      "Metro House, 32, Pushpkunj Rd, opposite Idgah Masjid, Prankunj Society, Kankaria, Maninagar, Ahmedabad, Gujarat 380028",
-    shortLocation: "Maninagar, Kankaria, Ahmedabad",
+      "METRO HOUSE, Prankunj Society, Pushpakunj Circle Opp-Eid Gaah, Kankaria, Maninagar, Ahmedabad – 380002",
+    shortLocation: "Pushpakunj Circle, Kankaria, Ahmedabad",
     receptionPhone: "079 2546-8146",
     mobilePhone: "+91 99740 41007",
     whatsappNumber: "919974041007",
@@ -269,11 +269,22 @@ async function seedIfEmpty(db: AppDb) {
     }
   }
 
+  // Auto-upgrade legacy pre-brochure catalog to official 2027-28 catalog
+  const hasOfficialService = await db
+    .select({ id: schema.services.id })
+    .from(schema.services)
+    .where(eq(schema.services.slug, "restyle-transformation-cut-women"))
+    .limit(1);
+
   const [{ total: catCount }] = await db
     .select({ total: count() })
     .from(schema.serviceCategories);
 
-  if (catCount === 0) {
+  if (catCount === 0 || hasOfficialService.length === 0) {
+    if (catCount > 0) {
+      await db.delete(schema.services);
+      await db.delete(schema.serviceCategories);
+    }
     const insertedCats = await db
       .insert(schema.serviceCategories)
       .values(INITIAL_CATEGORIES)
@@ -308,10 +319,14 @@ async function seedIfEmpty(db: AppDb) {
     await db.insert(schema.stylists).values(INITIAL_STYLISTS);
   }
 
+  // Upgrade partner brands to full 36 official 2027-28 houses (including 16 Luxury Makeup & Men's Grooming)
   const [{ total: brandCount }] = await db
     .select({ total: count() })
     .from(schema.partnerBrands);
-  if (brandCount === 0) {
+  if (brandCount < 30) {
+    if (brandCount > 0) {
+      await db.delete(schema.partnerBrands);
+    }
     await db.insert(schema.partnerBrands).values(INITIAL_PARTNER_BRANDS);
   }
 
@@ -320,6 +335,16 @@ async function seedIfEmpty(db: AppDb) {
     .from(schema.galleryItems);
   if (galleryCount === 0) {
     await db.insert(schema.galleryItems).values(INITIAL_GALLERY_ITEMS);
+  } else {
+    const hasWomenPlate = await db
+      .select({ id: schema.galleryItems.id })
+      .from(schema.galleryItems)
+      .where(eq(schema.galleryItems.imageUrl, "/brand/women-cover-art.jpg"))
+      .limit(1);
+    if (hasWomenPlate.length === 0) {
+      await db.delete(schema.galleryItems);
+      await db.insert(schema.galleryItems).values(INITIAL_GALLERY_ITEMS);
+    }
   }
 
   const [{ total: reviewCount }] = await db

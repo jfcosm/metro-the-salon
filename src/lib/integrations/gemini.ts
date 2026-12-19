@@ -143,15 +143,15 @@ function buildSmartFallbackReply(
     )
   ) {
     if (lang === "es") {
-      return "En Metro The Salon contamos con 3 rituales de coloración profesional con Wella Professionals, Schwarzkopf y Biotop:\n• Coloración Global sin amoníaco — desde ₹3,500 (~90 min)\n• Signature Balayage / Mechas Dimensionales — desde ₹5,500 (~150 min)\n• Retoque de Raíz & Gloss de Brillo — desde ₹1,800 (~60 min)\nPuedes complementarlos con nuestro Bond Repair Ritual (₹2,200) o enviarnos una foto de referencia por WhatsApp.";
+      return "En Metro The Salon contamos con coloración oficial 2027–28 con Wella, L'Oréal Professionnel y Schwarzkopf:\n• Mujer: Color Global desde ₹2,700* (Zero Ammonia ₹3,000*), ★ Partial Highlights ₹6,000, Full Head ₹9,000*, Balayage/Ombre ₹12,000*.\n• Hombre: Global ₹800*, ★ Zero Ammonia ₹1,000*, Highlights ₹1,500, Barba ₹400.\nPuedes añadir nuestro Bond Repair Booster por ₹1,000.";
     }
     if (lang === "gu") {
-      return "મેટ્રો ધ સલૂનમાં Wella અને Schwarzkopf સાથે આ કલર સેવાઓ ઉપલબ્ધ છે:\n• એમોનિયા-ફ્રી ગ્લોબલ કલર — ₹3,500 થી શરૂ\n• સિગ્નેચર બાલાયાજ / હાઇલાઇટ્સ — ₹5,500 થી શરૂ\n• રૂટ ટચ-અપ અને શાઇન ગ્લોસ — ₹1,800 થી શરૂ\nતમે સીધો સ્લોટ બુક કરી શકો છો અથવા WhatsApp પર ફોટો મોકલી શકો છો.";
+      return "મેટ્રો ધ સલૂનની 2027–28 ઓફિશિયલ કલર સેવાઓ (Wella / L'Oréal / Schwarzkopf):\n• મહિલાઓ: ગ્લોબલ ₹2,700* (ઝીરો એમોનિયા ₹3,000*), ★ પાર્શિયલ હાઇલાઇટ્સ ₹6,000, ફુલ હેડ ₹9,000*, બાલાયાજ ₹12,000*.\n• પુરુષો: ગ્લોબલ ₹800*, ★ ઝીરો એમોનિયા ₹1,000*, હાઇલાઇટ્સ ₹1,500, દાઢી ₹400.";
     }
     if (lang === "hi") {
-      return "मेट्रो द सैलून में Wella और Schwarzkopf के साथ ये कलर सेवाएं उपलब्ध हैं:\n• अमोनिया-फ्री ग्लोबल हेयर कलर — ₹3,500 से शुरू\n• सिग्नेचर बालायाज / हाइलाइट्स — ₹5,500 से शुरू\n• रूट टच-अप व शाइन ग्लॉस — ₹1,800 से शुरू\nआप नीचे से अपॉइंटमेंट बुक कर सकते हैं या WhatsApp पर रेफरेंस फोटो भेज सकते हैं।";
+      return "मेट्रो द सैलून के 2027–28 ऑफिशियल हेयर कलर रेट्स (Wella / L'Oréal / Schwarzkopf):\n• महिलाएँ: ग्लोबल ₹2,700* (ज़ीरो अमोनिया ₹3,000*), ★ पार्शियल हाइलाइट्स ₹6,000, फुल हेड ₹9,000*, बालायाज ₹12,000*.\n• पुरुष: ग्लोबल ₹800*, ★ ज़ीरो अमोनिया ₹1,000*, हाइलाइट्स ₹1,500, बियर्ड कलर ₹400.";
     }
-    return "Our hair colour menu (using Wella Professionals, Schwarzkopf & Biotop) includes:\n• Ammonia-Free Global Hair Colour — starts at ₹3,500 (~90 min)\n• Signature Balayage / Dimensional Highlights — starts at ₹5,500 (~150 min)\n• Precision Root Touch-Up & Shine Gloss — starts at ₹1,800 (~60 min)\nPair with our Bond Repair Ritual (₹2,200) or share a reference photo on WhatsApp!";
+    return "Official 2027–28 hair colour rates (Wella, L'Oréal Professionnel & Schwarzkopf):\n• Women: Global ₹2,700* (Zero Ammonia ₹3,000*), ★ Partial Highlights ₹6,000, Full Head ₹9,000*, Balayage/Ombre ₹12,000*.\n• Men: Global ₹800*, ★ Zero Ammonia ₹1,000*, Highlights ₹1,500, Beard Color ₹400.\nAdd our Bond Repair Booster to any ritual for ₹1,000.";
   }
 
   // Sunday / Hours
@@ -177,9 +177,9 @@ function buildSmartFallbackReply(
       return "हमारा सिग्नेचर गुजराती ब्राइडल मेकअप (HD / Airbrush) ₹18,500 से शुरू होता है और हमारे प्राइवेट वेलवेट ब्राइडल सुइट में किया जाता है। नीचे दिए ब्राइडल एस्टिमेटर से तुरंत पैकेज का अनुमान जानें।";
     }
     if (lang === "es") {
-      return "Nuestro paquete Signature Gujarati Bridal Couture (HD / Airbrush) comienza desde ₹18,500 en nuestra suite privada de terciopelo en Metro House. Usa nuestro Cotizador Nupcial interactivo para estimar tu evento y pedir prueba de maquillaje.";
+      return "Nuestras tarifas oficiales 2027–28 de Bridal Couture (todo incluido con M·A·C, NARS, Fenty Beauty, Huda Beauty y Estée Lauder):\n• ★ Wedding / Reception Bridal: HD ₹15,500 | Airbrush ₹20,500 (3.5 hrs, incluye peinado, drapeado, pestañas, lentes, extensiones y flores).\n• Occasion (Engagement/Mehendi/Haldi/Cocktail): HD ₹10,500 | Airbrush ₹12,500.\n• Side Bride / Guest: HD ₹5,000 | Airbrush ₹7,000.\n• Paquetes Groom: desde ₹2,800 hasta ₹7,300 (★ Elite Groom ₹5,800).";
     }
-    return "Our Signature Gujarati Bridal Couture (HD / Airbrush) starts at ₹18,500 inside our private crimson-velvet Bridal Suite, with Groom Royal Styling starting at ₹5,500. Use our Interactive Bridal Estimator below to build your exact quote and request a Bridal Trial.";
+    return "Official 2027–28 Bridal & Groom rates (using M·A·C, Fenty Beauty, NARS, Bobbi Brown, Huda Beauty & Estée Lauder):\n• ★ Wedding / Reception Bridal: HD ₹15,500 | Airbrush ₹20,500 (3.5 hrs, all-inclusive with hair, draping, lashes, lenses, extensions & flowers).\n• Occasion (Engagement/Mehendi/Haldi/Cocktail): HD ₹10,500 | Airbrush ₹12,500.\n• Side Bride / Guest: HD ₹5,000 | Airbrush ₹7,000 · Kids ₹3,500.\n• Groom Packages: Makeup ₹2,800 · Signature ₹3,800 · ★ Elite ₹5,800 · Royal ₹7,300.";
   }
 
   // Keratin / Frizz / Hair Spa

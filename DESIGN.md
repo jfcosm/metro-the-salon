@@ -26,8 +26,9 @@ This document is the binding art direction and visual quality contract for **Met
 | `--text-muted` | `#5C5C56` | `#8F958F` | Mono captions, metadata (WCAG AA ≥ 5.5:1) |
 | `--rule` | `rgba(12,12,12,0.14)` | `rgba(245,244,240,0.14)` | 1px structural hairlines |
 | `--rule-strong` | `#0C0C0C` | `#F5F4F0` | Active borders & focused frames |
-| `--accent-botanical` | `#16382E` | `#1E4D3F` | **Surgical primary CTA block ONLY** |
-| `--accent-botanical-ink` | `#FAF9F6` | `#FAF9F6` | Text on botanical green CTA |
+| `--accent-botanical` | `#16382E` | `#1E4D3F` | **Women Atelier primary CTA (Official 2027–28 Green)** |
+| `--accent-oxblood` | `#781224` | `#961B31` | **Men's Grooming Experience CTA (Official 2027–28 Oxblood)** |
+| `--accent-botanical-ink` | `#FAF9F6` | `#FAF9F6` | Text on primary CTA blocks |
 
 ## 4. Typography & Scale
 - **Display & UI Sans (`--font-sans`):** `Space Grotesk` (weights 400, 500, 600, 700). Display titles use uppercase/tight tracking (`-0.04em` to `-0.05em`) and tight leading (`0.88`–`0.96`).

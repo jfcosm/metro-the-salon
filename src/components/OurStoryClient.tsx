@@ -65,24 +65,49 @@ export function OurStoryClient({
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="relative aspect-[3/4] overflow-hidden bg-[var(--bg-subtle)]">
-              <Image
-                src="/images/stylist-founder.jpg"
-                alt={`${settings.founderName} — ${settings.founderRole}`}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
-              />
+          <div className="lg:col-span-5 space-y-6">
+            <div>
+              <div className="relative aspect-[3/4] overflow-hidden border border-[var(--rule)] bg-[#f4f2ee]">
+                <Image
+                  src="/brand/heritage-1960-chair.jpg"
+                  alt="Metro The Salon Excellence Since 1960 — Archway entrance and vintage chair engraving"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="mt-3 flex items-baseline justify-between border-t border-[var(--rule-strong)] pt-3">
+                <p className="font-semibold uppercase tracking-tight">
+                  EXCELLENCE SINCE 1960
+                </p>
+                <p className="swiss-mono text-[var(--text-muted)]">
+                  OFFICIAL ARCHIVE PLATE
+                </p>
+              </div>
             </div>
-            <div className="mt-3 flex items-baseline justify-between border-t border-[var(--rule-strong)] pt-3">
-              <p className="font-semibold uppercase tracking-tight">
-                {settings.founderName}
-              </p>
-              <p className="swiss-mono text-[var(--text-muted)]">
-                {settings.founderRole}
-              </p>
+
+            <div className="flex items-center gap-4 border border-[var(--rule)] bg-[var(--bg-elevated)] p-4">
+              <div className="relative h-20 w-16 shrink-0 overflow-hidden bg-[var(--bg-subtle)]">
+                <Image
+                  src="/images/stylist-founder.jpg"
+                  alt={`${settings.founderName} — ${settings.founderRole}`}
+                  fill
+                  sizes="64px"
+                  className="object-cover"
+                />
+              </div>
+              <div>
+                <p className="font-semibold uppercase tracking-tight">
+                  {settings.founderName}
+                </p>
+                <p className="swiss-mono mt-0.5 text-[var(--text-muted)]">
+                  {settings.founderRole}
+                </p>
+                <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                  &ldquo;Timeless care, unmatched results. Crafted for you.&rdquo;
+                </p>
+              </div>
             </div>
           </div>
         </div>

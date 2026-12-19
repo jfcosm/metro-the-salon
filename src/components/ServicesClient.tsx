@@ -54,7 +54,7 @@ export function ServicesClient({
       <div className="flex flex-col justify-between gap-6 border-b border-[var(--rule-strong)] pb-8 md:flex-row md:items-end">
         <div>
           <span className="swiss-mono text-[var(--text-muted)]">
-            01 / RATE INDEX · MANINAGAR, AHMEDABAD
+            01 / OFFICIAL 2027–28 RATE INDEX · KANKARIA, MANINAGAR
           </span>
           <h1 className="swiss-display mt-3 text-4xl uppercase text-[var(--text-primary)] sm:text-6xl">
             {t.servicesPage.title}
@@ -64,13 +64,31 @@ export function ServicesClient({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => window.print()}
-          className="no-print btn-swiss-outline swiss-mono self-start px-5 py-3 md:self-auto"
-        >
-          {t.servicesPage.printRateCard} ↗
-        </button>
+        <div className="no-print flex flex-wrap gap-2 self-start md:self-auto">
+          <a
+            href="/brochures/metro-women-2027-28.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-botanical swiss-mono px-4 py-3"
+          >
+            WOMEN 2027–28 PDF ↗
+          </a>
+          <a
+            href="/brochures/metro-men-2027-28.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-oxblood swiss-mono px-4 py-3"
+          >
+            MEN 2027–28 PDF ↗
+          </a>
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="btn-swiss-outline swiss-mono px-4 py-3"
+          >
+            {t.servicesPage.printRateCard}
+          </button>
+        </div>
       </div>
 
       {/* Filter Bar */}
@@ -92,7 +110,9 @@ export function ServicesClient({
                 onClick={() => setAudience(opt.key)}
                 className={`swiss-mono border-r border-[var(--rule)] px-3.5 py-2.5 last:border-r-0 transition ${
                   audience === opt.key
-                    ? "bg-[var(--accent-botanical)] text-[var(--accent-botanical-ink)]"
+                    ? opt.key === "men"
+                      ? "bg-[var(--accent-oxblood)] text-[var(--accent-oxblood-ink)]"
+                      : "bg-[var(--accent-botanical)] text-[var(--accent-botanical-ink)]"
                     : "bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
               >
@@ -211,7 +231,11 @@ export function ServicesClient({
                     </a>
                     <Link
                       href={`/book?service=${service.slug}`}
-                      className="btn-botanical swiss-mono px-3.5 py-2"
+                      className={`${
+                        service.audience === "men"
+                          ? "btn-oxblood"
+                          : "btn-botanical"
+                      } swiss-mono px-3.5 py-2`}
                     >
                       BOOK →
                     </Link>
@@ -222,6 +246,40 @@ export function ServicesClient({
           </div>
         </div>
       )}
+
+      {/* Official Clinical & Pricing Disclaimers from 2027-28 Brochures */}
+      <div className="mt-14 grid gap-6 border-t border-[var(--rule-strong)] pt-8 md:grid-cols-3">
+        <div>
+          <p className="swiss-mono text-[var(--text-primary)]">
+            01 / HAIR COLOUR &amp; TEXTURE (*)
+          </p>
+          <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+            Prices marked with an asterisk (*) may vary depending on hair length,
+            density, technique, and product usage. A complimentary consultation is
+            recommended prior to service.
+          </p>
+        </div>
+        <div>
+          <p className="swiss-mono text-[var(--text-primary)]">
+            02 / RITUALS VS. TEXTURE
+          </p>
+          <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+            Hair &amp; Scalp Rituals focus on nourishment and scalp recovery; they
+            do not alter natural curl pattern or straighten hair. Bond Repair
+            Booster (₹1,000) can be added to any service.
+          </p>
+        </div>
+        <div>
+          <p className="swiss-mono text-[var(--text-primary)]">
+            03 / SKIN CARE &amp; PATCH TEST
+          </p>
+          <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+            All skin treatments are customized to individual skin type. Clients
+            with sensitive skin are advised a consultation and patch test prior to
+            active therapies, followed by recommended home care.
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

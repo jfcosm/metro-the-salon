@@ -77,9 +77,9 @@ describe("Metro Smart Booking Engine (IST)", () => {
       trialRequested: true,
     });
 
-    expect(hd.minInr).toBe(18500);
+    expect(hd.minInr).toBe(15500);
     expect(hd.maxInr).toBeGreaterThan(hd.minInr);
-    expect(airbrushOnLocation.minInr).toBeGreaterThan(hd.minInr + 20000);
+    expect(airbrushOnLocation.minInr).toBeGreaterThan(hd.minInr + 25000);
   });
 
   it("formats INR and builds valid WhatsApp deep links", () => {

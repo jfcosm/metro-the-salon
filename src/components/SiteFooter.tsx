@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useI18n } from "@/lib/i18n/context";
 import { buildWhatsAppDeepLink } from "@/lib/integrations/whatsapp";
+import { MetroMark } from "./MetroMark";
 import type { SiteSettings } from "@/db/schema";
 
 export function SiteFooter({ settings }: { settings: SiteSettings }) {
@@ -29,12 +30,18 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             <div className="space-y-4 md:col-span-5">
               <Link
                 href="/"
-                className="swiss-display block text-4xl uppercase text-[var(--text-primary)] sm:text-5xl"
+                className="inline-flex items-center gap-3.5 text-[var(--text-primary)]"
               >
-                METRO STUDIO
+                <MetroMark className="h-9 w-9 shrink-0 sm:h-11 sm:w-11" />
+                <span className="swiss-display block text-3xl uppercase sm:text-5xl">
+                  METRO STUDIO
+                </span>
               </Link>
               <p className="swiss-mono text-[var(--text-muted)]">
-                {settings.salonName} · HAIR ATELIER &amp; BRIDAL LAB · EST. 1960
+                OUR PROMISE — TIMELESS CARE, UNMATCHED RESULTS. CRAFTED FOR YOU.
+              </p>
+              <p className="swiss-mono text-[var(--text-muted)]">
+                {settings.salonName} · EST. 1960 · 2027–28 EDITION · @METROTHESALON
               </p>
               <p className="max-w-md text-sm leading-relaxed text-[var(--text-secondary)]">
                 {settings.address}
@@ -146,6 +153,14 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
                     {settings.email}
                   </a>
                 </li>
+                <li>
+                  <a
+                    href="mailto:metrothesalon.pg@gmail.com"
+                    className="hover:underline text-[var(--text-secondary)]"
+                  >
+                    metrothesalon.pg@gmail.com
+                  </a>
+                </li>
                 <li className="pt-1">
                   <a
                     href={settings.mapsUrl}
@@ -159,7 +174,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               </ul>
             </div>
 
-            {/* Hours & Staff */}
+            {/* Hours */}
             <div className="md:col-span-2">
               <h2 className="swiss-mono text-[var(--text-muted)]">
                 {t.footer.hoursTitle}
@@ -171,14 +186,6 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               <p className="mt-2 font-mono text-xs text-[var(--text-muted)]">
                 Sunday — Closed
               </p>
-              <div className="mt-6">
-                <Link
-                  href="/admin"
-                  className="swiss-mono inline-block border border-[var(--rule)] px-3 py-1.5 text-[var(--text-secondary)] transition hover:border-[var(--rule-strong)] hover:text-[var(--text-primary)]"
-                >
-                  STAFF CMS ↗
-                </Link>
-              </div>
             </div>
           </div>
 
