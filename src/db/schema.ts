@@ -170,10 +170,11 @@ export const partnerBrands = pgTable("partner_brands", {
 export const galleryItems = pgTable("gallery_items", {
   id: serial("id").primaryKey(),
   title: text("title").notNull(),
-  category: text("category").notNull(), // interior | bridal | hair | nails | before_after
-  itemType: text("item_type").notNull().default("photo"), // photo | before_after
+  category: text("category").notNull(), // reels | looks | salon | before_after | interior | bridal | nails
+  itemType: text("item_type").notNull().default("photo"), // photo | video | before_after
   imageUrl: text("image_url").notNull(),
   beforeImageUrl: text("before_image_url"),
+  videoUrl: text("video_url"),
   serviceTag: text("service_tag").notNull(),
   caption: text("caption").notNull(),
   isFeatured: boolean("is_featured").notNull().default(true),

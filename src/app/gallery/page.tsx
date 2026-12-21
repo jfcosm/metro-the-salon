@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import { getPublicSalonData } from "@/lib/salon-data";
-import { GalleryClient } from "@/components/GalleryClient";
+import { PortfolioClient } from "@/components/PortfolioClient";
 
 export const metadata: Metadata = {
-  title: "Gallery & Before/After Transformations",
+  title: "Portfolio & Gallery — Metro The Salon Ahmedabad",
   description:
-    "Explore Metro The Salon's Maninagar flagship interiors, private crimson Bridal Suite, and interactive Before & After hair transformations.",
+    "Explore Metro The Salon's video reels, hair, makeup & beauty looks, Before & After transformations, and real architectural interiors of Metro House in Maninagar.",
 };
 
 export const dynamic = "force-dynamic";
 
 export default async function GalleryPage() {
-  const { gallery } = await getPublicSalonData();
-  return <GalleryClient gallery={gallery} />;
+  const { gallery, reviews, settings } = await getPublicSalonData();
+  return (
+    <PortfolioClient gallery={gallery} reviews={reviews} settings={settings} />
+  );
 }

@@ -158,11 +158,13 @@ const DDL_STATEMENTS = [
     item_type TEXT NOT NULL DEFAULT 'photo',
     image_url TEXT NOT NULL,
     before_image_url TEXT,
+    video_url TEXT,
     service_tag TEXT NOT NULL,
     caption TEXT NOT NULL,
     is_featured BOOLEAN NOT NULL DEFAULT TRUE,
     sort_order INTEGER NOT NULL DEFAULT 0
   );`,
+  `ALTER TABLE gallery_items ADD COLUMN IF NOT EXISTS video_url TEXT;`,
   `CREATE TABLE IF NOT EXISTS curated_reviews (
     id SERIAL PRIMARY KEY,
     author_name TEXT NOT NULL,
@@ -336,12 +338,12 @@ async function seedIfEmpty(db: AppDb) {
   if (galleryCount === 0) {
     await db.insert(schema.galleryItems).values(INITIAL_GALLERY_ITEMS);
   } else {
-    const hasWomenPlate = await db
+    const hasOfficialPortfolio = await db
       .select({ id: schema.galleryItems.id })
       .from(schema.galleryItems)
-      .where(eq(schema.galleryItems.imageUrl, "/brand/women-cover-art.jpg"))
+      .where(eq(schema.galleryItems.imageUrl, "/portfolio/salon/01-styling-row.webp"))
       .limit(1);
-    if (hasWomenPlate.length === 0) {
+    if (hasOfficialPortfolio.length === 0) {
       await db.delete(schema.galleryItems);
       await db.insert(schema.galleryItems).values(INITIAL_GALLERY_ITEMS);
     }

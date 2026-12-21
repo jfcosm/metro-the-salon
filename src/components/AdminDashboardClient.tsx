@@ -133,9 +133,11 @@ export function AdminDashboardClient() {
 
   const [newGallery, setNewGallery] = useState({
     title: "",
-    category: "interior",
-    imageUrl: "/images/hero-salon.jpg",
-    serviceTag: "Metro Signature",
+    category: "looks",
+    itemType: "photo" as "photo" | "video",
+    imageUrl: "/portfolio/looks/01-bridal-lehenga.webp",
+    videoUrl: "",
+    serviceTag: "Bridal & Makeup",
     caption: "",
   });
 
@@ -1225,86 +1227,154 @@ export function AdminDashboardClient() {
               </div>
             </section>
 
-            {/* Gallery */}
+            {/* Portfolio Photos & Video Reels */}
             <section className="swiss-panel rounded-none p-6">
               <div className="flex items-center gap-2">
                 <ImageIcon className="h-5 w-5 text-[var(--accent-copper)]" />
-                <h2 className="font-serif text-2xl font-semibold">
-                  Gallery &amp; Sanctuary Photos ({data.gallery.length})
+                <h2 className="swiss-heading text-2xl uppercase">
+                  Portfolio Photos &amp; Video Reels ({data.gallery.length})
                 </h2>
               </div>
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
                   mutateContent(
-                    { entity: "gallery", op: "create", data: newGallery },
-                    "Gallery item published!"
+                    {
+                      entity: "gallery",
+                      op: "create",
+                      data: {
+                        ...newGallery,
+                        videoUrl:
+                          newGallery.itemType === "video"
+                            ? newGallery.videoUrl.trim() || null
+                            : null,
+                      },
+                    },
+                    "Portfolio item published!"
                   );
                   setNewGallery({
                     title: "",
-                    category: "interior",
-                    imageUrl: "/images/hero-salon.jpg",
-                    serviceTag: "Metro Signature",
+                    category: "looks",
+                    itemType: "photo",
+                    imageUrl: "/portfolio/looks/01-bridal-lehenga.webp",
+                    videoUrl: "",
+                    serviceTag: "Bridal & Makeup",
                     caption: "",
                   });
                 }}
-                className="mt-4 grid gap-3 sm:grid-cols-4"
+                className="mt-4 grid gap-3 sm:grid-cols-3"
               >
                 <input
                   type="text"
                   required
-                  placeholder="Photo Title"
+                  placeholder="Title (e.g. Wolf Cut Reel or Bridal Look)"
                   value={newGallery.title}
                   onChange={(e) =>
                     setNewGallery({ ...newGallery, title: e.target.value })
                   }
-                  className="rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-xs"
+                  className="border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-xs"
                 />
+                <select
+                  value={newGallery.itemType}
+                  onChange={(e) => {
+                    const itemType = e.target.value as "photo" | "video";
+                    setNewGallery({
+                      ...newGallery,
+                      itemType,
+                      category: itemType === "video" ? "reels" : "looks",
+                    });
+                  }}
+                  className="border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-xs"
+                >
+                  <option value="photo">Photo</option>
+                  <option value="video">Video Reel (YouTube)</option>
+                </select>
+                <select
+                  value={newGallery.category}
+                  onChange={(e) =>
+                    setNewGallery({ ...newGallery, category: e.target.value })
+                  }
+                  className="border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-xs"
+                >
+                  <option value="reels">Our Latest Looks (Reels)</option>
+                  <option value="looks">Hair, Makeup &amp; Beauty</option>
+                  <option value="salon">Inside the Salon</option>
+                </select>
                 <input
                   type="text"
                   required
-                  placeholder="Image URL (/images/...)"
+                  placeholder="Image / Poster URL (/portfolio/...)"
                   value={newGallery.imageUrl}
                   onChange={(e) =>
                     setNewGallery({ ...newGallery, imageUrl: e.target.value })
                   }
-                  className="rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-xs"
+                  className="border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-xs"
                 />
-                <input
-                  type="text"
-                  placeholder="Caption"
-                  value={newGallery.caption}
-                  onChange={(e) =>
-                    setNewGallery({ ...newGallery, caption: e.target.value })
-                  }
-                  className="rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-xs"
-                />
-                <button
-                  type="submit"
-                  className="btn-botanical rounded-none px-4 py-2 text-xs font-semibold"
-                >
-                  + Add Photo
-                </button>
+                {newGallery.itemType === "video" ? (
+                  <input
+                    type="text"
+                    required
+                    placeholder="YouTube Video ID or Shorts URL"
+                    value={newGallery.videoUrl}
+                    onChange={(e) =>
+                      setNewGallery({ ...newGallery, videoUrl: e.target.value })
+                    }
+                    className="border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-xs"
+                  />
+                ) : (
+                  <input
+                    type="text"
+                    placeholder="Service Tag (e.g. Bridal & Makeup)"
+                    value={newGallery.serviceTag}
+                    onChange={(e) =>
+                      setNewGallery({
+                        ...newGallery,
+                        serviceTag: e.target.value,
+                      })
+                    }
+                    className="border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-xs"
+                  />
+                )}
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    placeholder="Caption"
+                    value={newGallery.caption}
+                    onChange={(e) =>
+                      setNewGallery({ ...newGallery, caption: e.target.value })
+                    }
+                    className="flex-1 border border-[var(--rule)] bg-[var(--bg-page)] px-3 py-2 text-xs"
+                  />
+                  <button
+                    type="submit"
+                    className="btn-botanical shrink-0 px-4 py-2 text-xs font-semibold"
+                  >
+                    + Add
+                  </button>
+                </div>
               </form>
               <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {data.gallery.map((g) => (
                   <div
                     key={g.id}
-                    className="flex items-center justify-between gap-2 rounded-xl border border-[var(--rule)] p-3 text-xs"
+                    className="flex items-center justify-between gap-2 border border-[var(--rule)] p-3 text-xs"
                   >
                     <div className="min-w-0">
-                      <p className="truncate font-semibold">{g.title}</p>
+                      <p className="truncate font-semibold">
+                        {g.itemType === "video" ? "▶ " : ""}
+                        {g.title}
+                      </p>
                       <p className="truncate text-[var(--text-muted)]">
-                        {g.category} · {g.imageUrl}
+                        {g.category} · {g.videoUrl ? `YT:${g.videoUrl}` : g.imageUrl}
                       </p>
                     </div>
                     <button
                       type="button"
-                      aria-label={`Delete gallery photo ${g.title}`}
+                      aria-label={`Delete portfolio item ${g.title}`}
                       onClick={() =>
                         mutateContent(
                           { entity: "gallery", op: "delete", id: g.id },
-                          "Gallery item deleted"
+                          "Portfolio item deleted"
                         )
                       }
                       className="text-red-500"

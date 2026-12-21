@@ -484,10 +484,55 @@ async function main() {
           "heritage-1960-chair.jpg missing on /our-story"
         );
 
+        await page.goto(`${BASE_URL}/portfolio`, { waitUntil: "networkidle" });
+        const reelSlides = await page.locator('[data-carousel-slide="true"]').count();
+        assert(reelSlides === 4, `Expected 4 video reels on /portfolio, found ${reelSlides}`);
+        const looksImgs = await page.locator('#hair-makeup-beauty article img').count();
+        assert(looksImgs === 8, `Expected 8 Hair/Makeup/Beauty photos on /portfolio, found ${looksImgs}`);
+        const salonImgs = await page.locator('#inside-the-salon article img').count();
+        assert(salonImgs === 8, `Expected 8 Inside the Salon photos on /portfolio, found ${salonImgs}`);
+        assert(
+          (await page.locator('input[type="range"]').count()) > 0,
+          "Before/After slider missing on /portfolio"
+        );
+
+        // Open first video reel modal and verify YouTube iframe mounts + closes cleanly
+        await page.locator('[data-carousel-slide="true"] button').first().click();
+        await page.waitForSelector('dialog.portfolio-video-dialog[open] iframe[src*="youtube.com/embed/nF9nsZ8lbaw"]');
+        await page.locator('dialog.portfolio-video-dialog button[type="submit"]').click();
+        assert(
+          (await page.locator('dialog.portfolio-video-dialog[open]').count()) === 0,
+          "Video dialog did not close cleanly"
+        );
+
+        // Open first Inside the Salon photo in native lightbox dialog
+        await page.locator('#inside-the-salon article button').first().click();
+        await page.waitForSelector('dialog.portfolio-media-dialog[open]');
+        await page.locator('dialog.portfolio-media-dialog button[type="submit"]').click();
+
+        // Scroll through page with instant behavior to trigger all lazy images and verify 100% decode cleanly
+        await page.evaluate(async () => {
+          for (let y = 0; y <= document.body.scrollHeight; y += 500) {
+            window.scrollTo({ top: y, behavior: "instant" as ScrollBehavior });
+            await new Promise((r) => setTimeout(r, 120));
+          }
+          window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" as ScrollBehavior });
+          await new Promise((r) => setTimeout(r, 300));
+          window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+        });
+        await page.waitForFunction(() => {
+          const imgs = Array.from(document.querySelectorAll("img"));
+          return imgs.length >= 20 && imgs.every((img) => img.complete && img.naturalWidth > 0);
+        });
+        await page.screenshot({
+          path: path.join(SCREENSHOT_DIR, "qa_portfolio.png"),
+          fullPage: true,
+        });
+
         await page.goto(`${BASE_URL}/gallery`, { waitUntil: "networkidle" });
         assert(
           (await page.locator('input[type="range"]').count()) > 0,
-          "Before/After slider missing on /gallery"
+          "Before/After slider missing on /gallery alias"
         );
 
         await page.goto(`${BASE_URL}/contact`, { waitUntil: "networkidle" });
@@ -502,7 +547,7 @@ async function main() {
           page.locator('form button[type="submit"]').click(),
         ]);
         assert(contactRes.status() === 201, `Contact form returned ${contactRes.status()}`);
-        details.push("Story heritage plate, Gallery Before/After slider, and Contact form 201 verified");
+        details.push("Story heritage plate, Portfolio (4 YT reels + 8 looks + 8 real salon photos + native dialogs), /gallery alias, and Contact 201 verified");
       }
     );
 

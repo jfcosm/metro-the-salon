@@ -27,9 +27,10 @@ const actionSchema = z.discriminatedUnion("entity", [
       .object({
         title: z.string().min(2).max(140).optional(),
         category: z.string().min(2).max(40).optional(),
-        itemType: z.enum(["photo", "before_after"]).optional(),
+        itemType: z.enum(["photo", "video", "before_after"]).optional(),
         imageUrl: z.string().min(1).optional(),
         beforeImageUrl: z.string().nullable().optional(),
+        videoUrl: z.string().nullable().optional(),
         serviceTag: z.string().max(120).optional(),
         caption: z.string().max(400).optional(),
         isFeatured: z.boolean().optional(),
@@ -114,10 +115,11 @@ export async function POST(req: NextRequest) {
         .insert(schema.galleryItems)
         .values({
           title: payload.data.title,
-          category: payload.data.category || "interior",
+          category: payload.data.category || "looks",
           itemType: payload.data.itemType || "photo",
           imageUrl: payload.data.imageUrl,
           beforeImageUrl: payload.data.beforeImageUrl || null,
+          videoUrl: payload.data.videoUrl || null,
           serviceTag: payload.data.serviceTag || "Metro Signature",
           caption: payload.data.caption || "",
           isFeatured: payload.data.isFeatured ?? true,

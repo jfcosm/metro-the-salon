@@ -104,7 +104,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/gallery" className="hover:underline">
+                  <Link href="/portfolio" className="hover:underline">
                     {t.nav.gallery}
                   </Link>
                 </li>

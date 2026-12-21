@@ -492,8 +492,8 @@ export function HomeClient({
                 <figure>
                   <div className="relative aspect-[4/3] overflow-hidden bg-[var(--bg-subtle)]">
                     <Image
-                      src="/images/hair-spa.jpg"
-                      alt="Acoustic Hair Spa Sanctuary at Metro House Maninagar"
+                      src="/portfolio/salon/01-styling-row.webp"
+                      alt="Emerald fluted styling row inside Metro House Maninagar"
                       fill
                       sizes="(max-width: 1024px) 50vw, 25vw"
                       className="object-cover"
@@ -501,14 +501,14 @@ export function HomeClient({
                     />
                   </div>
                   <figcaption className="swiss-mono mt-2 text-[var(--text-muted)]">
-                    01 / WASH SANCTUARY
+                    01 / EMERALD STYLING ROW
                   </figcaption>
                 </figure>
                 <figure>
                   <div className="relative aspect-[4/3] overflow-hidden bg-[var(--bg-subtle)]">
                     <Image
-                      src="/images/nail-lounge.jpg"
-                      alt="Minimalist Travertine Nail & Pedicure Lounge at Metro House"
+                      src="/portfolio/salon/06-makeup-suite.webp"
+                      alt="Private crimson & gold Bridal Makeup Suite at Metro House"
                       fill
                       sizes="(max-width: 1024px) 50vw, 25vw"
                       className="object-cover"
@@ -516,17 +516,17 @@ export function HomeClient({
                     />
                   </div>
                   <figcaption className="swiss-mono mt-2 text-[var(--text-muted)]">
-                    02 / NAIL &amp; PEDICURE LOUNGE
+                    02 / PRIVATE BRIDAL SUITE
                   </figcaption>
                 </figure>
               </div>
 
               <div className="border-t border-[var(--rule)] pt-5">
                 <Link
-                  href="/gallery"
+                  href="/portfolio"
                   className="swiss-mono text-[var(--text-primary)] underline underline-offset-4 hover:opacity-70"
                 >
-                  EXPLORE FULL ARCHIVE &amp; INTERIORS →
+                  EXPLORE PORTFOLIO, VIDEO REELS &amp; INTERIORS →
                 </Link>
               </div>
             </div>

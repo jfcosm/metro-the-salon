@@ -30,7 +30,7 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
   const navItems = [
     { href: "/services", label: t.nav.services },
     { href: "/bridal", label: t.nav.bridal },
-    { href: "/gallery", label: t.nav.gallery },
+    { href: "/portfolio", label: t.nav.gallery },
     { href: "/our-story", label: t.nav.ourStory },
     { href: "/contact", label: t.nav.contact },
   ];
@@ -75,7 +75,9 @@ export function SiteHeader({ settings }: { settings: SiteSettings }) {
             className="mr-2 hidden items-center gap-6 lg:flex"
           >
             {navItems.map((item) => {
-              const active = pathname?.startsWith(item.href);
+              const active =
+                pathname?.startsWith(item.href) ||
+                (item.href === "/portfolio" && pathname?.startsWith("/gallery"));
               return (
                 <Link
                   key={item.href}

@@ -865,101 +865,293 @@ export const INITIAL_PARTNER_BRANDS = [
 ];
 
 export const INITIAL_GALLERY_ITEMS = [
+  // =========================================================================
+  // 1. WATCH THE WORK — OUR LATEST LOOKS (4 OFFICIAL YOUTUBE VIDEO REELS)
+  // =========================================================================
+  {
+    title: "Wolf",
+    category: "reels",
+    itemType: "video",
+    imageUrl: "/portfolio/reels/reel-wolf.webp",
+    beforeImageUrl: null,
+    videoUrl: "nF9nsZ8lbaw",
+    serviceTag: "Signature Layer Cut · Reel",
+    caption:
+      "Textured wolf cut and layered movement crafted for volume and effortless flow at Metro House.",
+    isFeatured: true,
+    sortOrder: 1,
+  },
+  {
+    title: "Hime",
+    category: "reels",
+    itemType: "video",
+    imageUrl: "/portfolio/reels/reel-hime.webp",
+    beforeImageUrl: null,
+    videoUrl: "-yOOimp42Dg",
+    serviceTag: "Face-Framing Cut · Reel",
+    caption:
+      "Precision face-framing silhouette and clean studio cutting captured live on the floor.",
+    isFeatured: true,
+    sortOrder: 2,
+  },
+  {
+    title: "Forest · Bridal & Fade",
+    category: "reels",
+    itemType: "video",
+    imageUrl: "/portfolio/reels/reel-forest-bridal.webp",
+    beforeImageUrl: null,
+    videoUrl: "Tc5tpf7aKP0",
+    serviceTag: "Studio Artistry · Reel",
+    caption:
+      "Precision skin fade and signature styling artistry from Metro The Salon's visual portfolio.",
+    isFeatured: true,
+    sortOrder: 3,
+  },
+  {
+    title: "Forest · Curtain Layers",
+    category: "reels",
+    itemType: "video",
+    imageUrl: "/portfolio/reels/reel-forest-hair.jpg",
+    beforeImageUrl: null,
+    videoUrl: "yka3c8K4V8I",
+    serviceTag: "Curtain Bangs · Reel",
+    caption:
+      "Soft curtain bangs and glossy blowout movement engineered for Ahmedabad's climate.",
+    isFeatured: true,
+    sortOrder: 4,
+  },
+
+  // =========================================================================
+  // 2. LOOKS WE LOVE — HAIR, MAKEUP & BEAUTY (8 OFFICIAL PORTFOLIO PHOTOS)
+  // =========================================================================
+  {
+    title: "Gujarati Bridal Couture",
+    category: "looks",
+    itemType: "photo",
+    imageUrl: "/portfolio/looks/01-bridal-lehenga.webp",
+    beforeImageUrl: null,
+    videoUrl: null,
+    serviceTag: "Bridal & Makeup",
+    caption:
+      "Traditional red bridal lehenga pairing with skin-first HD couture makeup and fine gold jewellery setting.",
+    isFeatured: true,
+    sortOrder: 5,
+  },
+  {
+    title: "Bridal Eye & Studio Artistry",
+    category: "looks",
+    itemType: "photo",
+    imageUrl: "/portfolio/looks/02-bridal-makeup-artistry.webp",
+    beforeImageUrl: null,
+    videoUrl: null,
+    serviceTag: "Bridal & Makeup",
+    caption:
+      "Senior bridal artist detailing soft smoky eyes and humidity-proof complexion inside Metro's bridal suite.",
+    isFeatured: true,
+    sortOrder: 6,
+  },
+  {
+    title: "Editorial Soft-Glam Finish",
+    category: "looks",
+    itemType: "photo",
+    imageUrl: "/portfolio/looks/03-editorial-makeup.jpg",
+    beforeImageUrl: null,
+    videoUrl: null,
+    serviceTag: "Bridal & Makeup",
+    caption:
+      "Luminous reception and cocktail makeup blending M·A·C, NARS, and Bobbi Brown studio formulations.",
+    isFeatured: true,
+    sortOrder: 7,
+  },
+  {
+    title: "Men's Precision Fade & Beard",
+    category: "looks",
+    itemType: "photo",
+    imageUrl: "/portfolio/looks/04-mens-fade-grooming.webp",
+    beforeImageUrl: null,
+    videoUrl: null,
+    serviceTag: "Men's Grooming",
+    caption:
+      "Sharp taper fade, scissor detailing, and structured beard sculpting finished with 18.21 Man Made.",
+    isFeatured: true,
+    sortOrder: 8,
+  },
+  {
+    title: "Layered Brunette Editorial",
+    category: "looks",
+    itemType: "photo",
+    imageUrl: "/portfolio/looks/05-layered-hair-editorial.webp",
+    beforeImageUrl: null,
+    videoUrl: null,
+    serviceTag: "Hair & Cuts",
+    caption:
+      "Bespoke restyle cut and warm copper-brown gloss blowout tailored for natural movement.",
+    isFeatured: true,
+    sortOrder: 9,
+  },
+  {
+    title: "Luminous Skin & Soft Glam",
+    category: "looks",
+    itemType: "photo",
+    imageUrl: "/portfolio/looks/06-luminous-skin-glam.webp",
+    beforeImageUrl: null,
+    videoUrl: null,
+    serviceTag: "Bridal & Makeup",
+    caption:
+      "Glass-skin prep and delicate winged liner created at Metro The Salon, Maninagar.",
+    isFeatured: true,
+    sortOrder: 10,
+  },
+  {
+    title: "Intricate Bridal Nail Art",
+    category: "looks",
+    itemType: "photo",
+    imageUrl: "/portfolio/looks/07-bridal-nail-art.webp",
+    beforeImageUrl: null,
+    videoUrl: null,
+    serviceTag: "Skin & Nails",
+    caption:
+      "Hand-detailed Bluesky gel extensions and gemstone accents crafted for engagement and wedding events.",
+    isFeatured: true,
+    sortOrder: 11,
+  },
+  {
+    title: "Clinical Dermal Facial Therapy",
+    category: "looks",
+    itemType: "photo",
+    imageUrl: "/portfolio/looks/08-clinical-dermal-facial.webp",
+    beforeImageUrl: null,
+    videoUrl: null,
+    serviceTag: "Skin & Nails",
+    caption:
+      "Diagnostic magnifying-lamp skin analysis and O3+ dermal hydra radiance treatment in our private treatment room.",
+    isFeatured: true,
+    sortOrder: 12,
+  },
+
+  // =========================================================================
+  // 3. STEP INSIDE — INSIDE THE SALON (8 REAL METRO HOUSE MANINAGAR PHOTOS)
+  // =========================================================================
+  {
+    title: "Emerald Fluted Styling Row",
+    category: "salon",
+    itemType: "photo",
+    imageUrl: "/portfolio/salon/01-styling-row.webp",
+    beforeImageUrl: null,
+    videoUrl: null,
+    serviceTag: "Metro House · Styling Floor",
+    caption:
+      "Deep botanical emerald millwork, illuminated brass niches, and full-height mirrors along the main styling aisle.",
+    isFeatured: true,
+    sortOrder: 13,
+  },
+  {
+    title: "Copper-Lit Flagship Floor",
+    category: "salon",
+    itemType: "photo",
+    imageUrl: "/portfolio/salon/02-styling-floor-copper.webp",
+    beforeImageUrl: null,
+    videoUrl: null,
+    serviceTag: "Metro House · Styling Floor",
+    caption:
+      "Warm copper pendant lighting and ergonomic black stations designed for calm, unhurried hair rituals.",
+    isFeatured: true,
+    sortOrder: 14,
+  },
+  {
+    title: "Monochrome Grooming Station",
+    category: "salon",
+    itemType: "photo",
+    imageUrl: "/portfolio/salon/03-styling-chair.webp",
+    beforeImageUrl: null,
+    videoUrl: null,
+    serviceTag: "Metro House · Men's Wing",
+    caption:
+      "Matte charcoal architectural bay and dedicated grooming chair for precision cuts, shaves, and beard rituals.",
+    isFeatured: true,
+    sortOrder: 15,
+  },
+  {
+    title: "Pedicure & Foot Spa Lounge",
+    category: "salon",
+    itemType: "photo",
+    imageUrl: "/portfolio/salon/04-pedicure-lounge.webp",
+    beforeImageUrl: null,
+    videoUrl: null,
+    serviceTag: "Metro House · Spa Lounge",
+    caption:
+      "Tan leather reclining spa chairs and sculptural ceramic foot basins for Be Care Love aromatherapy pedicures.",
+    isFeatured: true,
+    sortOrder: 16,
+  },
+  {
+    title: "Nail Bar & Colour Library",
+    category: "salon",
+    itemType: "photo",
+    imageUrl: "/portfolio/salon/05-nail-bar.webp",
+    beforeImageUrl: null,
+    videoUrl: null,
+    serviceTag: "Metro House · Nail Bar",
+    caption:
+      "Floor-to-ceiling backlit Bluesky shade archive and dedicated manicure counter inside Metro House.",
+    isFeatured: true,
+    sortOrder: 17,
+  },
+  {
+    title: "Private Bridal & Makeup Suite",
+    category: "salon",
+    itemType: "photo",
+    imageUrl: "/portfolio/salon/06-makeup-suite.webp",
+    beforeImageUrl: null,
+    videoUrl: null,
+    serviceTag: "Metro House · Bridal Suite",
+    caption:
+      "Crimson and brushed-gold arched vanity suite offering total privacy for Wedding, Reception, and Sangeet prep.",
+    isFeatured: true,
+    sortOrder: 18,
+  },
+  {
+    title: "Botanical Gallery Wall",
+    category: "salon",
+    itemType: "photo",
+    imageUrl: "/portfolio/salon/07-gallery-wall.webp",
+    beforeImageUrl: null,
+    videoUrl: null,
+    serviceTag: "Metro House · Architecture",
+    caption:
+      "Monochrome botanical murals paired with emerald apothecary shelving displaying our sealed international partners.",
+    isFeatured: true,
+    sortOrder: 19,
+  },
+  {
+    title: "Private Skin & Wax Suite",
+    category: "salon",
+    itemType: "photo",
+    imageUrl: "/portfolio/salon/08-wax-room.webp",
+    beforeImageUrl: null,
+    videoUrl: null,
+    serviceTag: "Metro House · Treatment Room",
+    caption:
+      "Quiet, hygienic enclosed room dedicated to RICA Italian waxing, O3+ clinical facials, and body polishing.",
+    isFeatured: true,
+    sortOrder: 20,
+  },
+
+  // =========================================================================
+  // 4. INTERACTIVE BEFORE & AFTER TRANSFORMATION
+  // =========================================================================
   {
     title: "Keratin Gloss & Caramel Dimension",
     category: "before_after",
     itemType: "before_after",
     imageUrl: "/images/hair-after.jpg",
     beforeImageUrl: "/images/hair-before.jpg",
+    videoUrl: null,
     serviceTag: "GK Keratin + Dimensional Balayage",
     caption:
       "Humidity-proof mirror gloss and soft warm caramel ribbons — crafted for Ahmedabad's climate.",
     isFeatured: true,
-    sortOrder: 1,
-  },
-  {
-    title: "Women Atelier — 2027–28 Edition Plate",
-    category: "interior",
-    itemType: "photo",
-    imageUrl: "/brand/women-cover-art.jpg",
-    beforeImageUrl: null,
-    serviceTag: "Official Brand Artwork · Women",
-    caption:
-      "Botanical emerald monstera and striped editorial portrait from Metro's official 2027–28 Women Edition.",
-    isFeatured: true,
-    sortOrder: 2,
-  },
-  {
-    title: "The Men's Grooming Experience — Plate",
-    category: "interior",
-    itemType: "photo",
-    imageUrl: "/brand/men-cover-art.jpg",
-    beforeImageUrl: null,
-    serviceTag: "Official Brand Artwork · Men",
-    caption:
-      "Modernist woodcut collage framed in deep oxblood from Metro's official 2027–28 Men's Grooming Edition.",
-    isFeatured: true,
-    sortOrder: 3,
-  },
-  {
-    title: "The Flagship Styling Floor",
-    category: "interior",
-    itemType: "photo",
-    imageUrl: "/images/hero-salon.jpg",
-    beforeImageUrl: null,
-    serviceTag: "Metro House, Kankaria–Maninagar",
-    caption:
-      "Deep emerald fluted walls, arched brushed-copper mirrors, and warm architectural lighting.",
-    isFeatured: true,
-    sortOrder: 4,
-  },
-  {
-    title: "Private Crimson Bridal Suite",
-    category: "bridal",
-    itemType: "photo",
-    imageUrl: "/images/bridal-suite.jpg",
-    beforeImageUrl: null,
-    serviceTag: "Exclusive Bridal Sanctuary",
-    caption:
-      "Private velvet-draped vanity suite with true-tone Hollywood lighting for Wedding & Reception bookings.",
-    isFeatured: true,
-    sortOrder: 5,
-  },
-  {
-    title: "Modern Gujarati Bridal Couture",
-    category: "bridal",
-    itemType: "photo",
-    imageUrl: "/images/bridal-look.jpg",
-    beforeImageUrl: null,
-    serviceTag: "Bridal HD ₹15,500 · Airbrush ₹20,500",
-    caption:
-      "All-inclusive luminous bridal glam with M·A·C, NARS, Fenty Beauty & Estée Lauder — crafted for 16+ hours.",
-    isFeatured: true,
-    sortOrder: 6,
-  },
-  {
-    title: "Serene Hair Spa Sanctuary",
-    category: "interior",
-    itemType: "photo",
-    imageUrl: "/images/hair-spa.jpg",
-    beforeImageUrl: null,
-    serviceTag: "System Professional Wash Lounge",
-    caption:
-      "Dimly lit acoustic wash sanctuary for Scalp Balance & Moroccanoil rituals.",
-    isFeatured: true,
-    sortOrder: 7,
-  },
-  {
-    title: "Nail Bar & Pedicure Lounge",
-    category: "nails",
-    itemType: "photo",
-    imageUrl: "/images/nail-lounge.jpg",
-    beforeImageUrl: null,
-    serviceTag: "Bluesky & Be Care Love Spa",
-    caption:
-      "Travertine stone counters and hygienic stations for Spa Care, Marine Luxury & bridal extensions.",
-    isFeatured: true,
-    sortOrder: 8,
+    sortOrder: 21,
   },
 ];
 
