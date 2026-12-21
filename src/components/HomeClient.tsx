@@ -136,13 +136,13 @@ export function HomeClient({
           00 / MONUMENTAL SWISS HERO — DUAL WOMEN (#16382E) / MEN (#781224)
       ====================================================================== */}
       <section className="border-b border-[var(--rule)]">
-        <div className="mx-auto max-w-[1440px] px-4 pb-16 pt-5 sm:px-8 sm:pt-7 lg:px-12 lg:pb-20">
+        <div className="mx-auto max-w-[1440px] px-4 pb-16 pt-4 sm:px-8 sm:pt-5 lg:px-12 lg:pb-20">
           {/* Giant Tight-Tracked Masthead */}
-          <div className="border-b border-[var(--rule)] pb-4 sm:pb-6">
-            <h1 className="swiss-display text-[clamp(3rem,9.6vw,8.4rem)] uppercase text-[var(--text-primary)]">
+          <div className="border-b border-[var(--rule)] pb-3 sm:pb-4">
+            <h1 className="swiss-display text-[clamp(2.8rem,8vw,7rem)] uppercase text-[var(--text-primary)]">
               METRO STUDIO
             </h1>
-            <div className="mt-3 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+            <div className="mt-2.5 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
               <p className="swiss-mono text-[var(--text-secondary)]">
                 {sublineByLocale[locale] || sublineByLocale.en}
               </p>
@@ -155,12 +155,13 @@ export function HomeClient({
           </div>
 
           {/* 12-Column Swiss Asymmetric Split */}
-          <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="mt-5 grid gap-8 lg:grid-cols-12 lg:gap-10">
             {/* LEFT 6 COLS: Editorial Photo + Authentic 2027-28 Brochure Art Plate */}
             <div className="lg:col-span-6">
               <div className="grid grid-cols-2 gap-3 sm:gap-4">
-                <div className="relative aspect-[3/4] overflow-hidden border border-[var(--rule)] bg-[var(--bg-subtle)]">
+                <div className="relative aspect-[4/5] overflow-hidden border border-[var(--rule)] bg-[var(--bg-subtle)]">
                   <Image
+                    key={`hero-photo-${heroEdition}`}
                     src={
                       isMen
                         ? "/images/styling-copper.jpg"
@@ -178,8 +179,9 @@ export function HomeClient({
                     className="object-cover"
                   />
                 </div>
-                <div className="relative aspect-[3/4] overflow-hidden border border-[var(--rule)] bg-[var(--bg-subtle)]">
+                <div className="relative aspect-[4/5] overflow-hidden border border-[var(--rule)] bg-[var(--bg-subtle)]">
                   <Image
+                    key={`hero-plate-${heroEdition}`}
                     src={
                       isMen
                         ? "/brand/men-cover-art.jpg"
@@ -191,6 +193,7 @@ export function HomeClient({
                         : "Metro Exclusively for Women 2027-28 official botanical cover artwork"
                     }
                     fill
+                    priority
                     sizes="(max-width: 1024px) 50vw, 25vw"
                     className="object-cover"
                   />
@@ -260,7 +263,7 @@ export function HomeClient({
                             [heroEdition]: svc.id,
                           }))
                         }
-                        className={`group flex w-full items-start justify-between gap-4 px-3 py-3 text-left transition ${
+                        className={`group flex w-full items-start justify-between gap-4 px-3 py-2.5 text-left transition ${
                           selected
                             ? "bg-[var(--bg-subtle)]"
                             : "hover:bg-[var(--bg-subtle)]/50"
@@ -330,7 +333,7 @@ export function HomeClient({
                       ? `/book?service=${activeService.slug}`
                       : "/book"
                   }
-                  className={`${ctaClass} flex min-h-[118px] flex-col justify-between p-5 sm:col-span-5`}
+                  className={`${ctaClass} flex min-h-[100px] flex-col justify-between p-4 sm:col-span-5`}
                 >
                   <span className="swiss-mono text-[10px] opacity-85">
                     LIVE IST SLOTS

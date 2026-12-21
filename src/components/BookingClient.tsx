@@ -94,17 +94,20 @@ export function BookingClient({
   );
 
   const recommendedAddons = useMemo(() => {
-    const addonSlugs = new Set<string>();
+    const orderedSlugs: string[] = [];
     for (const s of selectedServices) {
       for (const slug of s.recommendedAddonSlugs || []) {
-        addonSlugs.add(slug);
+        if (!orderedSlugs.includes(slug)) orderedSlugs.push(slug);
       }
     }
-    return services
+    const bySlug = new Map(services.map((s) => [s.slug, s]));
+    return orderedSlugs
+      .map((slug) => bySlug.get(slug))
       .filter(
-        (s) => addonSlugs.has(s.slug) && !selectedServiceIds.includes(s.id)
+        (s): s is Service =>
+          s !== undefined && !selectedServiceIds.includes(s.id)
       )
-      .slice(0, 3);
+      .slice(0, 4);
   }, [selectedServices, services, selectedServiceIds]);
 
   const toggleService = (id: number) => {
