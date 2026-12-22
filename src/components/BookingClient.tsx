@@ -596,70 +596,84 @@ export function BookingClient({
                 {t.booking.selectArtist}
               </h2>
 
-              <button
-                type="button"
-                onClick={() => setSelectedStylistId(null)}
-                className={`flex w-full items-center justify-between border p-5 text-left transition ${
-                  selectedStylistId === null
-                    ? "border-[var(--rule-strong)] bg-[var(--accent-botanical)] text-[var(--accent-botanical-ink)]"
-                    : "border-[var(--rule)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--rule-strong)]"
-                }`}
+              <div
+                className={
+                  stylists.length === 1
+                    ? "grid gap-4 sm:grid-cols-2"
+                    : "space-y-4"
+                }
               >
-                <div>
-                  <p className="text-sm font-semibold uppercase">
-                    {t.booking.firstAvailable}
-                  </p>
-                  <p className="mt-1 text-xs opacity-80">
-                    {t.booking.firstAvailableDesc}
-                  </p>
-                </div>
-                <span className="swiss-mono">
-                  {selectedStylistId === null ? "SELECTED ■" : "SELECT"}
-                </span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedStylistId(null)}
+                  className={`flex w-full items-center justify-between gap-4 border p-5 text-left transition ${
+                    selectedStylistId === null
+                      ? "border-[var(--rule-strong)] bg-[var(--accent-botanical)] text-[var(--accent-botanical-ink)]"
+                      : "border-[var(--rule)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--rule-strong)]"
+                  }`}
+                >
+                  <div>
+                    <p className="text-sm font-semibold uppercase">
+                      {t.booking.firstAvailable}
+                    </p>
+                    <p className="mt-1 text-xs opacity-80">
+                      {t.booking.firstAvailableDesc}
+                    </p>
+                  </div>
+                  <span className="swiss-mono shrink-0">
+                    {selectedStylistId === null ? "SELECTED ■" : "SELECT"}
+                  </span>
+                </button>
 
-              <div className="grid gap-3 sm:grid-cols-2">
-                {stylists.map((st) => {
-                  const chosen = selectedStylistId === st.id;
-                  return (
-                    <button
-                      key={st.id}
-                      type="button"
-                      onClick={() => setSelectedStylistId(st.id)}
-                      className={`flex items-center gap-4 border p-4 text-left transition ${
-                        chosen
-                          ? "border-[var(--rule-strong)] bg-[var(--bg-subtle)]"
-                          : "border-[var(--rule)] bg-[var(--bg-elevated)] hover:border-[var(--rule-strong)]"
-                      }`}
-                    >
-                      <div className="relative h-20 w-16 shrink-0 overflow-hidden bg-[var(--bg-subtle)]">
-                        <Image
-                          src={st.imageUrl}
-                          alt={st.name}
-                          fill
-                          sizes="64px"
-                          className="object-cover object-top"
-                        />
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-2">
-                          <p className="truncate text-sm font-semibold uppercase">
-                            {st.name}
-                          </p>
-                          <span className="swiss-mono shrink-0 text-[10px] text-[var(--text-primary)]">
-                            {chosen ? "SELECTED ■" : "BOOK"}
-                          </span>
+                <div
+                  className={
+                    stylists.length === 1
+                      ? "grid"
+                      : "grid gap-3 sm:grid-cols-2"
+                  }
+                >
+                  {stylists.map((st) => {
+                    const chosen = selectedStylistId === st.id;
+                    return (
+                      <button
+                        key={st.id}
+                        type="button"
+                        onClick={() => setSelectedStylistId(st.id)}
+                        className={`flex items-center gap-4 border p-4 text-left transition ${
+                          chosen
+                            ? "border-[var(--rule-strong)] bg-[var(--bg-subtle)]"
+                            : "border-[var(--rule)] bg-[var(--bg-elevated)] hover:border-[var(--rule-strong)]"
+                        }`}
+                      >
+                        <div className="relative h-20 w-16 shrink-0 overflow-hidden bg-[var(--bg-subtle)]">
+                          <Image
+                            src={st.imageUrl}
+                            alt={st.name}
+                            fill
+                            sizes="64px"
+                            className="object-cover object-top"
+                          />
                         </div>
-                        <p className="swiss-mono mt-0.5 truncate text-[10px] text-[var(--text-muted)]">
-                          {st.role}
-                        </p>
-                        <p className="mt-1 truncate text-xs text-[var(--text-secondary)]">
-                          {(st.specialties || []).join(" · ")}
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })}
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <p className="truncate text-sm font-semibold uppercase">
+                              {st.name}
+                            </p>
+                            <span className="swiss-mono shrink-0 text-[10px] text-[var(--text-primary)]">
+                              {chosen ? "SELECTED ■" : "BOOK"}
+                            </span>
+                          </div>
+                          <p className="swiss-mono mt-0.5 truncate text-[10px] text-[var(--text-muted)]">
+                            {st.role}
+                          </p>
+                          <p className="mt-1 truncate text-xs text-[var(--text-secondary)]">
+                            {(st.specialties || []).join(" · ")}
+                          </p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           )}

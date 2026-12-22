@@ -111,7 +111,7 @@ export function AdminDashboardClient() {
     bio: "",
     experienceYears: 6,
     specialtiesText: "Precision Cuts, Hair Spa",
-    imageUrl: "/images/stylist-artists.jpg",
+    imageUrl: "/story/metro-house-hero.jpg",
     googleCalendarId: "",
   });
 

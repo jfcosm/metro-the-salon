@@ -14,7 +14,7 @@ import {
   INITIAL_STYLISTS,
 } from "./seed-data";
 import { hashPassword } from "@/lib/auth";
-import { count, eq } from "drizzle-orm";
+import { count, eq, inArray } from "drizzle-orm";
 
 export type AppDb =
   | PgliteDatabase<typeof schema>
@@ -328,7 +328,16 @@ async function seedIfEmpty(db: AppDb) {
   if (stylistCount === 0) {
     await db.insert(schema.stylists).values(INITIAL_STYLISTS);
   } else {
-    // Ensure Pranav Gondaliya displays his authentic studio portrait
+    // Keep only authentic team profiles — remove legacy placeholder stylists & ensure Pranav's real portrait
+    await db
+      .delete(schema.stylists)
+      .where(
+        inArray(schema.stylists.slug, [
+          "vishwa-patel",
+          "aarav-mehta",
+          "meera-desai",
+        ])
+      );
     await db
       .update(schema.stylists)
       .set({ imageUrl: "/story/pranav-gondaliya.png" })
@@ -368,6 +377,22 @@ async function seedIfEmpty(db: AppDb) {
     .from(schema.curatedReviews);
   if (reviewCount === 0) {
     await db.insert(schema.curatedReviews).values(INITIAL_REVIEWS);
+  } else {
+    const legacyNamedReviews = await db
+      .select({ id: schema.curatedReviews.id })
+      .from(schema.curatedReviews)
+      .where(
+        inArray(schema.curatedReviews.stylistMentioned, [
+          "Vishwa",
+          "Aarav Mehta",
+          "Meera Desai",
+        ])
+      )
+      .limit(1);
+    if (legacyNamedReviews.length > 0) {
+      await db.delete(schema.curatedReviews);
+      await db.insert(schema.curatedReviews).values(INITIAL_REVIEWS);
+    }
   }
 
   // Ensure default admin exists

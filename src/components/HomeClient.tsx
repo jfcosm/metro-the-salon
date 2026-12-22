@@ -576,74 +576,157 @@ export function HomeClient({
       </section>
 
       {/* =====================================================================
-          03 / STUDIO ARTISTS — SIGNATURE CREATIVE DIFFERENTIATOR (INTACT & ELEVATED)
+          03 / STUDIO ARTIST & CREATIVE DIRECTOR (AUTHENTIC — PRANAV GONDALIYA)
       ====================================================================== */}
       <section className="border-b border-[var(--rule)] py-16 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
           <div className="flex flex-col justify-between gap-4 border-b border-[var(--rule-strong)] pb-8 md:flex-row md:items-end">
             <div>
               <span className="swiss-mono text-[var(--text-muted)]">
-                03 / STUDIO ARTISTS · BOOK DIRECTLY BY SPECIALIST
+                03 / STUDIO ARTIST · MEET THE CREATIVE DIRECTOR
               </span>
               <h2 className="swiss-heading mt-2 text-3xl uppercase text-[var(--text-primary)] sm:text-5xl">
-                {t.sections.artistsTitle}
+                {stylists.length === 1
+                  ? "Creative Direction & Leadership"
+                  : t.sections.artistsTitle}
               </h2>
             </div>
             <p className="max-w-md text-sm text-[var(--text-secondary)]">
-              {t.sections.artistsSubtitle}
+              {stylists.length === 1
+                ? "Reserve your chair directly with Proprietor & Creative Director Pranav Gondaliya or choose our first available specialist."
+                : t.sections.artistsSubtitle}
             </p>
           </div>
 
-          <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {stylists.map((stylist, index) => (
-              <article
-                key={stylist.id}
-                className="flex flex-col justify-between border border-[var(--rule)] bg-[var(--bg-elevated)] p-4 transition hover:border-[var(--rule-strong)]"
-              >
-                <div>
-                  <div className="flex items-center justify-between pb-2.5">
-                    <span className="swiss-mono text-[var(--text-muted)]">
-                      0{index + 1}
-                    </span>
-                    <span className="swiss-mono text-[var(--text-muted)]">
-                      {stylist.experienceYears}+ {t.sections.yearsExp}
-                    </span>
-                  </div>
-                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-[var(--bg-subtle)]">
-                    <Image
-                      src={stylist.imageUrl}
-                      alt={`${stylist.name} — ${stylist.role}`}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      className="object-cover object-top"
-                      loading="lazy"
-                    />
-                  </div>
-                  <h3 className="mt-4 text-xl font-semibold uppercase tracking-tight text-[var(--text-primary)]">
-                    {stylist.name}
-                  </h3>
-                  <p className="swiss-mono mt-1 text-[var(--text-muted)]">
-                    {stylist.role}
-                  </p>
-                  <p className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)]">
-                    {stylist.bio}
-                  </p>
+          {stylists.length === 1 ? (
+            <div className="mt-8 grid items-center gap-10 border border-[var(--rule-strong)] bg-[var(--bg-elevated)] p-6 sm:p-10 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <div className="flex items-center justify-between pb-2.5">
+                  <span className="swiss-mono text-[var(--text-muted)]">
+                    01 / PROPRIETOR
+                  </span>
+                  <span className="swiss-mono text-[var(--text-muted)]">
+                    {stylists[0].experienceYears}+ {t.sections.yearsExp}
+                  </span>
                 </div>
+                <div className="relative aspect-[4/5] w-full overflow-hidden border border-[var(--rule)] bg-[#1a1a1a]">
+                  <Image
+                    src={stylists[0].imageUrl}
+                    alt={`${stylists[0].name} — ${stylists[0].role}`}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover object-top"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
 
-                <div className="mt-5 border-t border-[var(--rule)] pt-3">
+              <div className="lg:col-span-7 lg:pl-4">
+                <span className="swiss-mono text-[var(--text-muted)]">
+                  {stylists[0].role}
+                </span>
+                <h3 className="swiss-display mt-3 text-4xl uppercase text-[var(--text-primary)] sm:text-6xl">
+                  {stylists[0].name}
+                </h3>
+                <p className="mt-5 text-base leading-relaxed text-[var(--text-secondary)]">
+                  At the heart of our salon is Pranav Gondaliya, whose passion
+                  for beauty, creativity, and client care inspires everything we
+                  do. With a commitment to excellence and an eye for detail,
+                  every visit is tailored to enhance your natural confidence.
+                </p>
+                <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {stylists[0].bio}
+                </p>
+
+                {(stylists[0].specialties || []).length > 0 && (
+                  <div className="mt-6 flex flex-wrap gap-2 border-y border-[var(--rule)] py-4">
+                    {(stylists[0].specialties || []).map((spec) => (
+                      <span
+                        key={spec}
+                        className="swiss-mono border border-[var(--rule)] px-3 py-1.5 text-[var(--text-primary)]"
+                      >
+                        {spec}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                <blockquote className="mt-5 border-l-2 border-[var(--accent-botanical)] pl-4 text-sm italic text-[var(--text-primary)]">
+                  &ldquo;Timeless care, unmatched results. Crafted for you.&rdquo;
+                </blockquote>
+
+                <div className="mt-8 flex flex-wrap gap-3">
                   <Link
-                    href={`/book?stylist=${stylist.slug}`}
-                    className="btn-botanical swiss-mono inline-flex w-full items-center justify-between px-4 py-3"
+                    href={`/book?stylist=${stylists[0].slug}`}
+                    className="btn-botanical swiss-mono inline-flex items-center gap-3 px-7 py-4"
                   >
                     <span>
-                      {t.sections.bookWithArtist} {stylist.name.split(" ")[0]}
+                      {t.sections.bookWithArtist}{" "}
+                      {stylists[0].name.split(" ")[0]}
                     </span>
                     <span aria-hidden="true">→</span>
                   </Link>
+                  <Link
+                    href="/our-story"
+                    className="btn-swiss-outline swiss-mono inline-flex items-center px-6 py-4"
+                  >
+                    READ OUR STORY →
+                  </Link>
                 </div>
-              </article>
-            ))}
-          </div>
+              </div>
+            </div>
+          ) : (
+            <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              {stylists.map((stylist, index) => (
+                <article
+                  key={stylist.id}
+                  className="flex flex-col justify-between border border-[var(--rule)] bg-[var(--bg-elevated)] p-4 transition hover:border-[var(--rule-strong)]"
+                >
+                  <div>
+                    <div className="flex items-center justify-between pb-2.5">
+                      <span className="swiss-mono text-[var(--text-muted)]">
+                        0{index + 1}
+                      </span>
+                      <span className="swiss-mono text-[var(--text-muted)]">
+                        {stylist.experienceYears}+ {t.sections.yearsExp}
+                      </span>
+                    </div>
+                    <div className="relative aspect-[3/4] w-full overflow-hidden bg-[var(--bg-subtle)]">
+                      <Image
+                        src={stylist.imageUrl}
+                        alt={`${stylist.name} — ${stylist.role}`}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        className="object-cover object-top"
+                        loading="lazy"
+                      />
+                    </div>
+                    <h3 className="mt-4 text-xl font-semibold uppercase tracking-tight text-[var(--text-primary)]">
+                      {stylist.name}
+                    </h3>
+                    <p className="swiss-mono mt-1 text-[var(--text-muted)]">
+                      {stylist.role}
+                    </p>
+                    <p className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      {stylist.bio}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 border-t border-[var(--rule)] pt-3">
+                    <Link
+                      href={`/book?stylist=${stylist.slug}`}
+                      className="btn-botanical swiss-mono inline-flex w-full items-center justify-between px-4 py-3"
+                    >
+                      <span>
+                        {t.sections.bookWithArtist} {stylist.name.split(" ")[0]}
+                      </span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -855,63 +938,18 @@ export function HomeClient({
       </section>
 
       {/* =====================================================================
-          06 / MEET THE OWNER & CURATED TREATMENT PREVIEW (SECONDARY HIERARCHY)
+          06 / CURATED TREATMENT PREVIEW & OFFICIAL 2027-28 RATE CARDS
       ====================================================================== */}
       <section className="border-b border-[var(--rule)] py-16 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
-          {/* Meet The Owner Compact Band */}
-          <div className="grid items-center gap-8 border border-[var(--rule-strong)] bg-[var(--bg-elevated)] p-6 sm:p-10 lg:grid-cols-12">
+          <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#1a1a1a]">
-                <Image
-                  src="/story/pranav-gondaliya.png"
-                  alt="Pranav Gondaliya — Proprietor & Creative Director"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 30vw"
-                  className="object-cover object-top"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-            <div className="lg:col-span-8 lg:pl-4">
               <span className="swiss-mono text-[var(--text-muted)]">
-                06 / MEET THE OWNER · SINCE 1960
+                06 / TRANSPARENT 2027–28 MENU
               </span>
               <h2 className="swiss-heading mt-2 text-3xl uppercase text-[var(--text-primary)] sm:text-5xl">
-                {settings.founderName}
-              </h2>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                At the heart of our salon is Pranav Gondaliya, whose passion for
-                beauty, creativity, and client care inspires everything we do.
-                Every visit is designed to leave you feeling refreshed,
-                empowered, and looking your absolute best.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link
-                  href="/book?stylist=pranav-gondaliya"
-                  className="btn-botanical swiss-mono px-6 py-3.5"
-                >
-                  BOOK WITH PRANAV →
-                </Link>
-                <Link
-                  href="/our-story"
-                  className="btn-swiss-outline swiss-mono px-6 py-3.5"
-                >
-                  READ OUR STORY →
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* Concise Official 2027-28 Rate Preview */}
-          <div className="mt-14 grid gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <span className="swiss-mono text-[var(--text-muted)]">
-                TRANSPARENT 2027–28 MENU
-              </span>
-              <h3 className="swiss-heading mt-2 text-2xl uppercase text-[var(--text-primary)] sm:text-4xl">
                 {t.sections.curatedServicesTitle}
-              </h3>
+              </h2>
               <p className="mt-3 text-sm text-[var(--text-secondary)]">
                 {t.sections.curatedServicesSubtitle}
               </p>
@@ -953,9 +991,9 @@ export function HomeClient({
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div className="sm:col-span-6">
-                    <h4 className="text-base font-semibold tracking-tight text-[var(--text-primary)]">
+                    <h3 className="text-base font-semibold tracking-tight text-[var(--text-primary)]">
                       {service.name}
-                    </h4>
+                    </h3>
                     <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
                       {categoryMap.get(service.categoryId) || "Atelier"} ·{" "}
                       {service.durationMin} {t.servicesPage.mins}

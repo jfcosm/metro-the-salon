@@ -784,36 +784,6 @@ export const INITIAL_STYLISTS = [
     imageUrl: "/story/pranav-gondaliya.png",
     sortOrder: 1,
   },
-  {
-    slug: "vishwa-patel",
-    name: "Vishwa",
-    role: "Lead Nail & Bridal Detail Specialist",
-    bio: "Celebrated by brides across Ahmedabad for engagement gel extensions, intricate bridal nail art, and meticulous execution.",
-    experienceYears: 7,
-    specialties: ["Bridal Nail Art", "Gel & Acrylic Extensions", "Spa Rituals"],
-    imageUrl: "/images/stylist-artists.jpg",
-    sortOrder: 2,
-  },
-  {
-    slug: "aarav-mehta",
-    name: "Aarav Mehta",
-    role: "Master Colourist & Texture Specialist",
-    bio: "Trained in Wella, Schwarzkopf, and GK Hair smoothing systems, crafting dimensional balayage, cysteine curl control, and keratin transformations.",
-    experienceYears: 11,
-    specialties: ["Balayage & Highlights", "GK Keratin & Cysteine", "Bond Repair"],
-    imageUrl: "/images/styling-copper.jpg",
-    sortOrder: 3,
-  },
-  {
-    slug: "meera-desai",
-    name: "Meera Desai",
-    role: "Senior Bridal & Editorial Makeup Artist",
-    bio: "Known for skin-first HD and Airbrush Gujarati bridal couture using M·A·C, NARS, Fenty Beauty, and Bobbi Brown inside our private Bridal Suite.",
-    experienceYears: 10,
-    specialties: ["Bridal HD & Airbrush", "Panetar Draping", "Occasion Glam"],
-    imageUrl: "/images/bridal-look.jpg",
-    sortOrder: 4,
-  },
 ];
 
 export const INITIAL_PARTNER_BRANDS = [
@@ -1160,9 +1130,9 @@ export const INITIAL_REVIEWS = [
     authorName: "Sayali Kulkarni",
     rating: 5,
     comment:
-      "Got my engagement nails done by Vishwa and I could not be happier! The attention to detail, hygiene, and calm luxury vibe inside Metro House made the entire experience unforgettable.",
+      "I had an amazing experience for my engagement nails at Metro House — the attention to detail, hygiene, and calm luxury atmosphere made the entire visit unforgettable.",
     serviceMentioned: "Gel Extensions & Bridal Nail Art",
-    stylistMentioned: "Vishwa",
+    stylistMentioned: null,
     source: "Google Verified",
     reviewDateLabel: "Verified Google Client",
     isFeatured: true,
@@ -1184,7 +1154,7 @@ export const INITIAL_REVIEWS = [
     comment:
       "My daughter's bridal makeup and hair trial were handled with so much patience. Zero cakey texture, natural glow, and the private bridal suite made our whole family comfortable.",
     serviceMentioned: "Wedding Bridal HD Makeup",
-    stylistMentioned: "Meera Desai",
+    stylistMentioned: null,
     source: "Google Verified",
     reviewDateLabel: "Verified Google Client",
     isFeatured: true,
@@ -1193,9 +1163,9 @@ export const INITIAL_REVIEWS = [
     authorName: "Anand Patel",
     rating: 5,
     comment:
-      "Top-notch styling floor, authentic Wella and 18.21 Man Made products, and stylists who actually listen before picking up the scissors. Easily the finest salon in Maninagar.",
+      "Top-notch styling floor, authentic Wella and 18.21 Man Made products, and a team that actually listens before picking up the scissors. Easily the finest salon in Maninagar.",
     serviceMentioned: "Haircut & Detox Scalp Wash",
-    stylistMentioned: "Aarav Mehta",
+    stylistMentioned: null,
     source: "Google Verified",
     reviewDateLabel: "Verified Google Client",
     isFeatured: true,
@@ -1206,7 +1176,7 @@ export const INITIAL_REVIEWS = [
     comment:
       "Did my Cysteine therapy and partial highlights before wedding season. Even in Ahmedabad's heat my hair feels weightless and glossy. Worth every rupee.",
     serviceMentioned: "Cysteine & Partial Highlights",
-    stylistMentioned: "Aarav Mehta",
+    stylistMentioned: null,
     source: "Google Verified",
     reviewDateLabel: "Verified Google Client",
     isFeatured: true,

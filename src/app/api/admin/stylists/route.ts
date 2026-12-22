@@ -10,7 +10,7 @@ const createStylistSchema = z.object({
   bio: z.string().trim().min(5).max(500),
   experienceYears: z.number().int().min(1).max(60).default(5),
   specialties: z.array(z.string()).default([]),
-  imageUrl: z.string().trim().default("/images/stylist-artists.jpg"),
+  imageUrl: z.string().trim().default("/story/metro-house-hero.jpg"),
   googleCalendarId: z.string().trim().nullable().optional(),
   isActive: z.boolean().default(true),
 });

@@ -115,6 +115,12 @@ async function main() {
           "Missing Our Valued Partners section"
         );
         assert(
+          !bodyTextWomen.includes("Aarav Mehta") &&
+            !bodyTextWomen.includes("Meera Desai") &&
+            !bodyTextWomen.includes("Vishwa"),
+          "Unexpected fictional/non-Pranav stylist name found on Home"
+        );
+        assert(
           (await page.locator('img[src*="pranav-gondaliya.png"]').count()) > 0,
           "Missing Pranav Gondaliya real portrait on Home"
         );
@@ -295,10 +301,10 @@ async function main() {
         assert(summaryText.includes("145 MIN"), `Expected 145 MIN total duration, got: ${summaryText}`);
         details.push("3-service session assembled via catalog + Smart Combo: ₹4,800 · 145 MIN");
 
-        // Step 1 → Step 2 (Artist)
+        // Step 1 → Step 2 (Artist: Pranav Gondaliya)
         await page.getByRole("button", { name: /Continue/i }).click();
-        await page.getByRole("button", { name: /Aarav Mehta/ }).click();
-        details.push("Selected artist: Aarav Mehta (Master Colourist)");
+        await page.getByRole("button", { name: /Pranav Gondaliya/ }).click();
+        details.push("Selected artist: Pranav Gondaliya (Proprietor & Creative Director)");
 
         // Step 2 → Step 3 (Date & IST Slots)
         await page.getByRole("button", { name: /Continue/i }).click();
@@ -363,9 +369,9 @@ async function main() {
       "TC-05",
       "Slot Conflict Prevention & Self-Service Manage Token Reschedule",
       async (details) => {
-        // Check availability for Aarav Mehta (stylistId=3) on 2026-12-22 for 60 min
+        // Check availability for Pranav Gondaliya (stylistId=1) on 2026-12-22 for 60 min
         const availRes = await page.request.get(
-          `${BASE_URL}/api/booking/availability?date=2026-12-22&durationMin=60&stylistId=3`
+          `${BASE_URL}/api/booking/availability?date=2026-12-22&durationMin=60&stylistId=1`
         );
         assert(availRes.status() === 200, "Availability check failed");
         const availJson = await availRes.json();
@@ -515,6 +521,12 @@ async function main() {
         const storyText = await page.locator("main").innerText();
         assert(storyText.includes("A LEGACY OF STYLE SINCE 1960"), "Missing Our Story heritage heading");
         assert(storyText.includes("PRANAV GONDALIYA"), "Missing Pranav Gondaliya section on /our-story");
+        assert(
+          !storyText.includes("Aarav Mehta") &&
+            !storyText.includes("Meera Desai") &&
+            !storyText.includes("Vishwa"),
+          "Unexpected fictional/non-Pranav stylist name found on /our-story"
+        );
         assert(storyText.includes("WHAT MAKES US DIFFERENT"), "Missing 4 pillars on /our-story");
         assert(storyText.includes("THE METRO EXPERIENCE"), "Missing Metro Experience gallery on /our-story");
         assert(

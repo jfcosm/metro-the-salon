@@ -595,68 +595,70 @@ export function OurStoryClient({
       </section>
 
       {/* =====================================================================
-          05 / STUDIO ARTISTS — SIGNATURE CREATIVE DIRECTORY
+          05 / STUDIO ARTISTS — ONLY SHOWN IF ADDITIONAL TEAM MEMBERS EXIST
       ====================================================================== */}
-      <section className="border-b border-[var(--rule)] py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
-          <div className="border-b border-[var(--rule-strong)] pb-6">
-            <span className="swiss-mono text-[var(--text-muted)]">
-              {copy.artistsEyebrow}
-            </span>
-            <h2 className="swiss-heading mt-2 text-3xl uppercase sm:text-5xl">
-              {t.sections.artistsTitle}
-            </h2>
-          </div>
+      {stylists.length > 1 && (
+        <section className="border-b border-[var(--rule)] py-16 lg:py-24">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+            <div className="border-b border-[var(--rule-strong)] pb-6">
+              <span className="swiss-mono text-[var(--text-muted)]">
+                {copy.artistsEyebrow}
+              </span>
+              <h2 className="swiss-heading mt-2 text-3xl uppercase sm:text-5xl">
+                {t.sections.artistsTitle}
+              </h2>
+            </div>
 
-          <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {stylists.map((st, idx) => (
-              <article key={st.id} className="flex flex-col justify-between">
-                <div>
-                  <div className="flex justify-between pb-2">
-                    <span className="swiss-mono text-[var(--text-muted)]">
-                      0{idx + 1}
-                    </span>
-                    <span className="swiss-mono text-[var(--text-muted)]">
-                      {st.experienceYears}+ {t.sections.yearsExp}
-                    </span>
+            <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              {stylists.map((st, idx) => (
+                <article key={st.id} className="flex flex-col justify-between">
+                  <div>
+                    <div className="flex justify-between pb-2">
+                      <span className="swiss-mono text-[var(--text-muted)]">
+                        0{idx + 1}
+                      </span>
+                      <span className="swiss-mono text-[var(--text-muted)]">
+                        {st.experienceYears}+ {t.sections.yearsExp}
+                      </span>
+                    </div>
+                    <div className="relative aspect-[3/4] overflow-hidden border border-[var(--rule)] bg-[var(--bg-subtle)]">
+                      <Image
+                        src={st.imageUrl}
+                        alt={`${st.name} — ${st.role}`}
+                        fill
+                        sizes="(max-width: 1024px) 50vw, 25vw"
+                        className="object-cover object-top"
+                        loading="lazy"
+                      />
+                    </div>
+                    <h3 className="mt-4 text-xl font-semibold uppercase tracking-tight">
+                      {st.name}
+                    </h3>
+                    <p className="swiss-mono mt-1 text-[var(--text-muted)]">
+                      {st.role}
+                    </p>
+                    <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      {st.bio}
+                    </p>
                   </div>
-                  <div className="relative aspect-[3/4] overflow-hidden border border-[var(--rule)] bg-[var(--bg-subtle)]">
-                    <Image
-                      src={st.imageUrl}
-                      alt={`${st.name} — ${st.role}`}
-                      fill
-                      sizes="(max-width: 1024px) 50vw, 25vw"
-                      className="object-cover object-top"
-                      loading="lazy"
-                    />
-                  </div>
-                  <h3 className="mt-4 text-xl font-semibold uppercase tracking-tight">
-                    {st.name}
-                  </h3>
-                  <p className="swiss-mono mt-1 text-[var(--text-muted)]">
-                    {st.role}
-                  </p>
-                  <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
-                    {st.bio}
-                  </p>
-                </div>
 
-                <div className="mt-5 border-t border-[var(--rule)] pt-3">
-                  <Link
-                    href={`/book?stylist=${st.slug}`}
-                    className="btn-botanical swiss-mono flex w-full items-center justify-between px-4 py-3"
-                  >
-                    <span>
-                      {t.sections.bookWithArtist} {st.name.split(" ")[0]}
-                    </span>
-                    <span aria-hidden="true">→</span>
-                  </Link>
-                </div>
-              </article>
-            ))}
+                  <div className="mt-5 border-t border-[var(--rule)] pt-3">
+                    <Link
+                      href={`/book?stylist=${st.slug}`}
+                      className="btn-botanical swiss-mono flex w-full items-center justify-between px-4 py-3"
+                    >
+                      <span>
+                        {t.sections.bookWithArtist} {st.name.split(" ")[0]}
+                      </span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* =====================================================================
           06 / YOUR CHAIR IS WAITING — BOOK YOUR APPOINTMENT TODAY
