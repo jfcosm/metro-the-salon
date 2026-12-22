@@ -30,8 +30,30 @@ const reserveSchema = z.object({
   customerPhone: z.string().trim().min(8, "Please enter a valid phone number").max(24),
   customerEmail: z.string().trim().email().optional().or(z.literal("")),
   notes: z.string().trim().max(500).optional().or(z.literal("")),
+  paymentMethod: z
+    .enum(["direct_no_prepay", "pay_at_salon_cash", "pay_online"])
+    .optional()
+    .default("direct_no_prepay"),
   locale: z.enum(["en", "gu", "hi", "es"]).optional().default("en"),
 });
+
+const PAYMENT_LABELS: Record<
+  "direct_no_prepay" | "pay_at_salon_cash" | "pay_online",
+  { status: string; label: string }
+> = {
+  direct_no_prepay: {
+    status: "unpaid",
+    label: "Direct Reservation (No Prepayment Required)",
+  },
+  pay_at_salon_cash: {
+    status: "pay_at_salon",
+    label: "Pay at Salon (Cash / UPI / Card)",
+  },
+  pay_online: {
+    status: "pending_online",
+    label: "Online Payment Link (UPI / Card via WhatsApp)",
+  },
+};
 
 export async function POST(req: NextRequest) {
   try {
@@ -181,6 +203,8 @@ export async function POST(req: NextRequest) {
     // Trigger automated WhatsApp Cloud API confirmation (or sandbox)
     const waResult = await sendWhatsAppMessage(input.customerPhone, waMessage);
 
+    const paymentMeta = PAYMENT_LABELS[input.paymentMethod];
+
     // Persist appointment
     const [created] = await db
       .insert(schema.appointments)
@@ -199,6 +223,8 @@ export async function POST(req: NextRequest) {
         endAt,
         totalPriceInr,
         totalDurationMin,
+        paymentMethod: input.paymentMethod,
+        paymentStatus: paymentMeta.status,
         status: "confirmed",
         notes: input.notes || null,
         locale: input.locale,
@@ -221,7 +247,7 @@ export async function POST(req: NextRequest) {
     const [settings] = await db.select().from(schema.siteSettings).limit(1);
     const whatsappConfirmLink = buildWhatsAppDeepLink(
       settings?.whatsappNumber || "919974041007",
-      `Hi Metro The Salon! I just booked appointment *${bookingCode}* for *${servicesSummary}* on *${input.date} at ${startTimeLabel} IST* (${stylistName}). Looking forward to visiting!`
+      `Hi Metro The Salon! I just booked appointment *${bookingCode}* for *${servicesSummary}* (${totalDurationMin} min · ₹${totalPriceInr.toLocaleString("en-IN")}) on *${input.date} at ${startTimeLabel} IST* with *${stylistName}*. Payment preference: *${paymentMeta.label}*. Looking forward to visiting!`
     );
 
     return NextResponse.json(
@@ -233,6 +259,7 @@ export async function POST(req: NextRequest) {
           priceInr: s.priceInr,
           durationMin: s.durationMin,
         })),
+        paymentMethodLabel: paymentMeta.label,
         startTimeLabel,
         manageUrl: `/book/manage/${manageToken}`,
         whatsappConfirmLink,

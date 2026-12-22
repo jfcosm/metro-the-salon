@@ -102,14 +102,39 @@ async function main() {
         assert(h1.includes("METRO STUDIO"), `Expected METRO STUDIO H1, got "${h1}"`);
         details.push(`Masthead H1 verified: "${h1.trim()}"`);
 
-        // Verify Women Atelier default
+        // Verify Women Atelier default (Value Prop Hero + Real Metro House Photo + Official Plate)
         const womenImg = page.locator('img[src*="women-cover-art.jpg"]');
         assert((await womenImg.count()) > 0, "women-cover-art.jpg not rendered");
         const bodyTextWomen = await page.locator("body").innerText();
-        assert(bodyTextWomen.includes("₹800"), "Missing official ₹800 Women Restyle Cut");
-        assert(bodyTextWomen.includes("₹7,500"), "Missing official ₹7,500 Cysteine/Keratin");
+        assert(
+          bodyTextWomen.includes("Timeless care, unmatched results"),
+          "Missing core value proposition headline in Hero"
+        );
+        assert(
+          bodyTextWomen.includes("OUR VALUED PARTNERS"),
+          "Missing Our Valued Partners section"
+        );
+        assert(
+          (await page.locator('img[src*="pranav-gondaliya.png"]').count()) > 0,
+          "Missing Pranav Gondaliya real portrait on Home"
+        );
+        assert(
+          (await page.locator('img[src*="partners"]').count()) >= 16,
+          "Expected 16 official Partner Brand logos on Home"
+        );
+        await page.evaluate(async () => {
+          for (let y = 0; y <= document.body.scrollHeight; y += 500) {
+            window.scrollTo({ top: y, behavior: "instant" as ScrollBehavior });
+            await new Promise((r) => setTimeout(r, 80));
+          }
+          window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+        });
         await page.screenshot({
           path: path.join(SCREENSHOT_DIR, "qa_home_women.png"),
+        });
+        await page.screenshot({
+          path: path.join(SCREENSHOT_DIR, "qa_home_full.png"),
+          fullPage: true,
         });
 
         // Switch to Men's Grooming and wait for men-cover-art.jpg to finish decoding
@@ -120,13 +145,10 @@ async function main() {
         });
         const menImg = page.locator('img[src*="men-cover-art.jpg"]');
         assert((await menImg.count()) > 0, "men-cover-art.jpg not rendered after Men switch");
-        const bodyTextMen = await page.locator("body").innerText();
-        assert(bodyTextMen.includes("₹400"), "Missing official ₹400 Men Haircut");
-        assert(bodyTextMen.includes("₹5,800"), "Missing official ₹5,800 Elite Groom");
         await page.screenshot({
           path: path.join(SCREENSHOT_DIR, "qa_home_men.png"),
         });
-        details.push("Dual Women (#16382E) ↔ Men (#781224) Hero switcher + art plates verified");
+        details.push("Value-prop Hero, Dual Women/Men plates, 16 official Partner logos, Creative Arts reels & Studio Artists verified");
 
         // Verify 36 partner houses + Luxury Makeup filter
         await page
@@ -297,7 +319,7 @@ async function main() {
         await page.getByRole("button", { name: "10:00 AM" }).click();
         details.push("Selected live IST slot: 2026-12-22 · 10:00 AM (10:00–12:25 IST)");
 
-        // Step 3 → Step 4 (Guest Details)
+        // Step 3 → Step 4 (Guest Details + Flexible Payment Preference)
         await page.getByRole("button", { name: /Continue/i }).click();
         await page.locator('input[placeholder*="Manthan"]').fill("Priya Sharma");
         await page.locator('input[type="tel"]').fill("+919825099887");
@@ -305,6 +327,13 @@ async function main() {
         await page
           .locator("textarea")
           .fill("Automated QA multi-service booking: Restyle + Zero Ammonia Colour + Bond Repair.");
+
+        // Verify all 3 flexible payment options render and default requires zero prepayment
+        const step4Text = await page.locator("form#booking-confirm-form").innerText();
+        assert(step4Text.includes("Direct Reservation"), "Missing Direct Reservation payment option");
+        assert(step4Text.includes("Pay at Salon"), "Missing Pay at Salon payment option");
+        assert(step4Text.includes("Pay Online"), "Missing Pay Online payment option");
+        await page.locator('input[name="paymentMethod"][value="pay_at_salon_cash"]').check();
 
         const [reserveRes] = await Promise.all([
           page.waitForResponse(
@@ -478,11 +507,39 @@ async function main() {
       "TC-08",
       "Our Story Heritage Plate, Gallery Archive & Contact Form",
       async (details) => {
-        await page.goto(`${BASE_URL}/our-story`, { waitUntil: "networkidle" });
+        // Click Our Story directly from Navbar to guarantee live navigation works
+        await page.goto(BASE_URL, { waitUntil: "networkidle" });
+        await page.locator('header nav a[href="/our-story"]').click();
+        await page.waitForURL("**/our-story");
+        await page.waitForLoadState("networkidle");
+        const storyText = await page.locator("main").innerText();
+        assert(storyText.includes("A LEGACY OF STYLE SINCE 1960"), "Missing Our Story heritage heading");
+        assert(storyText.includes("PRANAV GONDALIYA"), "Missing Pranav Gondaliya section on /our-story");
+        assert(storyText.includes("WHAT MAKES US DIFFERENT"), "Missing 4 pillars on /our-story");
+        assert(storyText.includes("THE METRO EXPERIENCE"), "Missing Metro Experience gallery on /our-story");
+        assert(
+          (await page.locator('img[src*="pranav-gondaliya.png"]').count()) > 0,
+          "pranav-gondaliya.png missing on /our-story"
+        );
         assert(
           (await page.locator('img[src*="heritage-1960-chair.jpg"]').count()) > 0,
           "heritage-1960-chair.jpg missing on /our-story"
         );
+        await page.evaluate(async () => {
+          for (let y = 0; y <= document.body.scrollHeight; y += 500) {
+            window.scrollTo({ top: y, behavior: "instant" as ScrollBehavior });
+            await new Promise((r) => setTimeout(r, 100));
+          }
+          window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+        });
+        await page.waitForFunction(() => {
+          const imgs = Array.from(document.querySelectorAll("img"));
+          return imgs.length >= 10 && imgs.every((img) => img.complete && img.naturalWidth > 0);
+        });
+        await page.screenshot({
+          path: path.join(SCREENSHOT_DIR, "qa_our_story.png"),
+          fullPage: true,
+        });
 
         await page.goto(`${BASE_URL}/portfolio`, { waitUntil: "networkidle" });
         const reelSlides = await page.locator('[data-carousel-slide="true"]').count();

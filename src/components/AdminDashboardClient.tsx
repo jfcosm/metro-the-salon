@@ -254,6 +254,12 @@ export function AdminDashboardClient() {
           googleReviewCount: Number(settingsDraft.googleReviewCount),
           yearsLegacy: Number(settingsDraft.yearsLegacy),
           happyClientsLabel: settingsDraft.happyClientsLabel,
+          allowedPaymentModes:
+            settingsDraft.allowedPaymentModes &&
+            settingsDraft.allowedPaymentModes.length > 0
+              ? settingsDraft.allowedPaymentModes
+              : ["direct_no_prepay", "pay_at_salon_cash", "pay_online"],
+          requireOnlinePayment: Boolean(settingsDraft.requireOnlinePayment),
         }),
       });
       if (res.ok) {
@@ -1026,9 +1032,58 @@ export function AdminDashboardClient() {
                 onChange={(e) =>
                   setSettingsDraft((p) => ({ ...p, address: e.target.value }))
                 }
-                className="mt-1 w-full rounded-xl border border-[var(--rule)] bg-[var(--bg-page)] px-3.5 py-2 text-sm"
+                className="mt-1 w-full border border-[var(--rule)] bg-[var(--bg-page)] px-3.5 py-2 text-sm"
               />
             </div>
+
+            {/* Flexible Booking Payment Modes Configuration */}
+            <fieldset className="border border-[var(--rule)] bg-[var(--bg-page)] p-4">
+              <legend className="swiss-mono px-1 text-[var(--text-primary)]">
+                Booking Payment Modes (Configurable)
+              </legend>
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                Choose which payment options clients see when confirming an appointment (at least one must remain active).
+              </p>
+              <div className="mt-3 grid gap-2 sm:grid-cols-3">
+                {(
+                  [
+                    ["direct_no_prepay", "Direct Reservation (No Prepayment)"],
+                    ["pay_at_salon_cash", "Pay at Salon (Cash / UPI / Card)"],
+                    ["pay_online", "Pay Online (UPI / Card Link)"],
+                  ] as const
+                ).map(([modeId, modeLabel]) => {
+                  const currentModes =
+                    settingsDraft.allowedPaymentModes || [
+                      "direct_no_prepay",
+                      "pay_at_salon_cash",
+                      "pay_online",
+                    ];
+                  const isChecked = currentModes.includes(modeId);
+                  return (
+                    <label
+                      key={modeId}
+                      className="flex cursor-pointer items-center gap-2 border border-[var(--rule)] px-3 py-2.5 text-xs"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={isChecked}
+                        onChange={(e) => {
+                          const next = e.target.checked
+                            ? Array.from(new Set([...currentModes, modeId]))
+                            : currentModes.filter((m) => m !== modeId);
+                          if (next.length === 0) return;
+                          setSettingsDraft((p) => ({
+                            ...p,
+                            allowedPaymentModes: next,
+                          }));
+                        }}
+                      />
+                      <span>{modeLabel}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            </fieldset>
 
             <button
               type="submit"

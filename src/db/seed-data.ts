@@ -781,7 +781,7 @@ export const INITIAL_STYLISTS = [
     bio: "Steward of Metro's 65+ year Kankaria–Maninagar heritage, specializing in bespoke precision cuts, transformative colour consultations, and signature salon curation.",
     experienceYears: 18,
     specialties: ["Creative Direction", "Restyle Cuts", "Colour Architecture"],
-    imageUrl: "/images/stylist-founder.jpg",
+    imageUrl: "/story/pranav-gondaliya.png",
     sortOrder: 1,
   },
   {

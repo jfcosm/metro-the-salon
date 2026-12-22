@@ -51,6 +51,11 @@ export const siteSettings = pgTable("site_settings", {
   googleReviewCount: integer("google_review_count").notNull().default(1023),
   yearsLegacy: integer("years_legacy").notNull().default(66),
   happyClientsLabel: text("happy_clients_label").notNull().default("55,000+"),
+  allowedPaymentModes: jsonb("allowed_payment_modes")
+    .$type<string[]>()
+    .notNull()
+    .default(["direct_no_prepay", "pay_at_salon_cash", "pay_online"]),
+  requireOnlinePayment: boolean("require_online_payment").notNull().default(false),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 });
 
@@ -113,6 +118,8 @@ export const appointments = pgTable("appointments", {
   endAt: timestamp("end_at", { withTimezone: true }).notNull(),
   totalPriceInr: integer("total_price_inr").notNull(),
   totalDurationMin: integer("total_duration_min").notNull(),
+  paymentMethod: text("payment_method").notNull().default("direct_no_prepay"), // direct_no_prepay | pay_at_salon_cash | pay_online
+  paymentStatus: text("payment_status").notNull().default("unpaid"), // unpaid | pay_at_salon | pending_online | paid
   status: text("status").notNull().default("confirmed"), // pending | confirmed | completed | cancelled | no_show
   notes: text("notes"),
   locale: text("locale").notNull().default("en"),

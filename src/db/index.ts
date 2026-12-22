@@ -47,6 +47,8 @@ const DDL_STATEMENTS = [
     google_review_count INTEGER NOT NULL DEFAULT 1023,
     years_legacy INTEGER NOT NULL DEFAULT 66,
     happy_clients_label TEXT NOT NULL DEFAULT '55,000+',
+    allowed_payment_modes JSONB NOT NULL DEFAULT '["direct_no_prepay","pay_at_salon_cash","pay_online"]'::jsonb,
+    require_online_payment BOOLEAN NOT NULL DEFAULT FALSE,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
   );`,
   `CREATE TABLE IF NOT EXISTS service_categories (
@@ -103,6 +105,8 @@ const DDL_STATEMENTS = [
     end_at TIMESTAMPTZ NOT NULL,
     total_price_inr INTEGER NOT NULL,
     total_duration_min INTEGER NOT NULL,
+    payment_method TEXT NOT NULL DEFAULT 'direct_no_prepay',
+    payment_status TEXT NOT NULL DEFAULT 'unpaid',
     status TEXT NOT NULL DEFAULT 'confirmed',
     notes TEXT,
     locale TEXT NOT NULL DEFAULT 'en',
@@ -195,6 +199,10 @@ const DDL_STATEMENTS = [
     password_hash TEXT NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
   );`,
+  `ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS allowed_payment_modes JSONB NOT NULL DEFAULT '["direct_no_prepay","pay_at_salon_cash","pay_online"]'::jsonb;`,
+  `ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS require_online_payment BOOLEAN NOT NULL DEFAULT FALSE;`,
+  `ALTER TABLE appointments ADD COLUMN IF NOT EXISTS payment_method TEXT NOT NULL DEFAULT 'direct_no_prepay';`,
+  `ALTER TABLE appointments ADD COLUMN IF NOT EXISTS payment_status TEXT NOT NULL DEFAULT 'unpaid';`,
 ];
 
 const globalForDb = globalThis as unknown as {
@@ -319,6 +327,12 @@ async function seedIfEmpty(db: AppDb) {
     .from(schema.stylists);
   if (stylistCount === 0) {
     await db.insert(schema.stylists).values(INITIAL_STYLISTS);
+  } else {
+    // Ensure Pranav Gondaliya displays his authentic studio portrait
+    await db
+      .update(schema.stylists)
+      .set({ imageUrl: "/story/pranav-gondaliya.png" })
+      .where(eq(schema.stylists.slug, "pranav-gondaliya"));
   }
 
   // Upgrade partner brands to full 36 official 2027-28 houses (including 16 Luxury Makeup & Men's Grooming)

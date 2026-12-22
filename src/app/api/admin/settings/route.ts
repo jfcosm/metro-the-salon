@@ -29,6 +29,11 @@ const settingsPatchSchema = z.object({
   googleReviewCount: z.number().int().min(0).optional(),
   yearsLegacy: z.number().int().min(1).optional(),
   happyClientsLabel: z.string().max(40).optional(),
+  allowedPaymentModes: z
+    .array(z.enum(["direct_no_prepay", "pay_at_salon_cash", "pay_online"]))
+    .min(1)
+    .optional(),
+  requireOnlinePayment: z.boolean().optional(),
 });
 
 export async function PATCH(req: NextRequest) {
