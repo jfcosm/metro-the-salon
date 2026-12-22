@@ -400,9 +400,9 @@ export function OurStoryClient({
             </dl>
           </div>
 
-          <div className="grid grid-cols-12 gap-4 lg:col-span-6">
-            <div className="col-span-7 border border-[var(--rule)] bg-[var(--bg-elevated)] p-2">
-              <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#0c0d0c]">
+          <div className="grid grid-cols-12 items-stretch gap-4 lg:col-span-6">
+            <div className="col-span-7 flex flex-col border border-[var(--rule)] bg-[var(--bg-elevated)] p-2">
+              <div className="relative aspect-[4/5] w-full flex-1 overflow-hidden bg-[#0c0d0c]">
                 <Image
                   src="/portfolio/salon/09-mirrors-banner.jpg"
                   alt="Metro House iconic arched gold mirrors and styling stations"
@@ -416,14 +416,14 @@ export function OurStoryClient({
                 METRO HOUSE · ARCHED VANITY WING
               </p>
             </div>
-            <div className="col-span-5 border border-[var(--rule)] bg-[var(--bg-elevated)] p-2">
-              <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#f4f2ee]">
+            <div className="col-span-5 flex flex-col border border-[var(--rule)] bg-[var(--bg-elevated)] p-2">
+              <div className="relative min-h-[260px] w-full flex-1 overflow-hidden bg-[#f4f2ee]">
                 <Image
                   src="/brand/heritage-1960-chair.jpg"
                   alt="Metro The Salon Excellence Since 1960 — Official heritage engraving plate"
                   fill
                   sizes="(max-width: 1024px) 40vw, 20vw"
-                  className="object-cover"
+                  className="object-cover object-center"
                   loading="lazy"
                 />
               </div>
